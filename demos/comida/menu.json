@@ -82,5 +82,28 @@
     "description": "Limón fresco y un toque de jengibre. 400 ml.",
     "price": 190,
     "image": "../assets/lemonade.jpg"
+  },
+  {
+    "category": "Promos",
+    "name": "2×1 Original",
+    "description": "Dos burgers Originales por el precio de una. Promo ficticia exclusiva web.",
+    "price": 390,
+    "image": "../assets/comida-0.jpg",
+    "old": 780
+  },
+  {
+    "category": "Promos",
+    "name": "Combo Doble",
+    "description": "Doble Mordida + papas clásicas + limonada de la casa. Envío gratis ilustrativo.",
+    "price": 690,
+    "image": "../assets/comida-2.jpg",
+    "old": 890
+  },
+  {
+    "category": "Promos",
+    "name": "Cajita Mordida",
+    "description": "Mini burger, papas chicas y un Monstruo del Antojo sorpresa: Rulo, Chispa o Mimo. Colección ficticia.",
+    "price": 420,
+    "image": "../assets/mordida-scroll/072.webp"
   }
 ]

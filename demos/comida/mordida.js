@@ -1,1 +1,74 @@
-(()=>{const scene=document.querySelector('.burger-build'),assembly=document.querySelector('.burger-assembly'),sticky=document.querySelector('.burger-build-sticky'),label=document.querySelector('[data-build-label]'),title=document.querySelector('[data-build-title]'),chapter=document.querySelector('[data-build-chapter]'),prev=document.querySelector('[data-build-prev]'),next=document.querySelector('[data-build-next]'),order=document.querySelector('[data-build-order]');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const stories=[['EL PAN','Todo empieza<br>con un buen pan.','Doradito por fuera. Suave donde importa.'],['LO FRESCO','Un poco<br>de frescura.','Lechuga crujiente y tomate. También hay lugar para lo fresco.'],['EL CHEDDAR','Que caiga<br>el cheddar.','Ese momento en el que todo empieza a tener sentido.'],['LA CARNE','La plancha<br>hace lo suyo.','Bordes dorados y el centro jugoso. Ya se siente el antojo.'],['DOBLE SABOR','Una más.<br>Porque sí.','Doble carne, doble queso. Acá vinimos con hambre.'],['LA MORDIDA','Ahora sí.<br>A darle.','Todo junto, como tiene que ser. Tu Doble Mordida está lista.']];let queued=false,current=-1,manual=reduced?5:0;function draw(){queued=false;const r=scene.getBoundingClientRect(),range=Math.max(1,scene.offsetHeight-sticky.offsetHeight),progress=reduced?1:Math.max(0,Math.min(1,-r.top/range)),index=reduced?manual:Math.min(5,Math.floor(progress*5.999));assembly.style.setProperty('--progress',progress);sticky.style.setProperty('--progress',progress);if(index!==current){current=index;const s=stories[index];chapter.textContent=String(index+1).padStart(2,'0')+' / 06 · '+s[0];title.innerHTML=s[1];label.textContent=s[2];prev.disabled=index===0;next.disabled=index===5;order.hidden=index!==5;sticky.dataset.chapter=index;}}function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}function jump(delta){const index=Math.max(0,Math.min(5,current+delta));if(reduced){manual=index;draw();return;}const range=Math.max(1,scene.offsetHeight-sticky.offsetHeight);window.scrollTo({top:scene.offsetTop+range*(index===5?1:(index+.35)/6),behavior:'smooth'});}prev.onclick=()=>jump(-1);next.onclick=()=>jump(1);order.onclick=()=>document.querySelector('[data-menu-item="1"]').click();addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);draw();})();
+(() => {
+  const scene = document.querySelector('.burger-build');
+  if (!scene) return;
+  const stage = scene.querySelector('.burger-build-sticky');
+  const canvas = scene.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  const poster = scene.querySelector('.film-poster');
+  const stories = [...scene.querySelectorAll('[data-story]')];
+  const tabs = [...scene.querySelectorAll('[data-promo-step]')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const frames = new Array(96);
+  let progress = 0, queued = false, active = -1, started = false, lastFrame = -1;
+  const clamp = n => Math.max(0, Math.min(1, n));
+  function paint() {
+    if (motion.matches) return;
+    const wanted = Math.round(progress * 95);
+    let frame = wanted;
+    if (!frames[frame]) {
+      frame = frames.reduce((best, img, index) => img && (best < 0 || Math.abs(index-wanted) < Math.abs(best-wanted)) ? index : best, -1);
+    }
+    if (frame < 0 || frame === lastFrame || !context) return;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(frames[frame], 0, 0);
+    lastFrame = frame;
+    canvas.hidden = false;
+    poster.hidden = true;
+    canvas.dataset.frame = frame;
+  }
+  async function loadFrames() {
+    if (started || motion.matches) return;
+    started = true;
+    // Prioritize evenly spaced frames, then fill the gaps with bounded concurrency.
+    const priority = [...new Set([0, 24, 48, 72, 95, ...Array.from({length:96}, (_,i)=>i)])];
+    async function worker() {
+      while (priority.length) {
+        const index = priority.shift();
+        const img = new Image();
+        img.src = `../assets/mordida-scroll/${String(index).padStart(3,'0')}.webp`;
+        try { await img.decode(); frames[index] = img; paint(); } catch { /* Keep the poster or nearest decoded frame. */ }
+      }
+    }
+    await Promise.all(Array.from({length:4}, worker));
+  }
+  function update() {
+    queued = false;
+    progress = clamp(-scene.getBoundingClientRect().top / Math.max(1, scene.offsetHeight-stage.offsetHeight));
+    const next = Math.min(3, Math.floor(progress * 4));
+    if (next !== active || motion.matches) {
+      active = next;
+      stories.forEach((story,i) => { story.hidden = !motion.matches && i !== active; });
+      tabs.forEach((tab,i) => tab.setAttribute('aria-pressed', String(i === active)));
+      stage.dataset.chapter = active;
+    }
+    stage.style.setProperty('--progress', progress);
+    paint();
+  }
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  tabs.forEach((tab,i) => tab.addEventListener('click', () => {
+    const range = scene.offsetHeight-stage.offsetHeight;
+    window.scrollTo({top:window.scrollY+scene.getBoundingClientRect().top+range*(i/4+.035),behavior:motion.matches?'instant':'smooth'});
+  }));
+  motion.addEventListener('change', () => {
+    canvas.hidden = motion.matches; poster.hidden = !motion.matches && lastFrame >= 0;
+    active = -1; loadFrames(); update();
+  });
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry=>entry.isIntersecting)) { loadFrames(); observer.disconnect(); }
+  }, {rootMargin:'600px'});
+  observer.observe(scene);
+  document.documentElement.classList.add('mordida-ready');
+  update();
+})();
