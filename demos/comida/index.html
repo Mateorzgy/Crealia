@@ -1,1 +1,714 @@
-<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f1eb"><meta name="description" content="Mordida: demo interactiva de hamburguesería creada por Crealia. Burgers a la plancha, pan suave y papas que piden otra vuelta."><meta property="og:title" content="Mordida — Hamburguesería | Demo de Crealia"><meta property="og:description" content="Burgers a la plancha, pan suave y papas que piden otra vuelta."><meta property="og:image" content="https://mateorzgy.github.io/Crealia/demos/assets/comida-0.jpg"><title>Mordida — Hamburguesería | Demo de Crealia</title><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script><link rel="stylesheet" href="../expressive.css"><link rel="stylesheet" href="../personality.css?v=2"><link rel="stylesheet" href="../ordering.css"><script src="../ordering.js" defer></script><link rel="stylesheet" href="mordida.css?v=3"><script src="mordida.js?v=3" defer></script></head><body class="burger"><a class="skip" href="#contenido">Ir al contenido</a><nav class="demo-bar" aria-label="Herramientas de la demo"><a href="../../#posibilidades">Crealia / Demos</a><span>Demo para explorar · Marca ficticia</span><button data-share>Copiar enlace</button></nav><header class="site-header"><a class="wordmark" href="./" aria-label="Mordida, inicio">mordida</a><nav aria-label="Principal"><a href="#carta">La carta</a><a href="#cocina">Promos</a><a href="#experiencia">Tu pedido</a></nav><a class="nav-action" href="#carta">Ver el menú<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></header><aside class="demo-explainer" aria-label="Acerca de esta demostración"><p>Esto es una demo para explorar. <span>Tu web puede tener otro diseño y otras funciones, según lo que necesites.</span></p></aside><main id="contenido"><section class="demo-hero"><div class="hero-copy"><h1>Dale al<br>antojo.</h1><p>Burgers a la plancha. Promos para compartir. Tu próximo antojo empieza acá.</p><a class="action" href="#carta">Armar pedido<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="hero-photo"><img src="../assets/mordida-scroll/072.webp" alt="Hamburguesa con queso, vegetales y pan dorado" width="640" height="576" fetchpriority="high"></div></section><section class="burger-build" id="cocina" aria-label="Promociones Mordida"><div class="burger-build-sticky"><div class="build-copy"><div class="promo-stories"><article class="promo-story" data-story="0" ><h2>El doble de ganas.</h2><p>Dos Originales, una buena excusa para juntarse. Hoy el segundo antojo va por nuestra cuenta.</p><p class="promo-price">2 por $390</p><button class="action" data-menu-item="12">Quiero el 2×1</button></article><article class="promo-story" data-story="1" hidden><h2>Tu combo, completo.</h2><p>Doble Mordida + papas clásicas + limonada. Todo lo que querés, en un solo pedido.</p><p class="promo-price"><del>$890</del> $690</p><button class="action" data-menu-item="13">Elegir el combo</button></article><article class="promo-story" data-story="2" hidden><h2>Una caja de diversión.</h2><p>Mini burger, papas y un juguete sorpresa. Conocé nuestros tres Monstruos del Antojo y empezá tu colección.</p><p class="promo-price">$420</p><button class="action" data-menu-item="14">Ver Cajita Mordida</button></article><article class="promo-story" data-story="3" hidden><h2>De la web a tu puerta.</h2><p>Elegís, pedís y seguís con lo tuyo. Te lo llevamos calentito: entrega estimada de 20–30 minutos y envío gratis en combos web.</p><p class="promo-price">Pedí. Ya casi llega.</p><a class="action" href="#carta">Ver ofertas web</a></article></div><p class="scroll-hint">Bajá y descubrí lo que se viene.</p></div><div class="burger-film"><canvas width="640" height="576" role="img" aria-label="Hamburguesa que se arma a medida que bajás por las promociones" hidden></canvas><img class="film-poster" src="../assets/mordida-scroll/072.webp" alt="Hamburguesa Mordida con pan de sésamo, queso y vegetales" width="640" height="576"><p class="film-caption">Un antojo. Muchas formas de disfrutarlo.</p></div><div class="build-controls"><nav class="promo-navigation" aria-label="Explorar promociones"><button data-promo-step="0" aria-pressed="true">2×1</button><button data-promo-step="1" aria-pressed="false">Combo</button><button data-promo-step="2" aria-pressed="false">Juguetes</button><button data-promo-step="3" aria-pressed="false">Envío</button></nav><a href="#carta">Ir a la carta</a></div><div class="build-progress" aria-hidden="true"><span></span></div></div></section><section id="carta" class="section printed-menu"><div class="menu-heading"><h2>La carta.<br>Sin vueltas.</h2><p>Elegí una oferta o encontrá tu favorita. Los precios de las promos ya están aplicados.</p></div><div class="menu-tabs" role="group" aria-label="Categorías de la carta"><button data-menu-filter="Promos" aria-pressed="false">Ofertas web</button><button data-menu-filter="Todo" aria-pressed="true">Todo</button><button data-menu-filter="Burgers" aria-pressed="false">Burgers</button><button data-menu-filter="Papas" aria-pressed="false">Papas</button><button data-menu-filter="Bebidas" aria-pressed="false">Bebidas</button></div><div class="menu-sheet"><button class="menu-line menu-offer" data-menu-item="12" data-menu-category="Promos"><img src="../assets/comida-0.jpg" alt="" width="96" height="96" loading="lazy"><span><strong>2×1 Original</strong><small>Dos burgers Originales por el precio de una. Promo ficticia exclusiva web.</small></span><span class="menu-price"><del>$780</del>$390<b>Elegir oferta</b></span></button><button class="menu-line menu-offer" data-menu-item="13" data-menu-category="Promos"><img src="../assets/comida-2.jpg" alt="" width="96" height="96" loading="lazy"><span><strong>Combo Doble</strong><small>Doble Mordida + papas clásicas + limonada de la casa. Envío gratis ilustrativo.</small></span><span class="menu-price"><del>$890</del>$690<b>Elegir oferta</b></span></button><button class="menu-line menu-offer" data-menu-item="14" data-menu-category="Promos"><img src="../assets/mordida-scroll/072.webp" alt="" width="96" height="96" loading="lazy"><span><strong>Cajita Mordida</strong><small>Mini burger, papas chicas y un Monstruo del Antojo sorpresa: Rulo, Chispa o Mimo. Colección ficticia.</small></span><span class="menu-price">$420<b>Elegir oferta</b></span></button><button class="menu-line" data-menu-item="0" data-menu-category="Burgers"><span><strong>La Original</strong><small>Carne, cheddar, tomate, lechuga y salsa de la casa.</small></span><span class="menu-price">$390<b>Ver +</b></span></button><button class="menu-line" data-menu-item="1" data-menu-category="Burgers"><span><strong>Doble Mordida</strong><small>Dos medallones, doble cheddar y pan de sésamo.</small></span><span class="menu-price">$520<b>Ver +</b></span></button><button class="menu-line" data-menu-item="2" data-menu-category="Burgers"><span><strong>Smash de la casa</strong><small>Doble smash, cebolla a la plancha y cheddar.</small></span><span class="menu-price">$490<b>Ver +</b></span></button><button class="menu-line" data-menu-item="3" data-menu-category="Burgers"><span><strong>La Picante</strong><small>Carne, cheddar, jalapeños y mayo picante.</small></span><span class="menu-price">$450<b>Ver +</b></span></button><button class="menu-line" data-menu-item="4" data-menu-category="Burgers"><span><strong>BBQ Club</strong><small>Carne, cebolla caramelizada y salsa barbacoa.</small></span><span class="menu-price">$470<b>Ver +</b></span></button><button class="menu-line" data-menu-item="5" data-menu-category="Burgers"><span><strong>Triple Antojo</strong><small>Tres medallones, cheddar y salsa especial.</small></span><span class="menu-price">$650<b>Ver +</b></span></button><button class="menu-line" data-menu-item="6" data-menu-category="Papas"><span><strong>Papas clásicas</strong><small>Una porción dorada con sal. Simple y perfecta.</small></span><span class="menu-price">$190<b>Ver +</b></span></button><button class="menu-line" data-menu-item="7" data-menu-category="Papas"><span><strong>Papas con cheddar</strong><small>Papas, salsa de cheddar y verdeo.</small></span><span class="menu-price">$260<b>Ver +</b></span></button><button class="menu-line" data-menu-item="8" data-menu-category="Papas"><span><strong>Papas picantes</strong><small>Papas con especias y mayo picante aparte.</small></span><span class="menu-price">$240<b>Ver +</b></span></button><button class="menu-line" data-menu-item="9" data-menu-category="Papas"><span><strong>Papas para compartir</strong><small>Porción grande con dos salsas a elección.</small></span><span class="menu-price">$340<b>Ver +</b></span></button><button class="menu-line" data-menu-item="10" data-menu-category="Bebidas"><span><strong>Limonada de la casa</strong><small>Limón, menta y mucho hielo. Vaso de 400 ml.</small></span><span class="menu-price">$180<b>Ver +</b></span></button><button class="menu-line" data-menu-item="11" data-menu-category="Bebidas"><span><strong>Limonada jengibre</strong><small>Limón fresco y un toque de jengibre. 400 ml.</small></span><span class="menu-price">$190<b>Ver +</b></span></button></div><p class="menu-fine">Precios en pesos uruguayos. Promos, juguetes y plazos de entrega ficticios para esta demo. No se realizan pedidos ni cobros.</p></section><section id="experiencia" class="section basket-section"><div><h2>Armá tu mesa.</h2><p>Probá sumar y quitar productos. Esta demo no envía pedidos.</p></div><div class="basket" data-basket><ul data-items><li>Tu pedido está vacío. Elegí algo rico.</li></ul><p class="total">Total <strong data-total>$0</strong></p><button class="action" data-summary>Ver pedido <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><output data-order-output aria-live="polite"></output></div></section></main><script type="application/json" id="menu-data">[{"category":"Burgers","name":"La Original","description":"Carne, cheddar, tomate, lechuga y salsa de la casa.","price":390,"image":"../assets/comida-0.jpg"},{"category":"Burgers","name":"Doble Mordida","description":"Dos medallones, doble cheddar y pan de sésamo.","price":520,"image":"../assets/comida-2.jpg"},{"category":"Burgers","name":"Smash de la casa","description":"Doble smash, cebolla a la plancha y cheddar.","price":490,"image":"../assets/comida-1.jpg"},{"category":"Burgers","name":"La Picante","description":"Carne, cheddar, jalapeños y mayo picante.","price":450,"image":"../assets/comida-0.jpg"},{"category":"Burgers","name":"BBQ Club","description":"Carne, cebolla caramelizada y salsa barbacoa.","price":470,"image":"../assets/comida-1.jpg"},{"category":"Burgers","name":"Triple Antojo","description":"Tres medallones, cheddar y salsa especial.","price":650,"image":"../assets/comida-2.jpg"},{"category":"Papas","name":"Papas clásicas","description":"Una porción dorada con sal. Simple y perfecta.","price":190,"image":"../assets/comida-3.jpg"},{"category":"Papas","name":"Papas con cheddar","description":"Papas, salsa de cheddar y verdeo.","price":260,"image":"../assets/comida-3.jpg"},{"category":"Papas","name":"Papas picantes","description":"Papas con especias y mayo picante aparte.","price":240,"image":"../assets/comida-3.jpg"},{"category":"Papas","name":"Papas para compartir","description":"Porción grande con dos salsas a elección.","price":340,"image":"../assets/comida-3.jpg"},{"category":"Bebidas","name":"Limonada de la casa","description":"Limón, menta y mucho hielo. Vaso de 400 ml.","price":180,"image":"../assets/lemonade.jpg"},{"category":"Bebidas","name":"Limonada jengibre","description":"Limón fresco y un toque de jengibre. 400 ml.","price":190,"image":"../assets/lemonade.jpg"},{"category":"Promos","name":"2×1 Original","description":"Dos burgers Originales por el precio de una. Promo ficticia exclusiva web.","price":390,"image":"../assets/comida-0.jpg","old":780},{"category":"Promos","name":"Combo Doble","description":"Doble Mordida + papas clásicas + limonada de la casa. Envío gratis ilustrativo.","price":690,"image":"../assets/comida-2.jpg","old":890},{"category":"Promos","name":"Cajita Mordida","description":"Mini burger, papas chicas y un Monstruo del Antojo sorpresa: Rulo, Chispa o Mimo. Colección ficticia.","price":420,"image":"../assets/mordida-scroll/072.webp"}]</script><footer class="brand-ending brasa-ending"><div class="brasa-last-bite"><h2>¿Y tu receta?</h2><p>Mordida es una idea. Tu local tiene su propio sabor.</p><a href="#carta" class="text-action">Otra vuelta por la carta <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="brasa-ticket"><span class="ticket-title">Una web a tu gusto</span><dl><div><dt>Diseño</dt><dd>Con tu identidad</dd></div><div><dt>Contenido</dt><dd>Tu propia carta</dd></div><div><dt>Funciones</dt><dd>Las que necesites</dd></div></dl><p>Esta demo es solo para probar. El pedido no se envía ni se cobra.</p><a class="action" href="https://wa.me/59892050059?text=Hola%20Crealia%2C%20explor%C3%A9%20la%20demo%20Mordida.%20Quiero%20conversar%20sobre%20una%20web%20dise%C3%B1ada%20para%20mi%20negocio%20y%20mis%20necesidades." target="_blank" rel="noopener noreferrer">Cocinar mi idea<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="brasa-bottom"><span class="end-wordmark">mordida</span><p>Una demo de Crealia. Podemos crear algo distinto para tu negocio.</p><nav aria-label="Enlaces de la demo"><a href="../../#posibilidades">Otras demos</a><a href="../creditos.html">Créditos</a><a href="#contenido">Volver arriba</a></nav></div></footer><div class="toast" role="status" aria-live="polite"></div></body></html>
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffd83d">
+  <meta name="description" content="Mordida: demo interactiva neobrutalista de hamburguesería creada por Crealia. Burgers a la plancha, promos web y carta interactiva.">
+  <meta property="og:title" content="Mordida — Hamburguesería | Demo de Crealia">
+  <meta property="og:description" content="Burgers a la plancha, promos para compartir y una carta interactiva sin vueltas.">
+  <meta property="og:image" content="https://mateorzgy.github.io/Crealia/demos/comida/assets/mordida-2x1.webp">
+  <title>Mordida — Hamburguesería | Demo de Crealia</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="../personality.css?v=2">
+  <link rel="stylesheet" href="mordida.css?v=4">
+  <script src="../demo.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/Flip.min.js" defer></script>
+  <script src="mordida.js?v=4" defer></script>
+</head>
+<body class="burger mordida-page">
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <nav class="demo-bar" aria-label="Herramientas de la demo">
+    <a href="../../#posibilidades">Crealia / Demos</a>
+    <span>Demo para explorar · Marca ficticia</span>
+    <button type="button" data-share>Copiar enlace</button>
+  </nav>
+
+  <header class="mordida-header">
+    <div class="mordida-header-inner">
+      <a class="mordida-wordmark" href="./" aria-label="Mordida, inicio">mordida</a>
+      <nav class="mordida-nav" aria-label="Principal">
+        <a href="#cocina">Promos</a>
+        <a href="#carta">La carta</a>
+        <a href="#experiencia">Tu pedido</a>
+      </nav>
+      <a class="nb-btn nb-btn--red header-cta" href="#carta">
+        <span>Ver la carta</span>
+        <span class="header-cart-badge" data-header-count hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO NEOBRUTALISTA -->
+    <section class="mordida-hero" aria-label="Bienvenida Mordida">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            BURGERS A LA PLANCHA · SIN VUELTAS
+          </div>
+          <h1 class="hero-title">
+            DALE AL<br>
+            <span class="hero-title-accent">ANTOJO.</span>
+          </h1>
+          <p class="hero-lead">
+            Medallones sellados en el momento, cheddar fundido, pan de sésamo dorado y promos exclusivas por la web.
+          </p>
+          <div class="hero-actions">
+            <a class="nb-btn nb-btn--red nb-btn--lg" href="#carta">Armar pedido →</a>
+            <a class="nb-btn nb-btn--paper nb-btn--lg" href="#cocina">Ver cómo se arma ↓</a>
+          </div>
+          <ul class="hero-stamps" aria-label="Destacados Mordida">
+            <li>2×1 Web</li>
+            <li>20–30 min</li>
+            <li>Envío gratis en combos</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame" aria-hidden="true">
+            <div class="hero-frame-pattern"></div>
+            <span class="hero-frame-word">MORDIDA</span>
+          </div>
+          <img
+            class="hero-burger-cutout"
+            src="assets/hero-burger.webp"
+            alt="Hamburguesa Mordida completa con panceta, cheddar, tomate, lechuga y pan de sésamo"
+            width="917"
+            height="722"
+            fetchpriority="high"
+          >
+          <button
+            type="button"
+            class="hero-sticker"
+            data-menu-item="0"
+            aria-label="Ver La Original por $390"
+          >
+            <span class="sticker-label">LA ORIGINAL</span>
+            <strong class="sticker-price">$390</strong>
+          </button>
+          <svg class="comic-rays hero-rays" viewBox="0 0 64 56" aria-hidden="true">
+            <path d="M12 48 4 12 16 14 20 46Z"/>
+            <path d="M29 44 33 4 46 9 37 45Z"/>
+            <path d="M44 48 61 24 63 36 48 53Z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE / CINTA NEOBRUTALISTA -->
+    <div class="mordida-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>★ DOBLE ANTOJO 2×1 $390</span>
+        <span>★ COMBO COMPLETO $690</span>
+        <span>★ CAJITA MORDIDA + JUGUETE $420</span>
+        <span>★ ENVÍO EXPRESS 20–30 MIN</span>
+        <span>★ LA CARTA. SIN VUELTAS.</span>
+        <span>★ DOBLE ANTOJO 2×1 $390</span>
+        <span>★ COMBO COMPLETO $690</span>
+        <span>★ CAJITA MORDIDA + JUGUETE $420</span>
+        <span>★ ENVÍO EXPRESS 20–30 MIN</span>
+        <span>★ LA CARTA. SIN VUELTAS.</span>
+      </div>
+    </div>
+
+    <!-- ESCENA SCROLL: HAMBURGUESA ARMÁNDOSE + POSTERS PROMOCIONALES -->
+    <section class="burger-build" id="cocina" aria-label="Promociones Mordida y armado de la hamburguesa">
+      <div class="burger-build-sticky" data-chapter="0">
+        <div class="build-stage-grid">
+          <!-- Columna izquierda: historia y CTA -->
+          <div class="build-copy">
+            <div class="chapter-pill">
+              <span class="chapter-num" data-chapter-num>01 / 04</span>
+              <span class="chapter-tag" data-chapter-tag>PROMO WEB</span>
+            </div>
+
+            <div class="promo-stories">
+              <article class="promo-story" data-story="0">
+                <h2>DOBLE<br>ANTOJO.</h2>
+                <p>Dos Originales, una sola excusa. Hoy el segundo antojo va por nuestra cuenta al pedir por la web.</p>
+                <div class="promo-price-row">
+                  <span class="promo-ticket">2 POR <strong>$390</strong></span>
+                  <del class="promo-old">$780</del>
+                </div>
+                <button type="button" class="nb-btn nb-btn--red" data-menu-item="12">Quiero el 2×1 →</button>
+              </article>
+
+              <article class="promo-story" data-story="1" hidden>
+                <h2>COMBO<br>COMPLETO.</h2>
+                <p>Doble Mordida + papas clásicas + limonada de la casa. Todo el antojo en un solo pedido.</p>
+                <div class="promo-price-row">
+                  <span class="promo-ticket"><strong>$690</strong></span>
+                  <del class="promo-old">$890</del>
+                </div>
+                <button type="button" class="nb-btn nb-btn--yellow" data-menu-item="13">Elegir el combo →</button>
+              </article>
+
+              <article class="promo-story" data-story="2" hidden>
+                <h2>ABRÍ LA<br>DIVERSIÓN.</h2>
+                <p>Mini burger, papas chicas y uno de los tres Monstruos del Antojo sorpresa: Rulo, Chispa o Mimo.</p>
+                <div class="promo-price-row">
+                  <span class="promo-ticket"><strong>$420</strong></span>
+                  <span class="promo-chip">+ Juguete</span>
+                </div>
+                <button type="button" class="nb-btn nb-btn--red" data-menu-item="14">Ver Cajita Mordida →</button>
+              </article>
+
+              <article class="promo-story" data-story="3" hidden>
+                <h2>DEL ANTOJO<br>A TU PUERTA.</h2>
+                <p>Vos elegís, nosotros lo llevamos calentito. Entrega estimada de 20–30 minutos y envío gratis en combos.</p>
+                <div class="promo-price-row">
+                  <span class="promo-ticket"><strong>20–30 MIN</strong></span>
+                  <span class="promo-chip">Envío gratis</span>
+                </div>
+                <a class="nb-btn nb-btn--yellow" href="#carta">Ir a la carta →</a>
+              </article>
+            </div>
+          </div>
+
+          <!-- Columna central: video transparente frame-a-frame -->
+          <div class="burger-film">
+            <div class="burger-stage-frame">
+              <div class="burger-floor-shadow" aria-hidden="true"></div>
+              <canvas
+                width="700"
+                height="630"
+                data-frame-count="64"
+                role="img"
+                aria-label="Hamburguesa Mordida armándose ingrediente por ingrediente al hacer scroll"
+                hidden
+              ></canvas>
+              <img
+                class="film-poster"
+                src="assets/hero-burger.webp"
+                alt="Hamburguesa Mordida completa recién armada"
+                width="700"
+                height="630"
+              >
+            </div>
+            <div class="layer-readout" aria-live="polite">
+              <span class="layer-badge" data-layer-badge>CAPA 1/6</span>
+              <span class="layer-name" data-layer-name>Pan brioche tostado + salsa de la casa</span>
+            </div>
+          </div>
+
+          <!-- Columna derecha: pósters adjuntos sincronizados al scroll -->
+          <div class="build-poster-col">
+            <div class="poster-deck" aria-label="Afiche de la promoción activa">
+              <button type="button" class="poster-card is-active" data-poster="0" data-menu-item="12" aria-label="Ver detalles de 2×1 Original">
+                <img src="assets/mordida-2x1.webp" alt="Afiche Doble Antojo 2×1 Original — 2 por $390" width="880" height="1100" loading="eager">
+                <span class="poster-tap-tag">Ver oferta ↗</span>
+              </button>
+              <button type="button" class="poster-card" data-poster="1" data-menu-item="13" aria-label="Ver detalles de Combo Doble">
+                <img src="assets/mordida-combo.webp" alt="Afiche Combo Completo — Doble Mordida + papas + limonada por $690" width="880" height="1100" loading="lazy">
+                <span class="poster-tap-tag">Ver combo ↗</span>
+              </button>
+              <button type="button" class="poster-card" data-poster="2" data-menu-item="14" aria-label="Ver detalles de Cajita Mordida">
+                <img src="assets/mordida-juguetes.webp" alt="Afiche Abrí la Diversión — Cajita Mordida con Rulo, Chispa y Mimo por $420" width="880" height="1100" loading="lazy">
+                <span class="poster-tap-tag">Ver cajita ↗</span>
+              </button>
+              <a class="poster-card" data-poster="3" href="#carta" aria-label="Explorar la carta para envío a domicilio">
+                <img src="assets/mordida-delivery.webp" alt="Afiche Del Antojo a tu Puerta — Envío gratis en combos en 20 a 30 minutos" width="880" height="1100" loading="lazy">
+                <span class="poster-tap-tag">Pedir ahora ↓</span>
+              </a>
+            </div>
+            <p class="scroll-hint-note">Bajá para armar la burger ↓</p>
+          </div>
+        </div>
+
+        <!-- Controles inferiores y barra de progreso -->
+        <div class="build-controls">
+          <nav class="promo-navigation" aria-label="Explorar promociones">
+            <button type="button" data-promo-step="0" aria-pressed="true"><span class="step-num">01 · </span>2×1</button>
+            <button type="button" data-promo-step="1" aria-pressed="false"><span class="step-num">02 · </span>Combo</button>
+            <button type="button" data-promo-step="2" aria-pressed="false"><span class="step-num">03 · </span>Juguetes</button>
+            <button type="button" data-promo-step="3" aria-pressed="false"><span class="step-num">04 · </span>Envío</button>
+          </nav>
+          <a class="skip-to-menu" href="#carta">Saltar a la carta ↓</a>
+        </div>
+        <div class="build-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- LA CARTA INTERACTIVA (BASADA EN EL PÓSTER DE MENÚ MORDIDA) -->
+    <section id="carta" class="mordida-menu-section" aria-labelledby="carta-heading">
+      <div class="menu-topbar">
+        <div class="menu-topbar-copy">
+          <span class="section-kicker">CARTA INTERACTIVA</span>
+          <p class="menu-topbar-hint">Tocá cualquier plato o promo para abrir su ficha y sumarlo al pedido.</p>
+        </div>
+        <div class="menu-filter-bar" role="group" aria-label="Filtrar secciones de la carta">
+          <button type="button" data-menu-filter="Todo" aria-pressed="true">Todo</button>
+          <button type="button" data-menu-filter="Burgers" aria-pressed="false">Burgers</button>
+          <button type="button" data-menu-filter="Papas" aria-pressed="false">Papas</button>
+          <button type="button" data-menu-filter="Bebidas" aria-pressed="false">Bebidas</button>
+          <button type="button" data-menu-filter="Promos" aria-pressed="false">Promos Web</button>
+        </div>
+      </div>
+
+      <!-- TABLERO IMPRESO INTERACTIVO -->
+      <div class="menu-board" data-active-filter="Todo">
+        <!-- Encabezado estilo póster -->
+        <header class="board-masthead">
+          <div class="board-brand">
+            <div class="board-logo-wrap">
+              <svg class="comic-rays board-rays-left" viewBox="0 0 48 44" aria-hidden="true">
+                <path d="M38 38 18 4 30 2 43 34Z"/>
+                <path d="M26 40 2 22 10 13 31 35Z"/>
+                <path d="M44 26 42 0 48 2 47 26Z"/>
+              </svg>
+              <h2 id="carta-heading" class="board-wordmark">mordida</h2>
+            </div>
+            <div class="board-subtitle-ribbon">
+              <span>LA CARTA. SIN VUELTAS.</span>
+            </div>
+          </div>
+          <div class="board-mascot-wrap">
+            <img
+              class="board-mascot-burger"
+              src="assets/mascot-burger.webp"
+              alt="Mascota hamburguesa de Mordida corriendo"
+              width="280"
+              height="250"
+              loading="lazy"
+            >
+          </div>
+        </header>
+
+        <!-- Grilla 2 columnas fiel al póster -->
+        <div class="board-columns">
+          <!-- Columna izquierda: BURGERS -->
+          <div class="board-box board-box--burgers" data-board-group="Burgers">
+            <div class="board-box-header">
+              <div class="board-box-title-row">
+                <h3>BURGERS</h3>
+                <svg class="comic-rays header-rays" viewBox="0 0 46 44" aria-hidden="true">
+                  <path d="M8 14 30 2 35 11 11 20Z"/>
+                  <path d="M12 24 44 17 45 27 13 30Z"/>
+                  <path d="M10 34 38 38 33 44 8 39Z"/>
+                </svg>
+              </div>
+              <img
+                class="board-cutout board-cutout--burger"
+                src="assets/menu-burger.webp"
+                alt="Hamburguesa doble con cheddar fundido"
+                width="264"
+                height="246"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="board-items-list">
+              <button type="button" class="board-item" data-menu-item="0" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">La Original</strong>
+                  <small class="item-desc">Carne, cheddar, tomate, lechuga y salsa de la casa.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$390</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+
+              <button type="button" class="board-item" data-menu-item="1" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">Doble Mordida</strong>
+                  <small class="item-desc">Dos medallones, doble cheddar y pan de sésamo.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$520</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+
+              <button type="button" class="board-item" data-menu-item="2" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">Smash de la casa</strong>
+                  <small class="item-desc">Doble smash, cebolla a la plancha y cheddar.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$490</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+
+              <button type="button" class="board-item" data-menu-item="3" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">La Picante</strong>
+                  <small class="item-desc">Carne, cheddar, jalapeños y mayo picante.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$450</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+
+              <button type="button" class="board-item" data-menu-item="4" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">BBQ Club</strong>
+                  <small class="item-desc">Carne, cebolla caramelizada y salsa barbacoa.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$470</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+
+              <button type="button" class="board-item" data-menu-item="5" data-menu-category="Burgers">
+                <span class="item-main">
+                  <strong class="item-title">Triple Antojo</strong>
+                  <small class="item-desc">Tres medallones, cheddar y salsa especial.</small>
+                </span>
+                <span class="item-side">
+                  <span class="item-price">$650</span>
+                  <span class="item-cue" aria-hidden="true">Ver +</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna derecha: PAPAS + BEBIDAS -->
+          <div class="board-right-stack">
+            <div class="board-box board-box--papas" data-board-group="Papas">
+              <div class="board-box-header">
+                <div class="board-box-title-row">
+                  <h3>PAPAS</h3>
+                  <svg class="comic-rays header-rays" viewBox="0 0 46 44" aria-hidden="true">
+                    <path d="M8 14 30 2 35 11 11 20Z"/>
+                    <path d="M12 24 44 17 45 27 13 30Z"/>
+                    <path d="M10 34 38 38 33 44 8 39Z"/>
+                  </svg>
+                </div>
+                <img
+                  class="board-cutout board-cutout--fries"
+                  src="assets/menu-fries.webp"
+                  alt="Caja roja de papas fritas doradas Mordida"
+                  width="235"
+                  height="188"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="board-items-list">
+                <button type="button" class="board-item" data-menu-item="6" data-menu-category="Papas">
+                  <span class="item-main">
+                    <strong class="item-title">Papas clásicas</strong>
+                    <small class="item-desc">Doradas con sal. Simple y perfecto.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$190</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+
+                <button type="button" class="board-item" data-menu-item="7" data-menu-category="Papas">
+                  <span class="item-main">
+                    <strong class="item-title">Papas con cheddar</strong>
+                    <small class="item-desc">Salsa de cheddar y verdeo.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$260</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+
+                <button type="button" class="board-item" data-menu-item="8" data-menu-category="Papas">
+                  <span class="item-main">
+                    <strong class="item-title">Papas picantes</strong>
+                    <small class="item-desc">Especias y mayo picante aparte.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$240</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+
+                <button type="button" class="board-item" data-menu-item="9" data-menu-category="Papas">
+                  <span class="item-main">
+                    <strong class="item-title">Papas para compartir</strong>
+                    <small class="item-desc">Porción grande y dos salsas a elección.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$340</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="board-box board-box--bebidas" data-board-group="Bebidas">
+              <div class="board-box-header">
+                <div class="board-box-title-row">
+                  <h3>BEBIDAS</h3>
+                  <svg class="comic-rays header-rays" viewBox="0 0 46 44" aria-hidden="true">
+                    <path d="M8 14 30 2 35 11 11 20Z"/>
+                    <path d="M12 24 44 17 45 27 13 30Z"/>
+                    <path d="M10 34 38 38 33 44 8 39Z"/>
+                  </svg>
+                </div>
+                <img
+                  class="board-cutout board-cutout--drink"
+                  src="assets/menu-drink.webp"
+                  alt="Vaso de limonada fresca con menta y hielo"
+                  width="158"
+                  height="205"
+                  loading="lazy"
+                >
+              </div>
+
+              <div class="board-items-list">
+                <button type="button" class="board-item" data-menu-item="10" data-menu-category="Bebidas">
+                  <span class="item-main">
+                    <strong class="item-title">Limonada de la casa</strong>
+                    <small class="item-desc">Limón, menta y mucho hielo. 400 ml.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$180</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+
+                <button type="button" class="board-item" data-menu-item="11" data-menu-category="Bebidas">
+                  <span class="item-main">
+                    <strong class="item-title">Limonada jengibre</strong>
+                    <small class="item-desc">Limón fresco y jengibre. 400 ml.</small>
+                  </span>
+                  <span class="item-side">
+                    <span class="item-price">$190</span>
+                    <span class="item-cue" aria-hidden="true">Ver +</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banda inferior: PROMOS WEB -->
+        <div class="board-box board-box--promos" data-board-group="Promos">
+          <div class="promos-banner-title">
+            <svg class="comic-rays promo-rays-l" viewBox="0 0 44 40" aria-hidden="true">
+              <path d="M36 10 10 2 7 10 34 16Z"/>
+              <path d="M36 22 2 20 3 29 35 28Z"/>
+              <path d="M36 33 14 39 18 40 38 37Z"/>
+            </svg>
+            <h3>PROMOS WEB</h3>
+            <svg class="comic-rays promo-rays-r" viewBox="0 0 44 40" aria-hidden="true">
+              <path d="M8 10 34 2 37 10 10 16Z"/>
+              <path d="M8 22 42 20 41 29 9 28Z"/>
+              <path d="M8 33 30 39 26 40 6 37Z"/>
+            </svg>
+          </div>
+
+          <div class="promos-columns">
+            <button type="button" class="promo-board-item" data-menu-item="12" data-menu-category="Promos">
+              <strong class="item-title">2×1 Original</strong>
+              <span class="promo-price-ribbon">
+                <svg class="mini-rays" viewBox="0 0 24 30" aria-hidden="true"><path d="M22 8 4 2 2 8 20 13ZM22 20 2 24 5 29 22 24Z"/></svg>
+                <span class="ribbon-tag">$390</span>
+                <svg class="mini-rays mini-rays--r" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 8 20 2 22 8 4 13ZM2 20 22 24 19 29 2 24Z"/></svg>
+              </span>
+              <small>Dos Originales por el precio de una.</small>
+            </button>
+
+            <button type="button" class="promo-board-item" data-menu-item="13" data-menu-category="Promos">
+              <strong class="item-title">Combo Doble</strong>
+              <span class="promo-price-ribbon">
+                <svg class="mini-rays" viewBox="0 0 24 30" aria-hidden="true"><path d="M22 8 4 2 2 8 20 13ZM22 20 2 24 5 29 22 24Z"/></svg>
+                <span class="ribbon-tag">$690</span>
+                <svg class="mini-rays mini-rays--r" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 8 20 2 22 8 4 13ZM2 20 22 24 19 29 2 24Z"/></svg>
+              </span>
+              <small>Doble Mordida + papas clásicas + limonada.</small>
+            </button>
+
+            <button type="button" class="promo-board-item promo-board-item--cajita" data-menu-item="14" data-menu-category="Promos">
+              <strong class="item-title">Cajita Mordida</strong>
+              <span class="promo-price-ribbon">
+                <svg class="mini-rays" viewBox="0 0 24 30" aria-hidden="true"><path d="M22 8 4 2 2 8 20 13ZM22 20 2 24 5 29 22 24Z"/></svg>
+                <span class="ribbon-tag">$420</span>
+                <svg class="mini-rays mini-rays--r" viewBox="0 0 24 30" aria-hidden="true"><path d="M2 8 20 2 22 8 4 13ZM2 20 22 24 19 29 2 24Z"/></svg>
+              </span>
+              <small>Mini burger + papas chicas + juguete sorpresa.</small>
+            </button>
+          </div>
+
+          <img
+            class="board-mascot-monster"
+            src="assets/mascot-monster.webp"
+            alt="Monstruo del Antojo de Cajita Mordida saludando"
+            width="165"
+            height="193"
+            loading="lazy"
+          >
+        </div>
+
+        <footer class="board-footer">
+          <span>Precios en pesos uruguayos · Menú y promociones ficticios · Demo Mordida</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- TU PEDIDO + PÓSTER DE ENVÍO -->
+    <section id="experiencia" class="mordida-order-section" aria-labelledby="pedido-heading">
+      <div class="order-layout">
+        <div class="order-ticket-col">
+          <div class="order-heading">
+            <span class="section-kicker section-kicker--red">TU COMANDA DE PRUEBA</span>
+            <h2 id="pedido-heading">ARMÁ TU MESA.</h2>
+            <p>Probá sumar, cambiar cantidades y armar tu pedido. Esta demo no envía pedidos ni realiza cobros.</p>
+          </div>
+
+          <div class="basket nb-ticket" data-basket>
+            <div class="ticket-header">
+              <span>TICKET MORDIDA #042</span>
+              <span class="ticket-badge" data-ticket-count>0 ítems</span>
+            </div>
+
+            <ul class="ticket-items" data-items>
+              <li class="ticket-empty">Tu pedido está vacío. Tocá cualquier plato de la carta para sumarlo.</li>
+            </ul>
+
+            <div class="ticket-footer">
+              <p class="total">
+                <span>Total estimado</span>
+                <strong data-total>$ 0</strong>
+              </p>
+              <div class="ticket-actions">
+                <button type="button" class="nb-btn nb-btn--red nb-btn--full" data-summary>Ver resumen del pedido →</button>
+                <button type="button" class="nb-btn nb-btn--paper" data-clear-cart hidden>Vaciar</button>
+              </div>
+              <output class="ticket-output" data-order-output aria-live="polite"></output>
+            </div>
+          </div>
+        </div>
+
+        <aside class="order-poster-col" aria-label="Información ilustrativa de envío">
+          <div class="delivery-poster-frame">
+            <img
+              src="assets/mordida-delivery.webp"
+              alt="Afiche Mordida: Del antojo a tu puerta, envío gratis en combos, 20 a 30 minutos"
+              width="880"
+              height="1100"
+              loading="lazy"
+            >
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CINÉTICO QUE SALE DESDE LAS LETRAS DEL MENÚ -->
+  <div class="mordida-modal-backdrop" id="mordida-modal" hidden aria-hidden="true">
+    <div class="modal-burst-rays" aria-hidden="true"></div>
+    <div
+      class="mordida-modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dish-title"
+      tabindex="-1"
+    >
+      <button type="button" class="modal-close-btn" data-modal-close aria-label="Cerrar ficha">×</button>
+
+      <div class="modal-media-pane">
+        <span class="modal-cat-badge" data-modal-category>BURGERS</span>
+        <span class="modal-promo-badge" data-modal-badge hidden>MÁS PEDIDA</span>
+        <img class="modal-photo" data-modal-photo src="" alt="">
+        <span class="modal-photo-caption">Imagen ilustrativa · Demo Mordida</span>
+      </div>
+
+      <div class="modal-detail-pane">
+        <p class="modal-eyebrow" data-modal-eyebrow>LA CARTA MORDIDA</p>
+        <h2 id="dish-title" class="modal-title" data-modal-title></h2>
+        <p class="modal-desc" data-modal-desc></p>
+
+        <ul class="modal-tags" data-modal-tags aria-label="Características"></ul>
+
+        <div class="modal-order-bar">
+          <div class="modal-qty" role="group" aria-label="Cantidad">
+            <button type="button" class="qty-btn" data-less aria-label="Reducir cantidad">−</button>
+            <output class="qty-val" data-qty-output aria-label="Cantidad seleccionada">1</output>
+            <button type="button" class="qty-btn" data-more aria-label="Aumentar cantidad">+</button>
+          </div>
+          <div class="modal-price-wrap">
+            <del class="modal-old-price" data-modal-old hidden></del>
+            <strong class="modal-total-price" data-modal-price>$ 390</strong>
+          </div>
+        </div>
+
+        <div class="modal-cta-stack">
+          <button type="button" class="nb-btn nb-btn--red nb-btn--lg nb-btn--full" data-confirm>
+            Sumar al pedido →
+          </button>
+          <button type="button" class="modal-decline" data-modal-close>Seguir mirando la carta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCK FLOTANTE DE PEDIDO -->
+  <a href="#experiencia" class="order-dock" data-order-dock hidden>
+    <span class="dock-dot" aria-hidden="true"></span>
+    <span data-dock-label>Ver pedido (0) · $ 0</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+
+  <!-- DATOS DE LA CARTA -->
+  <script type="application/json" id="menu-data">
+[
+  {"id":0,"category":"Burgers","name":"La Original","shortDesc":"Carne, cheddar, tomate, lechuga y salsa de la casa.","description":"Nuestro clásico sin vueltas: medallón jugoso a la plancha, cheddar fundido, tomate fresco, lechuga crujiente y la salsa secreta de la casa en pan brioche tostado.","tags":["Carne a la plancha","Cheddar","Salsa de la casa","Pan brioche"],"badge":"Clásica","price":390,"image":"../assets/comida-0.jpg"},
+  {"id":1,"category":"Burgers","name":"Doble Mordida","shortDesc":"Dos medallones, doble cheddar y pan de sésamo.","description":"Doble carne sellada al instante, doble capa de cheddar bien derretido, panceta crocante, vegetales frescos y pan artesanal de sésamo.","tags":["Doble carne","Doble cheddar","Pan de sésamo"],"badge":"Más pedida","price":520,"image":"../assets/comida-2.jpg"},
+  {"id":2,"category":"Burgers","name":"Smash de la casa","shortDesc":"Doble smash, cebolla a la plancha y cheddar.","description":"Dos medallones smash con bordes crocantes caramelizados, cebolla dorada a la plancha, cheddar americano y toque de mostaza dulce.","tags":["Doble smash","Borde crocante","Cebolla a la plancha"],"badge":"Especial","price":490,"image":"../assets/comida-1.jpg"},
+  {"id":3,"category":"Burgers","name":"La Picante","shortDesc":"Carne, cheddar, jalapeños y mayo picante.","description":"Para quienes piden fuego: carne jugosa, cheddar fundido, rodajas de jalapeño encurtido y nuestra mayo picante ahumada.","tags":["Jalapeños","Mayo picante","Cheddar"],"badge":"Picante","price":450,"image":"../assets/comida-0.jpg"},
+  {"id":4,"category":"Burgers","name":"BBQ Club","shortDesc":"Carne, cebolla caramelizada y salsa barbacoa.","description":"Medallón jugoso bañado en barbacoa ahumada casera, cebolla lentamente caramelizada y queso cheddar en pan dorado.","tags":["Barbacoa ahumada","Cebolla caramelizada","Cheddar"],"badge":"Ahumada","price":470,"image":"../assets/comida-1.jpg"},
+  {"id":5,"category":"Burgers","name":"Triple Antojo","shortDesc":"Tres medallones, cheddar y salsa especial.","description":"La torre definitiva de Mordida: tres medallones jugosos, triple cheddar derretido y doble ración de salsa especial de la casa.","tags":["Triple carne","Triple cheddar","Salsa especial"],"badge":"XL","price":650,"image":"../assets/comida-2.jpg"},
+  {"id":6,"category":"Papas","name":"Papas clásicas","shortDesc":"Doradas con sal. Simple y perfecto.","description":"Bastones gruesos fritos al punto justo: crocantes por fuera, cremosas por dentro y lluvia de sal fina.","tags":["Crujientes","Sal fina","Recién hechas"],"badge":"Clásicas","price":190,"image":"../assets/comida-3.jpg"},
+  {"id":7,"category":"Papas","name":"Papas con cheddar","shortDesc":"Salsa de cheddar y verdeo.","description":"Nuestras papas doradas cubiertas con salsa tibia de queso cheddar cremoso y cebolla de verdeo picada fresca.","tags":["Cheddar tibio","Verdeo fresco","Porción generosa"],"badge":"Favoritas","price":260,"image":"../assets/comida-3.jpg"},
+  {"id":8,"category":"Papas","name":"Papas picantes","shortDesc":"Especias y mayo picante aparte.","description":"Papas espolvoreadas con nuestro mix de pimentón ahumado y ají molido, acompañadas de un potecito de mayo picante.","tags":["Mix de especias","Mayo picante","Toque ahumado"],"badge":"Con onda","price":240,"image":"../assets/comida-3.jpg"},
+  {"id":9,"category":"Papas","name":"Papas para compartir","shortDesc":"Porción grande y dos salsas a elección.","description":"Bandeja tamaño mesa para picar de a dos o tres. Incluye dos salsas a elección: cheddar, barbacoa, alioli o mayo picante.","tags":["Tamaño XL","2 salsas","Para compartir"],"badge":"Para la mesa","price":340,"image":"../assets/comida-3.jpg"},
+  {"id":10,"category":"Bebidas","name":"Limonada de la casa","shortDesc":"Limón, menta y mucho hielo. 400 ml.","description":"Exprimida en el momento con limones frescos, hojas de menta machacadas y hielo picado. Refrescante de verdad. 400 ml.","tags":["400 ml","Menta fresca","Mucho hielo"],"badge":"Bien fría","price":180,"image":"../assets/lemonade.jpg"},
+  {"id":11,"category":"Bebidas","name":"Limonada jengibre","shortDesc":"Limón fresco y jengibre. 400 ml.","description":"Limón recién exprimido con infusión natural de jengibre fresco y hielo. Chispeante y cítrica. 400 ml.","tags":["400 ml","Jengibre natural","Cítrica"],"badge":"Refrescante","price":190,"image":"../assets/lemonade.jpg"},
+  {"id":12,"category":"Promos","name":"2×1 Original","shortDesc":"Dos Originales por el precio de una.","description":"Dos hamburguesas La Original completísimas por el precio de una sola. Ideal para compartir o doblar el antojo. Promo ficticia exclusiva web.","tags":["2 Burgers Originales","Ahorrás $390","Exclusiva Web"],"badge":"PROMO 2×1","price":390,"old":780,"image":"assets/mordida-2x1.webp","isPoster":true},
+  {"id":13,"category":"Promos","name":"Combo Doble","shortDesc":"Doble Mordida + papas clásicas + limonada.","description":"Todo el antojo en un solo combo: una Doble Mordida + papas clásicas doradas + limonada de la casa bien fría. Envío gratis ilustrativo.","tags":["Doble Mordida","Papas clásicas","Limonada","Envío gratis"],"badge":"AHORRÁS $200","price":690,"old":890,"image":"assets/mordida-combo.webp","isPoster":true},
+  {"id":14,"category":"Promos","name":"Cajita Mordida","shortDesc":"Mini burger + papas chicas + juguete sorpresa.","description":"Mini burger jugosa con queso, papas chicas crocantes y uno de nuestros tres Monstruos del Antojo sorpresa: Rulo, Chispa o Mimo. Colección ficticia.","tags":["Mini burger","Papas chicas","Juguete Rulo/Chispa/Mimo"],"badge":"COLECCIÓN","price":420,"image":"assets/mordida-juguetes.webp","isPoster":true}
+]
+  </script>
+
+  <!-- FOOTER NEOBRUTALISTA CREALIA / MORDIDA -->
+  <footer class="brand-ending brasa-ending mordida-ending">
+    <div class="brasa-last-bite">
+      <h2>¿Y TU RECETA?</h2>
+      <p>Mordida es una demo. Tu local tiene su propio sabor, su propia carta y su propia personalidad.</p>
+      <a href="#carta" class="nb-btn nb-btn--paper">Otra vuelta por la carta ↑</a>
+    </div>
+
+    <div class="brasa-ticket">
+      <span class="ticket-title">Una web a tu gusto</span>
+      <dl>
+        <div><dt>Diseño</dt><dd>Con tu identidad</dd></div>
+        <div><dt>Contenido</dt><dd>Tu propia carta</dd></div>
+        <div><dt>Funciones</dt><dd>Las que necesites</dd></div>
+      </dl>
+      <p>Esta demo es solo para probar. El pedido no se envía ni se cobra.</p>
+      <a class="nb-btn nb-btn--red nb-btn--full" href="https://wa.me/59892050059?text=Hola%20Crealia%2C%20explor%C3%A9%20la%20demo%20Mordida.%20Quiero%20conversar%20sobre%20una%20web%20dise%C3%B1ada%20para%20mi%20negocio%20y%20mis%20necesidades." target="_blank" rel="noopener noreferrer">
+        Cocinar mi idea →
+      </a>
+    </div>
+
+    <div class="brasa-bottom">
+      <span class="end-wordmark">mordida</span>
+      <p>Una demo de Crealia. Podemos crear algo distinto para tu negocio.</p>
+      <nav aria-label="Enlaces de la demo">
+        <a href="../../#posibilidades">Otras demos</a>
+        <a href="../creditos.html">Créditos</a>
+        <a href="#contenido">Volver arriba</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
