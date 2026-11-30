@@ -1,0 +1,209 @@
+{
+  "note": "Imágenes generadas con ImageGen integrado para demo. Partes ocultas reconstruidas; look Entre Calles incluye piernas y calzado interpretados. No son modelos 3D.",
+  "looks": [
+    {
+      "index": 0,
+      "title": "Atelier Negro",
+      "image": "look-01-atelier.png",
+      "products": [
+        "look-0-a",
+        "look-0-b",
+        "extra-aros-dorados-atelier"
+      ]
+    },
+    {
+      "index": 1,
+      "title": "Sastrería Ónix",
+      "image": "look-02-sastreria.png",
+      "products": [
+        "look-1-a",
+        "look-1-b",
+        "extra-top-satinado-negro",
+        "extra-stilettos-negros"
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Edición Champagne",
+      "image": "look-03-champagne.png",
+      "products": [
+        "look-2-a",
+        "look-2-b"
+      ]
+    },
+    {
+      "index": 3,
+      "title": "Entre Calles",
+      "image": "look-04-entre-calles.png",
+      "products": [
+        "look-3-a",
+        "look-3-b"
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Borgoña de Ciudad",
+      "image": "look-05-borgona.png",
+      "products": [
+        "look-4-a",
+        "look-4-b",
+        "extra-pantalon-negro-recto",
+        "extra-botines-negros",
+        "extra-tote-borgona"
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Palazzo Marfil",
+      "image": "look-06-palazzo.png",
+      "products": [
+        "look-5-a",
+        "look-5-b",
+        "extra-pantalon-palazzo-negro",
+        "extra-zapatos-planos-negros"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "look-0-a",
+      "name": "Vestido Satinado Nocturno",
+      "lookIndex": 0,
+      "image": "producto-look-0-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-0-b",
+      "name": "Sandalias Tira Borgoña",
+      "lookIndex": 0,
+      "image": "producto-look-0-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-1-a",
+      "name": "Blazer Sastrero Ónix",
+      "lookIndex": 1,
+      "image": "producto-look-1-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-1-b",
+      "name": "Pantalón Pinzado Ónix",
+      "lookIndex": 1,
+      "image": "producto-look-1-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-2-a",
+      "name": "Vestido Gala Champagne",
+      "lookIndex": 2,
+      "image": "producto-look-2-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-2-b",
+      "name": "Aros Esculturales Oro",
+      "lookIndex": 2,
+      "image": "producto-look-2-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-3-a",
+      "name": "Abrigo Escocia",
+      "lookIndex": 3,
+      "image": "producto-look-3-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-3-b",
+      "name": "Bolso Trama Borgoña",
+      "lookIndex": 3,
+      "image": "producto-look-3-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-4-a",
+      "name": "Tapado Lana Borgoña",
+      "lookIndex": 4,
+      "image": "producto-look-4-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-4-b",
+      "name": "Polera Cashmere Arena",
+      "lookIndex": 4,
+      "image": "producto-look-4-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-5-a",
+      "name": "Camisa Seda Marfil",
+      "lookIndex": 5,
+      "image": "producto-look-5-a.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "look-5-b",
+      "name": "Clutch Atelier Borgoña",
+      "lookIndex": 5,
+      "image": "producto-look-5-b.png",
+      "existingCatalog": true
+    },
+    {
+      "id": "extra-top-satinado-negro",
+      "name": "Top satinado negro",
+      "lookIndex": 1,
+      "image": "producto-extra-top-satinado-negro.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-stilettos-negros",
+      "name": "Stilettos negros",
+      "lookIndex": 1,
+      "image": "producto-extra-stilettos-negros.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-pantalon-negro-recto",
+      "name": "Pantalón negro recto",
+      "lookIndex": 4,
+      "image": "producto-extra-pantalon-negro-recto.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-botines-negros",
+      "name": "Botines negros",
+      "lookIndex": 4,
+      "image": "producto-extra-botines-negros.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-tote-borgona",
+      "name": "Tote borgoña",
+      "lookIndex": 4,
+      "image": "producto-extra-tote-borgona.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-pantalon-palazzo-negro",
+      "name": "Pantalón palazzo negro",
+      "lookIndex": 5,
+      "image": "producto-extra-pantalon-palazzo-negro.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-zapatos-planos-negros",
+      "name": "Zapatos planos negros",
+      "lookIndex": 5,
+      "image": "producto-extra-zapatos-planos-negros.png",
+      "existingCatalog": false
+    },
+    {
+      "id": "extra-aros-dorados-atelier",
+      "name": "Aros dorados Atelier",
+      "lookIndex": 0,
+      "image": "producto-extra-aros-dorados-atelier.png",
+      "existingCatalog": false
+    }
+  ]
+}

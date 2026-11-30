@@ -1,29 +1,8 @@
-import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, forwardRef } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
 
-const TILES = 8;
-const OVERLAP = 2.4;
-const DRAG_THRESHOLD = 5;
-const SPRING = 112;
-const SETTLE_SPEED = 8;
-const TO_RAD = Math.PI / 180;
+const DRAG_THRESHOLD = 11;
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-const wrap = deg => ((((deg + 180) % 360) + 360) % 360) - 180;
-const easeOut = t => 1 - Math.pow(1 - t, 4);
-
-const rotateX = (p, deg) => {
-  const r = deg * TO_RAD;
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
-};
-
-const rotateY = (p, deg) => {
-  const r = deg * TO_RAD;
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
-};
 
 const usePrefersReducedMotion = () => {
   const [reduced, setReduced] = useState(false);
@@ -38,303 +17,188 @@ const usePrefersReducedMotion = () => {
   return reduced;
 };
 
+/**
+ * Compute exact pixel rectangle rendered by an <img> with object-fit: contain,
+ * including letterboxing margins so SVG garment polygons align precisely on any viewport/resize.
+ */
+function computeContainedRect(containerW, containerH, naturalW, naturalH) {
+  if (!containerW || !containerH || !naturalW || !naturalH) {
+    return { left: 0, top: 0, width: containerW, height: containerH };
+  }
+  const boxRatio = containerW / containerH;
+  const imgRatio = naturalW / naturalH;
+  let width, height;
+  if (imgRatio > boxRatio) {
+    width = containerW;
+    height = containerW / imgRatio;
+  } else {
+    height = containerH;
+    width = containerH * imgRatio;
+  }
+  const left = (containerW - width) / 2;
+  // object-position: center bottom aligns all feet on the exact same studio floor line
+  const top = containerH - height;
+  return { left, top, width, height };
+}
+
+/**
+ * Billboard Orbital Silhouette Carousel:
+ * - Renders 6 full-body transparent PNG silhouettes with ZERO cards, ZERO tiles, ZERO frames.
+ * - Always billboard-oriented toward the camera (never edge-on flat panels or mirrored backs).
+ * - Smooth orbital depth via elliptical X/Y, scale, z-index, atmospheric fade, and contact shadows.
+ * - Active front silhouette exposes precision object-fit:contain polygon hit areas directly on stage.
+ */
 const CircularCarousel3D = forwardRef(function CircularCarousel3D(
   {
     items,
-    cardWidth = 300,
-    aspectRatio = 0.68,
-    gap = 42,
-    curve = 0.52,
-    tilt = -4,
-    perspective = 2300,
-    autoplay = 'drift',
-    speed = 6.5,
+    autoplay = true,
     pausedExternally = false,
-    hiddenIndex = null,
-    draggable = true,
-    momentum = 0.55,
-    snap = true,
-    pauseOnHover = true,
-    parallax = 0.42,
-    stretch = 0.5,
-    depthFade = 0.36,
-    fadeColor = '#f3ece4',
+    activeGarmentId = null,
+    selectedGarmentId = null,
+    showIntroGuide = false,
     onChange,
-    onSelectLook
+    onGarmentHover,
+    onGarmentClick,
+    onInteract
   },
   ref
 ) {
   const count = items.length;
   const reduced = usePrefersReducedMotion();
-  const cardW = Math.max(120, cardWidth);
-  const cardH = cardW / clamp(aspectRatio, 0.4, 2);
-  const step = 360 / count;
-  const curveValue = clamp(curve, 0, 1);
 
-  const radius = useMemo(() => {
-    const n = Math.max(count, 3);
-    const pitch = cardW + gap;
-    const chord = pitch / (2 * Math.sin(Math.PI / n));
-    const arc = (n * pitch) / (2 * Math.PI);
-    return Math.max(chord + (arc - chord) * curveValue, cardW * 0.7);
-  }, [count, cardW, gap, curveValue]);
-
-  const tiles = useMemo(() => {
-    const total = curveValue > 0.001 ? TILES : 1;
-    const length = cardW / total;
-    const bend = curveValue > 0.001 ? radius / curveValue : 0;
-    return Array.from({ length: total }, (_, index) => {
-      const start = index * length - (index > 0 ? OVERLAP / 2 : 0);
-      const end = (index + 1) * length + (index < total - 1 ? OVERLAP / 2 : 0);
-      const center = (start + end) / 2 - cardW / 2;
-      const alpha = bend ? center / bend : 0;
-      const shift = bend ? bend * Math.sin(alpha) : center;
-      const sink = bend ? bend * (1 - Math.cos(alpha)) : 0;
-      const turn = (alpha * 180) / Math.PI;
-      return {
-        index,
-        total,
-        start,
-        end,
-        size: end - start,
-        move: `translate3d(${shift}px, 0px, ${-sink}px) rotateY(${turn}deg)`
-      };
-    });
-  }, [cardW, curveValue, radius]);
-
-  const rootRef = useRef(null);
   const stageRef = useRef(null);
-  const cameraRef = useRef(null);
-  const ringRef = useRef(null);
-  const cardRefs = useRef([]);
-  const wakeRef = useRef(() => {});
-  const measureRef = useRef(() => {});
-  const activeRef = useRef(0);
-
-  const [active, setActive] = useState(0);
-  const [hoveredIdx, setHoveredIdx] = useState(null);
-  const [ready, setReady] = useState(false);
-  const [dragging, setDragging] = useState(false);
-  const readyRef = useRef(false);
-  readyRef.current = ready;
-
-  const stateRef = useRef({
-    angle: 0,
-    velocity: 0,
-    target: null,
-    dir: -1,
-    press: null,
-    drag: false,
-    hover: false,
-    pointer: { inside: false, x: 0, y: 0 },
-    yaw: 0,
-    pitch: 0,
-    intro: null,
-    introDone: false,
-    holdUntil: 0,
-    suppressClick: false,
-    wheelTimer: 0,
-    fit: 1,
-    shift: 0,
-    last: 0
-  });
-
-  const settingsRef = useRef({});
-  settingsRef.current = {
-    count,
-    step,
-    radius,
-    tilt,
-    perspective,
-    cardW,
-    cardH,
-    autoplay: reduced || pausedExternally ? 'off' : autoplay,
-    speed,
-    draggable,
-    momentum: clamp(momentum, 0, 1),
-    snap,
-    pauseOnHover,
-    parallax: reduced ? 0 : clamp(parallax, 0, 1),
-    stretch: reduced ? 0 : clamp(stretch, 0, 1),
-    depthFade: clamp(depthFade, 0, 1),
-    reduced,
-    pausedExternally
-  };
-
+  const itemRefs = useRef([]);
+  const activeImgBoxRef = useRef(null);
+  const activeImgRef = useRef(null);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
-  useEffect(() => {
-    let cancelled = false;
-    const load = src =>
-      new Promise(resolve => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.onload = () => (img.decode ? img.decode().then(resolve, resolve) : resolve());
-        img.onerror = resolve;
-        img.src = src;
-      });
-    Promise.race([
-      Promise.all(items.map(it => load(it.src))),
-      new Promise(r => setTimeout(r, 1800))
-    ]).then(() => {
-      if (cancelled) return;
-      stateRef.current.introDone = false;
-      stateRef.current.intro = null;
-      setReady(true);
-      wakeRef.current();
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [items]);
+  const [active, setActive] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [containRect, setContainRect] = useState(null);
+
+  const activeRef = useRef(0);
+  const stateRef = useRef({
+    pos: 0, // continuous circular index (0..count)
+    targetPos: null,
+    velocity: 0,
+    hover: false,
+    focused: false,
+    drag: null,
+    suppressClick: false,
+    holdUntil: 0,
+    lastTime: 0,
+    width: 1000,
+    height: 540
+  });
+
+  const cfgRef = useRef({});
+  cfgRef.current = {
+    count,
+    reduced,
+    autoplay: autoplay && !reduced && !pausedExternally,
+    pausedExternally
+  };
+
+  const wakeRef = useRef(() => {});
+
+  const wrapDelta = useCallback(
+    delta => {
+      let d = ((delta % count) + count) % count;
+      if (d > count / 2) d -= count;
+      return d;
+    },
+    [count]
+  );
+
+  // Measure active silhouette's exact rendered object-fit:contain box for pixel-accurate polygons
+  const measureActiveContain = useCallback(() => {
+    const box = activeImgBoxRef.current;
+    const img = activeImgRef.current;
+    if (!box) return;
+    const cw = box.clientWidth;
+    const ch = box.clientHeight;
+    const nw = img?.naturalWidth || 1024;
+    const nh = img?.naturalHeight || 1536;
+    if (cw > 0 && ch > 0) {
+      setContainRect(computeContainedRect(cw, ch, nw, nh));
+    }
+  }, []);
 
   useLayoutEffect(() => {
-    const root = rootRef.current;
-    const stage = stageRef.current;
-    const camera = cameraRef.current;
-    const ring = ringRef.current;
-    if (!root || !stage || !camera || !ring) return undefined;
+    measureActiveContain();
+    const box = activeImgBoxRef.current;
+    if (!box) return undefined;
+    const ro = new ResizeObserver(measureActiveContain);
+    ro.observe(box);
+    window.addEventListener('resize', measureActiveContain);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', measureActiveContain);
+    };
+  }, [active, measureActiveContain]);
 
-    const state = stateRef.current;
+  // Orbital animation loop
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    const st = stateRef.current;
     let raf = 0;
     let visible = true;
 
-    const nearest = angle => Math.round(angle / settingsRef.current.step) * settingsRef.current.step;
-
-    const measure = () => {
-      const s = settingsRef.current;
-      const rect = root.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const width = rect.width * 0.92;
-      const height = rect.height * 0.83;
-      const P = s.perspective;
-      let minX = Infinity,
-        maxX = -Infinity,
-        minY = Infinity,
-        maxY = -Infinity;
-      const corners = [
-        [-s.cardW / 2, -s.cardH / 2],
-        [s.cardW / 2, -s.cardH / 2],
-        [-s.cardW / 2, s.cardH / 2],
-        [s.cardW / 2, s.cardH / 2]
-      ];
-      for (let a = -180; a <= 180; a += 15) {
-        for (const [cx, cy] of corners) {
-          let p = rotateX(rotateY([cx, cy, s.radius], a), s.tilt);
-          p = [p[0], p[1], p[2] - s.radius];
-          if (p[2] >= P * 0.95) continue;
-          const k = P / (P - p[2]);
-          minX = Math.min(minX, p[0] * k);
-          maxX = Math.max(maxX, p[0] * k);
-          minY = Math.min(minY, p[1] * k);
-          maxY = Math.max(maxY, p[1] * k);
-        }
-      }
-      const fit = Math.min(1, width / Math.max(maxX - minX, 1), height / Math.max(maxY - minY, 1));
-      state.fit = fit;
-      state.shift = -((minY + maxY) / 2) * fit;
-      stage.style.perspective = `${P}px`;
-      stage.style.transform = `translate3d(0, ${state.shift}px, 0) scale(${fit})`;
-    };
-    measureRef.current = measure;
-
-    const advance = (s, dt, now) => {
-      if (!state.introDone && readyRef.current) {
-        if (!state.intro) {
-          if (s.reduced) state.introDone = true;
-          else state.intro = { start: now };
-        }
-        if (state.intro && now - state.intro.start >= 1350) {
-          state.intro = null;
-          state.introDone = true;
-        }
-      }
-
-      const paused =
-        s.pausedExternally || (s.pauseOnHover && state.hover) || state.drag || now < state.holdUntil;
-      const cruise = s.autoplay === 'drift' && !paused && !state.intro ? s.speed * state.dir : 0;
-      let busy = Boolean(state.intro) || state.drag;
-
-      if (state.drag || state.intro) {
-        state.velocity = state.drag ? state.velocity : 0;
-      } else if (state.target !== null) {
-        let remaining = dt;
-        const damping = 2 * Math.sqrt(SPRING);
-        while (remaining > 0) {
-          const h = Math.min(remaining, 1 / 240);
-          const accel = SPRING * (state.target - state.angle) - damping * state.velocity;
-          state.velocity += accel * h;
-          state.angle += state.velocity * h;
-          remaining -= h;
-        }
-        if (Math.abs(state.target - state.angle) < 0.01 && Math.abs(state.velocity) < 0.04) {
-          state.angle = state.target;
-          state.velocity = 0;
-          state.target = null;
-        }
-        busy = true;
-      } else {
-        const tau = 0.2 + s.momentum * 1.35;
-        state.velocity += (cruise - state.velocity) * (1 - Math.exp(-dt / tau));
-        state.angle += state.velocity * dt;
-        if (cruise === 0 && s.snap && !s.pausedExternally && Math.abs(state.velocity) < SETTLE_SPEED) {
-          const target = nearest(state.angle);
-          if (Math.abs(target - state.angle) > 0.05) state.target = target;
-        }
-        busy = busy || cruise !== 0 || Math.abs(state.velocity) > 0.02 || state.target !== null;
-      }
-
-      if (now < state.holdUntil && !s.pausedExternally) busy = true;
-
-      const ease = 1 - Math.exp(-dt / 0.3);
-      const aimYaw = state.pointer.inside && !s.pausedExternally ? state.pointer.x * s.parallax * 8 : 0;
-      const aimPitch = state.pointer.inside && !s.pausedExternally ? -state.pointer.y * s.parallax * 5 : 0;
-      state.yaw += (aimYaw - state.yaw) * ease;
-      state.pitch += (aimPitch - state.pitch) * ease;
-      if (Math.abs(aimYaw - state.yaw) > 0.01 || Math.abs(aimPitch - state.pitch) > 0.01) busy = true;
-
-      return busy;
+    const measureStage = () => {
+      const r = stage.getBoundingClientRect();
+      st.width = Math.max(300, r.width);
+      st.height = Math.max(360, r.height);
     };
 
-    const render = (s, now) => {
-      const elapsed = state.intro ? now - state.intro.start : 0;
-      const swell = 1 + s.stretch * 0.1 * Math.min(1, Math.abs(state.velocity) / 360);
-      const spinOffset = state.intro ? -28 * (1 - easeOut(clamp(elapsed / 1350, 0, 1))) : 0;
-      const angle = state.angle + spinOffset;
-      const R = s.radius * swell;
+    const renderOrbit = () => {
+      const n = cfgRef.current.count;
+      const small = st.width < 680;
+      const radiusX = small ? st.width * 0.41 : Math.min(st.width * 0.4, 460);
+      const liftY = small ? 30 : 48;
 
-      // Subtle living breathing sway when idle and not reduced
-      const breath = !s.reduced && !s.pausedExternally ? Math.sin(now * 0.00085) * 0.65 : 0;
+      for (let i = 0; i < n; i++) {
+        const el = itemRefs.current[i];
+        if (!el) continue;
+        const delta = wrapDelta(i - st.pos);
+        const theta = (delta / n) * Math.PI * 2; // 0 at front, ±PI at back
+        const sinT = Math.sin(theta);
+        const cosT = Math.cos(theta); // +1 front, -1 back
+        const depth = (cosT + 1) / 2; // 1 front, 0 back
 
-      camera.style.transform = `translate3d(0, 0, ${-R}px) rotateX(${(s.tilt + state.pitch + breath).toFixed(3)}deg) rotateY(${state.yaw.toFixed(3)}deg)`;
-      ring.style.transform = `rotateY(${angle.toFixed(3)}deg)`;
+        // True perspective foreshortening: back-side silhouettes sit cleanly in the
+        // open corridors between front & flanks, while dead-back (180°) dissolves
+        // completely so zero ghost limbs ever poke behind the active center silhouette.
+        const foreshorten = 0.36 + 0.64 * depth;
+        const x = sinT * radiusX * foreshorten;
+        const y = -(1 - depth) * liftY;
+        const scale = small
+          ? 0.56 + 0.44 * Math.pow(depth, 1.05)
+          : 0.58 + 0.42 * Math.pow(depth, 1.05);
 
-      for (let index = 0; index < s.count; index++) {
-        const card = cardRefs.current[index];
-        if (!card) continue;
-        const base = index * s.step;
-        const reach = Math.abs(wrap(base + state.angle));
-        let radiusMult = 1;
-        if (state.intro) {
-          const delay = (reach / 180) * 340;
-          const p = easeOut(clamp((elapsed - delay) / 960, 0, 1));
-          radiusMult = 1 + 0.52 * (1 - p);
+        let opacity;
+        const hideCutoff = small ? 0.42 : 0.14;
+        if (depth < hideCutoff) {
+          opacity = 0;
+        } else {
+          const norm = (depth - hideCutoff) / (1 - hideCutoff);
+          opacity = small
+            ? 0.22 + 0.78 * Math.pow(norm, 1.2)
+            : 0.24 + 0.76 * Math.pow(norm, 1.35);
         }
-        const world = wrap(base + angle);
-        const facing = Math.cos(world * TO_RAD); // 1 at front, -1 at back
-        const frontBoost = Math.max(0, (facing - 0.72) / 0.28);
-        const floatY = !s.reduced && !s.pausedExternally ? Math.sin(now * 0.0014 + index * 1.15) * 3.5 : 0;
-        const r = R * radiusMult + frontBoost * 18;
 
-        card.style.transform = `rotateY(${base}deg) translateZ(${r.toFixed(2)}px) translateY(${floatY.toFixed(2)}px)`;
-        const fade = s.depthFade * Math.pow((1 - facing) / 2, 1.2);
-        card.style.setProperty('--cc-depth', fade.toFixed(3));
-        card.style.setProperty('--cc-front', frontBoost.toFixed(3));
-        card.dataset.front = facing > 0.78 ? 'true' : 'false';
+        const zIndex = Math.round(10 + depth * 40);
+
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+        el.style.zIndex = String(zIndex);
+        el.style.setProperty('--sil-depth', depth.toFixed(3));
+        el.dataset.front = Math.abs(delta) < 0.28 ? 'true' : 'false';
       }
 
-      const idx = ((Math.round(-state.angle / s.step) % s.count) + s.count) % s.count || 0;
+      const idx = ((Math.round(st.pos) % n) + n) % n;
       if (idx !== activeRef.current) {
         activeRef.current = idx;
         setActive(idx);
@@ -342,35 +206,62 @@ const CircularCarousel3D = forwardRef(function CircularCarousel3D(
       }
     };
 
-    const frame = now => {
+    const stepFrame = now => {
       raf = 0;
-      const s = settingsRef.current;
-      const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 1 / 60;
-      state.last = now;
-      const busy = advance(s, dt, now);
-      render(s, now);
-      if (busy && visible && !document.hidden) raf = requestAnimationFrame(frame);
-      else state.last = 0;
+      const cfg = cfgRef.current;
+      const dt = st.lastTime ? Math.min((now - st.lastTime) / 1000, 0.05) : 1 / 60;
+      st.lastTime = now;
+
+      let busy = false;
+      const isPaused =
+        cfg.pausedExternally || st.hover || st.focused || Boolean(st.drag?.active) || now < st.holdUntil;
+
+      if (st.drag?.active) {
+        const diff = st.drag.targetPos - st.pos;
+        st.pos += diff * 0.28;
+        busy = true;
+      } else if (st.targetPos !== null) {
+        const diff = st.targetPos - st.pos;
+        if (Math.abs(diff) < 0.0015 && Math.abs(st.velocity) < 0.01) {
+          st.pos = st.targetPos;
+          st.targetPos = null;
+          st.velocity = 0;
+        } else {
+          // Critically damped spring for silky snap with zero bounce/jank
+          const k = 76;
+          const d = 2 * Math.sqrt(k);
+          const acc = k * diff - d * st.velocity;
+          st.velocity += acc * dt;
+          st.pos += st.velocity * dt;
+          busy = true;
+        }
+      } else if (cfg.autoplay && !isPaused) {
+        // Gentle orbital cruise (~0.135 looks/sec)
+        st.pos += 0.135 * dt;
+        busy = true;
+      } else if (now < st.holdUntil && cfg.autoplay && !cfg.pausedExternally) {
+        busy = true;
+      }
+
+      renderOrbit();
+      if (busy && visible && !document.hidden) {
+        raf = requestAnimationFrame(stepFrame);
+      } else {
+        st.lastTime = 0;
+      }
     };
 
     const wake = () => {
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(stepFrame);
     };
     wakeRef.current = wake;
 
-    const onVisibility = () => {
-      if (document.hidden) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-        state.last = 0;
-      } else wake();
-    };
-
     const ro = new ResizeObserver(() => {
-      measure();
-      wake();
+      measureStage();
+      renderOrbit();
+      measureActiveContain();
     });
-    ro.observe(root);
+    ro.observe(stage);
 
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -378,320 +269,427 @@ const CircularCarousel3D = forwardRef(function CircularCarousel3D(
       else {
         cancelAnimationFrame(raf);
         raf = 0;
-        state.last = 0;
+        st.lastTime = 0;
       }
     });
-    io.observe(root);
+    io.observe(stage);
 
-    const onWheel = event => {
-      const s = settingsRef.current;
-      if (!s.draggable || s.pausedExternally) return;
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
-      if (!delta) return;
-      event.preventDefault();
-      const perPixel = 180 / (Math.PI * s.radius * state.fit);
-      state.target = null;
-      state.angle -= delta * perPixel;
-      state.velocity = -delta * perPixel * 28;
-      state.holdUntil = performance.now() + 2400;
-      clearTimeout(state.wheelTimer);
-      state.wheelTimer = setTimeout(() => {
-        if (settingsRef.current.snap) state.target = nearest(state.angle + state.velocity * 0.12);
-        wake();
-      }, 150);
-      wake();
+    const onVis = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        st.lastTime = 0;
+      } else wake();
     };
+    document.addEventListener('visibilitychange', onVis);
 
-    root.addEventListener('wheel', onWheel, { passive: false });
-    document.addEventListener('visibilitychange', onVisibility);
-
-    measure();
-    render(settingsRef.current, performance.now());
+    measureStage();
+    renderOrbit();
     wake();
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
-      clearTimeout(state.wheelTimer);
-      root.removeEventListener('wheel', onWheel);
-      document.removeEventListener('visibilitychange', onVisibility);
+      document.removeEventListener('visibilitychange', onVis);
     };
-  }, []);
-
-  useLayoutEffect(() => {
-    measureRef.current();
-    wakeRef.current();
-  }, [radius, cardW, cardH, tilt, perspective, count]);
+  }, [wrapDelta, measureActiveContain]);
 
   useEffect(() => {
     wakeRef.current();
-  }, [autoplay, pausedExternally, speed]);
+  }, [autoplay, pausedExternally]);
 
-  const focusIndex = useCallback(index => {
-    const state = stateRef.current;
-    const s = settingsRef.current;
-    let target = -index * s.step;
-    target += 360 * Math.round((state.angle - target) / 360);
-    state.target = target;
-    state.holdUntil = performance.now() + 3600;
-    wakeRef.current();
-  }, []);
+  const focusIndex = useCallback(
+    index => {
+      const st = stateRef.current;
+      const clean = ((index % count) + count) % count;
+      const delta = wrapDelta(clean - st.pos);
+      if (cfgRef.current.reduced) {
+        st.pos = clean;
+        st.targetPos = null;
+        st.velocity = 0;
+      } else {
+        st.targetPos = st.pos + delta;
+        st.velocity = 0;
+      }
+      st.holdUntil = performance.now() + 4200;
+      wakeRef.current();
+    },
+    [count, wrapDelta]
+  );
 
-  const stepBy = useCallback(delta => {
-    const state = stateRef.current;
-    const s = settingsRef.current;
-    const base = state.target ?? Math.round(state.angle / s.step) * s.step;
-    state.target = base - delta * s.step;
-    state.holdUntil = performance.now() + 3600;
-    wakeRef.current();
-  }, []);
-
-  const getCardRect = useCallback(index => {
-    const card = cardRefs.current[index];
-    if (!card) return null;
-    // Measure union of front tile rects for exact 3D projected screen bounds
-    const tilesEls = card.querySelectorAll('.cc3d__tile--front');
-    if (!tilesEls.length) return card.getBoundingClientRect();
-    let left = Infinity,
-      top = Infinity,
-      right = -Infinity,
-      bottom = -Infinity;
-    tilesEls.forEach(t => {
-      const r = t.getBoundingClientRect();
-      if (r.width === 0 && r.height === 0) return;
-      left = Math.min(left, r.left);
-      top = Math.min(top, r.top);
-      right = Math.max(right, r.right);
-      bottom = Math.max(bottom, r.bottom);
-    });
-    if (!Number.isFinite(left)) return null;
-    return { left, top, width: right - left, height: bottom - top, right, bottom };
-  }, []);
+  const stepBy = useCallback(
+    delta => {
+      const st = stateRef.current;
+      const base = st.targetPos ?? Math.round(st.pos);
+      if (cfgRef.current.reduced) {
+        st.pos = ((base + delta) % count + count) % count;
+        st.targetPos = null;
+      } else {
+        st.targetPos = base + delta;
+        st.velocity = 0;
+      }
+      st.holdUntil = performance.now() + 4200;
+      wakeRef.current();
+    },
+    [count]
+  );
 
   useImperativeHandle(
     ref,
     () => ({
       focusIndex,
       stepBy,
-      getCardRect,
       getActive: () => activeRef.current
     }),
-    [focusIndex, stepBy, getCardRect]
+    [focusIndex, stepBy]
   );
 
-  const updatePointer = event => {
-    const rect = rootRef.current.getBoundingClientRect();
-    const pointer = stateRef.current.pointer;
-    pointer.x = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
-    pointer.y = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
-  };
-
-  const handlePointerDown = event => {
-    const state = stateRef.current;
-    state.suppressClick = false;
-    if (!draggable || pausedExternally || event.button !== 0) return;
-    state.press = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY,
-      angle: state.angle,
-      moved: false,
-      origin: 0,
-      samples: [{ time: performance.now(), angle: state.angle }]
+  // Touch & mouse horizontal drag (never blocks vertical mobile scroll)
+  const handlePointerDown = e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    const st = stateRef.current;
+    st.suppressClick = false;
+    st.drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      vx: 0,
+      startPos: st.pos,
+      targetPos: st.pos,
+      active: false
     };
   };
 
-  const handlePointerMove = event => {
-    const state = stateRef.current;
-    if (event.pointerType === 'mouse') {
-      state.pointer.inside = true;
-      updatePointer(event);
-    }
-    const press = state.press;
-    if (!press || press.id !== event.pointerId) {
-      wakeRef.current();
-      return;
-    }
-    const s = settingsRef.current;
-    const delta = event.clientX - press.x;
-    const cross = event.clientY - press.y;
-    if (!press.moved) {
-      if (Math.abs(delta) < DRAG_THRESHOLD) return;
-      if (Math.abs(cross) > Math.abs(delta) * 1.2 && event.pointerType !== 'mouse') {
-        state.press = null;
+  const handlePointerMove = e => {
+    const st = stateRef.current;
+    const d = st.drag;
+    if (!d || d.id !== e.pointerId) return;
+
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+
+    if (!d.active) {
+      // Yield cleanly to vertical page scroll on touch devices
+      if (Math.abs(dy) > Math.abs(dx) * 1.05 && Math.abs(dy) > 9) {
+        st.drag = null;
         return;
       }
-      press.moved = true;
-      press.origin = delta;
-      state.drag = true;
-      state.target = null;
-      state.velocity = 0;
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      d.active = true;
+      d.x = e.clientX;
+      d.lastX = e.clientX;
+      d.lastTime = performance.now();
+      d.startPos = st.pos;
+      st.targetPos = null;
+      st.velocity = 0;
       setDragging(true);
+      onInteract?.();
       try {
-        rootRef.current.setPointerCapture(event.pointerId);
+        stageRef.current?.setPointerCapture(e.pointerId);
       } catch {}
     }
-    const perPixel = 180 / (Math.PI * s.radius * state.fit);
-    state.angle = press.angle + (delta - press.origin) * perPixel;
+
+    const dragUnit = Math.max(160, st.width * 0.24);
     const now = performance.now();
-    press.samples.push({ time: now, angle: state.angle });
-    while (press.samples.length > 2 && now - press.samples[0].time > 110) press.samples.shift();
+    const dt = Math.max(4, now - d.lastTime);
+    const step = -(e.clientX - d.lastX) / dragUnit;
+    d.vx = d.vx * 0.65 + ((step / dt) * 1000) * 0.35;
+    d.lastX = e.clientX;
+    d.lastTime = now;
+    d.targetPos = d.startPos - (e.clientX - d.x) / dragUnit;
     wakeRef.current();
   };
 
-  const releasePointer = event => {
-    const state = stateRef.current;
-    const press = state.press;
-    if (!press || press.id !== event.pointerId) return;
-    state.press = null;
-    if (!press.moved) return;
-    state.drag = false;
-    setDragging(false);
-    state.suppressClick = true;
-    const s = settingsRef.current;
-    const first = press.samples[0];
-    const last = press.samples[press.samples.length - 1];
-    const span = (last.time - first.time) / 1000;
-    const velocity = span > 0.008 ? clamp((last.angle - first.angle) / span, -1200, 1200) : 0;
-    state.velocity = velocity;
-    state.holdUntil = performance.now() + 2600;
-    if (Math.abs(velocity) > 50) state.dir = Math.sign(velocity);
-    if (s.snap) {
-      const tau = 0.2 + s.momentum * 1.35;
-      state.target = Math.round((state.angle + velocity * tau * 0.45) / s.step) * s.step;
+  const finishDrag = e => {
+    const st = stateRef.current;
+    const d = st.drag;
+    if (!d || (e && d.id !== e.pointerId)) return;
+    st.drag = null;
+    try {
+      if (e && stageRef.current?.hasPointerCapture(e.pointerId)) {
+        stageRef.current.releasePointerCapture(e.pointerId);
+      }
+    } catch {}
+
+    if (d.active) {
+      setDragging(false);
+      st.suppressClick = true;
+      window.setTimeout(() => {
+        st.suppressClick = false;
+      }, 140);
+      const projected = d.targetPos + clamp(d.vx * 0.16, -1.2, 1.2);
+      st.targetPos = Math.round(projected);
+      st.velocity = 0;
+      st.holdUntil = performance.now() + 4200;
+      wakeRef.current();
     }
-    wakeRef.current();
   };
 
-  const handleClick = event => {
-    const state = stateRef.current;
-    if (state.suppressClick) {
-      state.suppressClick = false;
-      return;
-    }
-    const card = event.target.closest?.('[data-cc-index]');
-    if (!card) return;
-    const index = Number(card.getAttribute('data-cc-index'));
-    const rect = getCardRect(index);
-    focusIndex(index);
-    onSelectLook?.(index, rect);
-  };
-
-  const handleKeyDown = event => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
+  const handleStageKeyDown = e => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
       stepBy(1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
       stepBy(-1);
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      const idx = activeRef.current;
-      onSelectLook?.(idx, getCardRect(idx));
     }
-  };
-
-  const renderTile = (item, tile, back, index) => {
-    const offset = back ? cardW - tile.end : tile.start;
-    const size = tile.size;
-    return (
-      <div
-        key={`${back ? 'b' : 'f'}${tile.index}`}
-        className={`cc3d__tile ${back ? 'cc3d__tile--back' : 'cc3d__tile--front'}`}
-        style={{
-          left: -size / 2,
-          top: -cardH / 2,
-          width: size,
-          height: cardH,
-          transform: tile.move + (back ? ' rotateY(180deg)' : '')
-        }}
-        aria-hidden="true"
-      >
-        <div className="cc3d__frame" style={{ height: cardH }}>
-          <img
-            className="cc3d__photo"
-            src={item.src}
-            alt=""
-            draggable={false}
-            decoding="async"
-            style={{ left: -offset, top: 0, width: cardW, height: cardH }}
-          />
-          {!back && (
-            <div
-              className="cc3d__editorial-plate"
-              style={{ left: -offset, width: cardW }}
-            >
-              <span className="cc3d__plate-num">LOOK {item.code}</span>
-              <strong className="cc3d__plate-title">{item.title}</strong>
-              <span className="cc3d__plate-cue">Abrir look ↗</span>
-            </div>
-          )}
-          {back && <div className="cc3d__inner" />}
-          <div className="cc3d__shade" />
-        </div>
-      </div>
-    );
   };
 
   return (
     <div
-      ref={rootRef}
-      className={`cc3d ${pausedExternally ? 'cc3d--recessed' : ''}`}
-      style={{ '--cc-fade': fadeColor }}
+      ref={stageRef}
+      className={`sil-orbit ${dragging ? 'is-dragging' : ''}`}
       role="region"
-      aria-roledescription="carrusel 3D"
-      aria-label="Carrusel 3D interactivo de outfits Forma. Tocá cualquier look para abrirlo en pantalla."
+      aria-roledescription="carrusel de siluetas"
+      aria-label="Carrusel orbital de los 6 looks completos Forma. Arrastrá horizontalmente o usá las flechas para cambiar de look; tocá cualquier prenda en la silueta central."
       tabIndex={0}
-      data-ready={ready ? '' : undefined}
-      data-draggable={draggable ? '' : undefined}
-      data-dragging={dragging ? '' : undefined}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
-      onPointerUp={releasePointer}
-      onPointerCancel={releasePointer}
+      onPointerUp={finishDrag}
+      onPointerCancel={finishDrag}
       onPointerEnter={e => {
         if (e.pointerType !== 'mouse') return;
         stateRef.current.hover = true;
-        wakeRef.current();
       }}
       onPointerLeave={e => {
-        if (e.pointerType === 'mouse') {
-          stateRef.current.hover = false;
-          stateRef.current.pointer.inside = false;
-          setHoveredIdx(null);
-        }
+        if (e.pointerType !== 'mouse') return;
+        stateRef.current.hover = false;
         wakeRef.current();
       }}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
+      onFocus={() => {
+        stateRef.current.focused = true;
+      }}
+      onBlur={e => {
+        if (!stageRef.current?.contains(e.relatedTarget)) {
+          stateRef.current.focused = false;
+          wakeRef.current();
+        }
+      }}
+      onKeyDown={handleStageKeyDown}
     >
-      <div className="cc3d__view">
-        <div ref={stageRef} className="cc3d__stage">
-          <div ref={cameraRef} className="cc3d__camera">
-            <div ref={ringRef} className="cc3d__ring">
-              {items.map((item, index) => (
-                <div
-                  key={item.code}
-                  ref={el => {
-                    cardRefs.current[index] = el;
-                  }}
-                  className={`cc3d__card ${hoveredIdx === index ? 'is-hovered' : ''} ${hiddenIndex === index ? 'is-popped-out' : ''}`}
-                  data-cc-index={index}
-                  onPointerEnter={() => setHoveredIdx(index)}
-                  onPointerLeave={() => setHoveredIdx(cur => (cur === index ? null : cur))}
-                  role="button"
-                  aria-label={`Abrir look ${item.code}: ${item.title}`}
-                >
-                  {tiles.map(tile => renderTile(item, tile, false, index))}
-                  {tiles.map(tile => renderTile(item, tile, true, index))}
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Subtle studio floor horizon behind the silhouettes */}
+      <div className="sil-orbit__floor" aria-hidden="true" />
+
+      {/* Visible Previous / Next navigation arrows (>= 44px touch targets) */}
+      <button
+        type="button"
+        className="sil-orbit__arrow sil-orbit__arrow--prev"
+        onClick={e => {
+          e.stopPropagation();
+          onInteract?.();
+          stepBy(-1);
+        }}
+        aria-label="Ver look anterior"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        className="sil-orbit__arrow sil-orbit__arrow--next"
+        onClick={e => {
+          e.stopPropagation();
+          onInteract?.();
+          stepBy(1);
+        }}
+        aria-label="Ver siguiente look"
+      >
+        →
+      </button>
+
+      {/* First-visit subtle hint (disappears cleanly after first interaction) */}
+      {showIntroGuide && (
+        <div className="sil-orbit__guide-pill" role="status">
+          Tocá una prenda para descubrirla
         </div>
+      )}
+
+      {/* 6 Full-Body Transparent Silhouettes (Billboarded, ZERO cards/frames/tiles) */}
+      <div className="sil-orbit__ring">
+        {items.map((item, idx) => {
+          const isFront = idx === active;
+          const highlightedId = isFront ? activeGarmentId : null;
+          const activeGarment = highlightedId
+            ? item.garments.find(g => g.id === highlightedId) || null
+            : null;
+          const maskId = `sil-mask-${item.code}`;
+          const clipId = `sil-clip-${item.code}`;
+          // Align feet vertically onto exact same studio baseline
+          const footOffsetPct = ((1 - (item.footY ?? 1)) * 100).toFixed(2);
+
+          return (
+            <div
+              key={item.code}
+              ref={el => {
+                itemRefs.current[idx] = el;
+              }}
+              className={`sil-figure ${isFront ? 'is-front' : 'is-side'}`}
+              data-look-index={idx}
+              onClick={e => {
+                if (stateRef.current.suppressClick) return;
+                if (!isFront) {
+                  e.stopPropagation();
+                  onInteract?.();
+                  focusIndex(idx);
+                }
+              }}
+            >
+              {/* Discreet studio oval contact shadow right beneath each silhouette's shoes */}
+              <div className="sil-figure__shadow" aria-hidden="true" />
+
+              {/* Intact transparent full-body PNG container */}
+              <div
+                ref={isFront ? activeImgBoxRef : undefined}
+                className="sil-figure__canvas"
+                style={{ transform: `translateY(${footOffsetPct}%)` }}
+              >
+                <img
+                  ref={isFront ? activeImgRef : undefined}
+                  className="sil-figure__img"
+                  src={item.src}
+                  alt={item.alt}
+                  draggable={false}
+                  decoding="async"
+                  onLoad={isFront ? measureActiveContain : undefined}
+                />
+
+                {/* Non-front silhouettes carry a clean accessible button to bring them to front */}
+                {!isFront && (
+                  <button
+                    type="button"
+                    className="sil-figure__bring-front"
+                    aria-label={`Traer al frente Look ${item.code}: ${item.title}`}
+                    onClick={e => {
+                      e.stopPropagation();
+                      if (stateRef.current.suppressClick) return;
+                      onInteract?.();
+                      focusIndex(idx);
+                    }}
+                  />
+                )}
+
+                {/* Active front silhouette: exact object-fit:contain overlay with clickable garment silhouettes */}
+                {isFront && containRect && (
+                  <div
+                    className="sil-overlay"
+                    style={{
+                      left: `${containRect.left}px`,
+                      top: `${containRect.top}px`,
+                      width: `${containRect.width}px`,
+                      height: `${containRect.height}px`
+                    }}
+                  >
+                    <svg
+                      className="sil-overlay__svg"
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        {activeGarment && (
+                          <>
+                            <mask id={maskId}>
+                              <rect x="0" y="0" width="100" height="100" fill="white" />
+                              {activeGarment.shapes.map((pts, sIdx) => (
+                                <polygon key={sIdx} points={pts} fill="black" />
+                              ))}
+                            </mask>
+                            <clipPath id={clipId}>
+                              {activeGarment.shapes.map((pts, sIdx) => (
+                                <polygon key={sIdx} points={pts} />
+                              ))}
+                            </clipPath>
+                          </>
+                        )}
+                      </defs>
+
+                      {/* Spotlight only the selected/hovered garment on the transparent silhouette */}
+                      {activeGarment && (
+                        <image
+                          className="sil-overlay__lit"
+                          href={item.src}
+                          x="0"
+                          y="0"
+                          width="100"
+                          height="100"
+                          preserveAspectRatio="none"
+                          clipPath={`url(#${clipId})`}
+                        />
+                      )}
+
+                      {activeGarment &&
+                        activeGarment.shapes.map((pts, sIdx) => (
+                          <polygon
+                            key={`c-${activeGarment.id}-${sIdx}`}
+                            className={`sil-overlay__contour ${selectedGarmentId === activeGarment.id ? 'is-locked' : ''}`}
+                            points={pts}
+                          />
+                        ))}
+
+                      {/* Full-garment clickable polygon hit areas */}
+                      {item.garments.map(g =>
+                        g.shapes.map((pts, sIdx) => (
+                          <polygon
+                            key={`hit-${g.id}-${sIdx}`}
+                            data-garment-hit={g.id}
+                            className="sil-overlay__hit"
+                            points={pts}
+                            onPointerEnter={() => onGarmentHover?.(g.id)}
+                            onPointerLeave={() => onGarmentHover?.(null)}
+                            onClick={e => {
+                              e.stopPropagation();
+                              if (stateRef.current.suppressClick) return;
+                              onInteract?.();
+                              onGarmentClick?.(g.id, e.currentTarget);
+                            }}
+                          >
+                            <title>{g.name}</title>
+                          </polygon>
+                        ))
+                      )}
+                    </svg>
+
+                    {/* Accessible >=44px touch-target garment pins (2 soft 1.2s intro pulses only) */}
+                    {item.garments.map((g, gIdx) => {
+                      const isSel = selectedGarmentId === g.id;
+                      const isHot = activeGarmentId === g.id;
+                      return (
+                        <button
+                          key={g.id}
+                          type="button"
+                          className={`sil-pin ${isHot ? 'is-active' : ''} ${isSel ? 'is-selected' : ''} ${showIntroGuide ? 'has-intro-pulse' : ''}`}
+                          style={{ left: `${g.x}%`, top: `${g.y}%` }}
+                          onPointerEnter={() => onGarmentHover?.(g.id)}
+                          onPointerLeave={() => onGarmentHover?.(null)}
+                          onFocus={() => onGarmentHover?.(g.id)}
+                          onBlur={() => onGarmentHover?.(null)}
+                          onClick={e => {
+                            e.stopPropagation();
+                            if (stateRef.current.suppressClick) return;
+                            onInteract?.();
+                            onGarmentClick?.(g.id, e.currentTarget);
+                          }}
+                          aria-label={`Ver información de ${g.name}`}
+                          aria-pressed={isSel}
+                        >
+                          <span className="sil-pin__ring" aria-hidden="true" />
+                          <span className="sil-pin__dot" aria-hidden="true">
+                            {gIdx + 1}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
-      <div className="cc3d__live" aria-live="polite" aria-atomic="true">
+
+      <div className="sil-orbit__live" aria-live="polite" aria-atomic="true">
         {`Look ${items[active]?.code}: ${items[active]?.title}`}
       </div>
     </div>

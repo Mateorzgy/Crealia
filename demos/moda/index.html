@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f3ece4">
-  <meta name="description" content="Forma: demo editorial de moda creada por Crealia. Película interactiva en scroll, lookbook 3D interactivo y catálogo atelier.">
+  <meta name="description" content="Forma: demo editorial de moda creada por Crealia. Siluetas transparentes interactivas, catálogo atelier de 20 piezas y bolsa de selección.">
   <meta property="og:title" content="Forma — Editorial de Moda | Demo de Crealia">
-  <meta property="og:description" content="Elegancia en cada forma. Película interactiva, lookbook 3D y catálogo atelier.">
+  <meta property="og:description" content="Elegancia en cada forma. Lookbook interactivo de siluetas y catálogo atelier.">
   <meta property="og:image" content="https://mateorzgy.github.io/Crealia/demos/assets/forma-card.jpg">
   <title>Forma — Editorial de Moda | Demo de Crealia</title>
   <link rel="icon" href="../../assets/favicon.svg">
@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="forma.css">
   <script src="../../assets/vendor/gsap.min.js" defer></script>
-  <script src="forma-page.js" defer></script>
   <script type="module" src="forma-app.js"></script>
+  <script src="forma-page.js" defer></script>
 </head>
 <body class="forma-editorial">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -27,7 +27,7 @@
     <button type="button" data-share>Copiar enlace</button>
   </nav>
 
-  <!-- Sticky Luxury Editorial Header -->
+  <!-- Sticky Luxury Editorial Header (Direct access: Looks, Prendas, Bolsa) -->
   <header class="forma-header">
     <a class="forma-brand" href="#inicio" aria-label="Forma, inicio">
       <img class="forma-brand__monogram" src="../assets/forma-campana-2026-11-30/09-monograma-forma.png" alt="" aria-hidden="true">
@@ -38,17 +38,18 @@
     </a>
 
     <nav class="forma-nav" aria-label="Navegación principal">
-      <a href="#inicio">Campaña</a>
-      <a href="#lookbook">Lookbook 3D</a>
-      <a href="#atelier-color">Atelier</a>
-      <a href="#coleccion">Catálogo</a>
+      <a href="#lookbook">Looks</a>
+      <a href="#coleccion">Prendas</a>
       <a href="#talles">Talles</a>
     </nav>
 
-    <button type="button" class="forma-bag-trigger" data-open-bag aria-label="Abrir bolsa de selección">
-      <span>Bolsa</span>
-      <span class="forma-bag-count" data-header-bag-count>0</span>
-    </button>
+    <div class="forma-header__right">
+      <a class="forma-mobile-jump" href="#coleccion">Prendas</a>
+      <button type="button" class="forma-bag-trigger" data-open-bag aria-label="Abrir bolsa de selección">
+        <span>Bolsa</span>
+        <span class="forma-bag-count" data-header-bag-count>0</span>
+      </button>
+    </div>
   </header>
 
   <main id="contenido">
@@ -57,7 +58,7 @@
          ================================================================ -->
     <section id="inicio" class="forma-film" aria-label="Campaña Forma en movimiento">
       <div class="forma-film__sticky" data-chapter="0">
-        <!-- Layer 1: Real monumental vector CREALIA / FORMA behind the rotating woman -->
+        <!-- Layer 1: Real monumental vector CREALIA / FORMA cleanly above cover copy -->
         <div class="forma-hero-backdrop" data-hero-backdrop aria-hidden="true">
           <span class="forma-hero-kicker">CREALIA</span>
           <div class="forma-hero-word">
@@ -92,12 +93,13 @@
         <!-- Layer 3: Real vector editorial typography & choreographed chapters -->
         <div class="forma-film__overlay">
           <div class="forma-film__stories">
-            <!-- Chapter 0: Real vector cover typography matching campaign art direction -->
+            <!-- Chapter 0: Real vector cover typography cleanly separated below FORMA -->
             <article class="film-story film-story--cover is-active" data-film-chapter="0" data-hero-cover aria-hidden="false">
               <h1 class="film-story__cover-title">Elegancia en<br><em>cada forma.</em></h1>
               <span class="film-story__cover-sub">NUEVA COLECCIÓN</span>
               <div class="film-story__actions">
-                <a class="forma-btn forma-btn--primary" href="#lookbook">Explorar colección</a>
+                <a class="forma-btn forma-btn--primary" href="#coleccion">Explorar colección</a>
+                <a class="forma-link-line" href="#lookbook">Ver looks ↗</a>
               </div>
             </article>
 
@@ -109,15 +111,14 @@
               </span>
               <h2 class="film-story__headline">La noche<br><em>es tuya.</em></h2>
               <p class="film-story__copy">
-                Satén líquido cortado al bies con escote drapeado y un forro borgoña profundo que solo se revela al caminar.
+                Satén fluido de escote drapeado y destello interior borgoña que acompaña cada movimiento.
               </p>
-              <p class="film-story__specs">SEDA FRÍA · CORTE AL BIES · FORRO INTERIOR BORGOÑA</p>
               <div class="film-story__actions">
-                <a class="forma-link-line" href="#lookbook">Explorar el lookbook 3D ↗</a>
+                <a class="forma-link-line" href="#lookbook">Explorar los looks ↗</a>
               </div>
             </article>
 
-            <!-- Chapter 2: Palette Atelier interactive switcher -->
+            <!-- Chapter 2: Palette Atelier quick switcher -->
             <article class="film-story" data-film-chapter="2" aria-hidden="true">
               <span class="forma-eyebrow">
                 <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
@@ -125,23 +126,23 @@
               </span>
               <h2 class="film-story__headline">Un vestido.<br><em>Tu color.</em></h2>
               <p class="film-story__copy">
-                La misma silueta nocturna reinterpretada en tres tonos puros: Negro Ónix, Champagne y Borgoña.
+                Tres versiones de la misma silueta nocturna: Negro, Champagne y Borgoña.
               </p>
               <div class="film-palette-box">
                 <div class="film-palette-box__thumb">
-                  <img data-film-palette-thumb src="assets/dress-borgona.webp" alt="Vista previa del vestido satinado según color elegido">
+                  <img data-film-palette-thumb src="assets/forma-outfits-transparentes/producto-look-0-a.png" alt="Vista previa del vestido satinado según color elegido">
                 </div>
                 <div class="film-palette-box__controls">
-                  <span class="film-palette-box__label" data-film-palette-label>Tono seleccionado: Borgoña</span>
+                  <span class="film-palette-box__label" data-film-palette-label>Tono seleccionado: Negro</span>
                   <div class="forma-swatches" role="group" aria-label="Previsualizar color del vestido">
-                    <button type="button" class="forma-swatch" data-film-swatch="negro" style="--swatch:#141211" aria-label="Negro" aria-pressed="false"></button>
+                    <button type="button" class="forma-swatch is-active" data-film-swatch="negro" style="--swatch:#141211" aria-label="Negro" aria-pressed="true"></button>
                     <button type="button" class="forma-swatch" data-film-swatch="champagne" style="--swatch:#d7be98" aria-label="Champagne" aria-pressed="false"></button>
-                    <button type="button" class="forma-swatch is-active" data-film-swatch="borgona" style="--swatch:#631220" aria-label="Borgoña" aria-pressed="true"></button>
+                    <button type="button" class="forma-swatch" data-film-swatch="borgona" style="--swatch:#631220" aria-label="Borgoña" aria-pressed="false"></button>
                   </div>
                 </div>
               </div>
               <div class="film-story__actions">
-                <a class="forma-link-line" href="#atelier-color">Comparar tonos en el atelier ↗</a>
+                <a class="forma-link-line" href="#look-0-a" data-jump-product="look-0-a">Ver vestido en el catálogo ↓</a>
               </div>
             </article>
 
@@ -156,10 +157,10 @@
               </div>
               <span class="film-story__sale">Hasta 30% OFF</span>
               <p class="film-story__copy">
-                En sastrería, abrigos y marroquinería seleccionados de la temporada. Explorá el lookbook o pasá directo al catálogo.
+                Abrigos, sastrería y marroquinería seleccionados de la temporada.
               </p>
               <div class="film-story__actions">
-                <a class="forma-btn forma-btn--primary" href="#lookbook">Ver lookbook 3D</a>
+                <a class="forma-btn forma-btn--primary" href="#coleccion">Ir al catálogo</a>
                 <a class="forma-link-line" href="#coleccion" data-jump-filter="sale">Ver prendas −30% ↗</a>
               </div>
             </article>
@@ -195,23 +196,23 @@
     <!-- Quiet Demo Explainer Strip -->
     <aside class="forma-explainer" aria-label="Acerca de esta demostración">
       <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-      <p><strong>Esto es una demo interactiva de Crealia.</strong> Tu tienda puede tener otra identidad editorial, catálogo propio y funciones a medida.</p>
+      <p><strong>Demo interactiva de Crealia.</strong> Explorá los 6 looks completos y las 20 piezas del catálogo ilustrativo.</p>
     </aside>
 
     <!-- ================================================================
-         SECTION 02: INTERACTIVE 3D CIRCULAR LOOKBOOK + POP-OUT INSPECTOR
+         SECTION 02: ORBITAL TRANSPARENT SILHOUETTE LOOKBOOK
          ================================================================ -->
     <section id="lookbook" class="forma-section forma-section--tight-bottom" aria-labelledby="lookbook-title">
       <div class="forma-section-head">
         <div>
           <span class="forma-eyebrow">
             <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-            02 / LOOKBOOK 3D INTERACTIVO
+            01 / LOOKS COMPLETOS
           </span>
-          <h2 id="lookbook-title">Cada silueta,<br><em>en primer plano.</em></h2>
+          <h2 id="lookbook-title">Siluetas en escena,<br><em>prenda por prenda.</em></h2>
         </div>
         <p class="forma-section-head__aside">
-          Girá el carrusel 3D y seleccioná un outfit para traerlo a pantalla completa. Tocá cualquier prenda sobre el look para iluminar su silueta, ver su ficha animada e ir directo al catálogo.
+          Recorré los 6 looks completos. Tocá cualquier prenda directamente sobre la silueta central o desde la lista lateral para abrir su ficha, elegir talle y sumarla a la bolsa.
         </p>
       </div>
 
@@ -219,683 +220,110 @@
     </section>
 
     <!-- ================================================================
-         SECTION 03: DARK COUTURE CAMPAIGN SPREAD ("LA NOCHE ES TUYA.")
-         ================================================================ -->
-    <section id="noche" class="forma-night" aria-labelledby="noche-title">
-      <div class="forma-night__grid">
-        <div class="forma-night__poster">
-          <img
-            src="assets/campaign-noche.webp"
-            alt="Campaña Edición Noche Forma: vestido asimétrico en satén champagne con luz lateral"
-            width="1024"
-            height="1536"
-            loading="lazy"
-          >
-        </div>
-        <div class="forma-night__copy">
-          <span class="forma-eyebrow">03 / CAMPAÑA · EDICIÓN NOCHE</span>
-          <div class="forma-night__rule" aria-hidden="true"></div>
-          <h2 id="noche-title">La noche<br><em>es tuya.</em></h2>
-          <p>
-            Tejidos que atrapan la penumbra con un brillo sereno. Vestidos en satén duchesse, escotes al bies y joyería escultórica pensados para entrar a una sala sin elevar la voz.
-          </p>
-          <div class="forma-night__notes">
-            <div>
-              <strong>03</strong>
-              <span>Tonos firma</span>
-            </div>
-            <div>
-              <strong>Al bies</strong>
-              <span>Caída arquitectónica</span>
-            </div>
-            <div>
-              <strong>Atelier</strong>
-              <span>Edición curada</span>
-            </div>
-          </div>
-          <a class="forma-btn forma-btn--light" href="#coleccion" data-jump-filter="noche">
-            Descubrir Edición Noche ↗
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION 04: INTERACTIVE COLOR ATELIER ("UN VESTIDO. TU COLOR.")
-         ================================================================ -->
-    <section id="atelier-color" class="forma-color-atelier" aria-labelledby="color-atelier-title">
-      <div class="forma-color-atelier__head">
-        <span class="forma-eyebrow">
-          <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-          04 / ATELIER DE COLOR · CREALIA FORMA
-        </span>
-        <h2 id="color-atelier-title">Un vestido. <em>Tu color.</em></h2>
-        <p>Elegí el color y descubrí tu versión del Vestido Satinado Nocturno.</p>
-      </div>
-
-      <div class="color-triptych" role="group" aria-label="Elegir color del Vestido Satinado Nocturno">
-        <button type="button" class="color-triptych__item" data-atelier-color="negro" aria-pressed="false">
-          <span class="color-triptych__frame">
-            <img src="assets/dress-negro.webp" alt="Vestido Satinado Nocturno en color Negro" loading="lazy">
-          </span>
-          <span class="color-triptych__swatch-row">
-            <span class="color-triptych__dot" style="--tone:#141211" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-            </span>
-            <span class="color-triptych__name">Negro</span>
-          </span>
-        </button>
-
-        <button type="button" class="color-triptych__item" data-atelier-color="champagne" aria-pressed="false">
-          <span class="color-triptych__frame">
-            <img src="assets/dress-champagne.webp" alt="Vestido Satinado Nocturno en color Champagne" loading="lazy">
-          </span>
-          <span class="color-triptych__swatch-row">
-            <span class="color-triptych__dot" style="--tone:#d7be98" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-            </span>
-            <span class="color-triptych__name">Champagne</span>
-          </span>
-        </button>
-
-        <button type="button" class="color-triptych__item is-selected" data-atelier-color="borgona" aria-pressed="true">
-          <span class="color-triptych__frame">
-            <img src="assets/dress-borgona.webp" alt="Vestido Satinado Nocturno en color Borgoña" loading="lazy">
-          </span>
-          <span class="color-triptych__swatch-row">
-            <span class="color-triptych__dot" style="--tone:#631220" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
-            </span>
-            <span class="color-triptych__name">Borgoña</span>
-          </span>
-        </button>
-      </div>
-
-      <div class="color-atelier-bar">
-        <div class="color-atelier-bar__note">
-          <span data-atelier-color-name>Vestido Satinado Nocturno — Borgoña</span>
-          <p data-atelier-color-note>Borgoña couture, sello de la colección Forma para noches sin estridencias.</p>
-        </div>
-        <div class="color-atelier-bar__actions">
-          <a class="forma-link-line" href="#look-0-a">Ver en el catálogo ↓</a>
-          <button type="button" class="forma-btn forma-btn--burgundy" data-atelier-add-dress>
-            Sumar este tono a la bolsa +
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION 05: WIDE EDITORIAL SALE BANNER ("PIEZAS ELEGIDAS · -30%")
-         ================================================================ -->
-    <section id="seleccion-especial" class="forma-sale-banner" aria-labelledby="sale-banner-title">
-      <div class="forma-sale-banner__copy">
-        <span class="forma-sale-banner__masthead">F O R M A</span>
-        <h2 id="sale-banner-title">Piezas elegidas.</h2>
-        <span class="forma-sale-banner__discount">Hasta 30% OFF</span>
-        <span class="forma-sale-banner__sub">EN PRENDAS SELECCIONADAS · PROMOCIÓN ILUSTRATIVA</span>
-        <a class="forma-link-line" href="#coleccion" data-jump-filter="sale">Explorar selección ↗</a>
-      </div>
-      <img
-        class="forma-sale-banner__seal"
-        src="../assets/forma-campana-2026-11-30/08-sello-descuento.png"
-        alt="Sello Selección -30% Forma"
-        loading="lazy"
-      >
-      <div class="forma-sale-banner__photo">
-        <img
-          src="assets/banner-hand-satin.webp"
-          alt="Detalle editorial de satén negro y mano con anillo dorado escultórico"
-          loading="lazy"
-        >
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION 06: ELEVATED LUXURY EDITORIAL CATALOG (12 CURATED PIECES)
+         SECTION 03: PROTAGONIST 20-ITEM EDITORIAL CATALOG
          ================================================================ -->
     <section id="coleccion" class="forma-section forma-catalog" aria-labelledby="catalog-title">
-      <div class="forma-section-head">
+      <div class="forma-section-head forma-section-head--catalog">
         <div>
           <span class="forma-eyebrow">
             <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-            05 / CATÁLOGO ATELIER
+            02 / CATÁLOGO ATELIER · 20 PIEZAS
           </span>
-          <h2 id="catalog-title">Piezas diseñadas<br><em>para permanecer.</em></h2>
+          <h2 id="catalog-title">Colección completa<br><em>para combinar.</em></h2>
         </div>
         <p class="forma-section-head__aside">
-          Elegí talle y color directamente sobre cada ficha, sumá prendas a tu bolsa de prueba o volvé al look 3D donde aparecen combinadas.
+          Todas las prendas, calzado y accesorios de los 6 looks en una vista limpia. Filtrá por categoría, buscá por nombre o abrí la ficha completa de cada pieza.
         </p>
       </div>
 
-      <div class="catalog-toolbar">
-        <div class="catalog-filters" role="group" aria-label="Filtrar catálogo por categoría">
-          <button type="button" data-filter="all" aria-pressed="true">Todo</button>
-          <button type="button" data-filter="noche" aria-pressed="false">Edición Noche</button>
-          <button type="button" data-filter="sastreria" aria-pressed="false">Sastrería</button>
-          <button type="button" data-filter="abrigos" aria-pressed="false">Abrigos</button>
-          <button type="button" data-filter="accesorios" aria-pressed="false">Accesorios</button>
-          <button type="button" data-filter="sale" aria-pressed="false">Selección −30%</button>
+      <!-- Compact, refined -30% editorial strip integrated smoothly above the catalog -->
+      <div class="catalog-promo-strip" aria-label="Selección especial hasta 30% OFF">
+        <div class="catalog-promo-strip__copy">
+          <img class="catalog-promo-strip__seal" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección −30% Forma">
+          <div>
+            <strong>Piezas elegidas · Hasta 30% OFF</strong>
+            <span>En sastrería, abrigos y accesorios seleccionados · Promoción ilustrativa</span>
+          </div>
         </div>
-        <span class="catalog-count" id="forma-catalog-count" aria-live="polite">12 piezas</span>
+        <button type="button" class="forma-link-line" data-jump-filter="sale">
+          Filtrar selección −30% ↗
+        </button>
       </div>
 
-      <div class="catalog-grid">
-        <!-- 01: Vestido Satinado Nocturno -->
-        <article
-          id="look-0-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="noche"
-          data-sale="false"
-          data-name="Vestido Satinado Nocturno"
-          data-price="4890"
-          data-image="assets/dress-negro.webp"
-          data-default-size="M"
-          data-selected-size="M"
-          data-selected-color="Negro"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/dress-negro.webp" alt="Vestido Satinado Nocturno" loading="lazy">
-            <span class="editorial-card__folio">N° 01</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="0">Ver en Look 01 ↗</button>
+      <!-- React-powered 20-item catalog with category filters & live name search -->
+      <div id="forma-catalog-root"></div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04: DISCREET EDITORIAL NOTES (EDICIÓN NOCHE + ATELIER DE COLOR)
+         ================================================================ -->
+    <section id="notas-atelier" class="forma-section forma-notes-section" aria-labelledby="notas-title">
+      <div class="forma-notes-head">
+        <span class="forma-eyebrow">
+          <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
+          03 / NOTAS DE CAMPAÑA
+        </span>
+        <h2 id="notas-title">Cápsulas <em>de la temporada.</em></h2>
+      </div>
+
+      <div class="forma-notes-grid">
+        <!-- Discreet Edición Noche Card -->
+        <article id="noche" class="editorial-note-card editorial-note-card--night">
+          <div class="editorial-note-card__thumb editorial-note-card__thumb--night-contain">
+            <img
+              src="assets/forma-outfits-transparentes/producto-look-2-a.png"
+              alt="Vestido Gala Champagne de la cápsula Edición Noche"
+              loading="lazy"
+            >
           </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Edición Noche</span><span>Look «Atelier Negro»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Vestido Satinado Nocturno</h3>
-              <span class="editorial-card__price"><strong>$ 4.890</strong></span>
-            </div>
-            <p class="editorial-card__desc">Corte midi al bies con escote drapeado y caída líquida en seda fría.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Color</span>
-                <div class="forma-swatches" role="group" aria-label="Color de Vestido Satinado Nocturno">
-                  <button type="button" class="forma-swatch is-active" data-card-color="negro" data-color-label="Negro" data-color-image="assets/dress-negro.webp" style="--swatch:#141211" aria-label="Negro" aria-pressed="true"></button>
-                  <button type="button" class="forma-swatch" data-card-color="champagne" data-color-label="Champagne" data-color-image="assets/dress-champagne.webp" style="--swatch:#d7be98" aria-label="Champagne" aria-pressed="false"></button>
-                  <button type="button" class="forma-swatch" data-card-color="borgona" data-color-label="Borgoña" data-color-image="assets/dress-borgona.webp" style="--swatch:#631220" aria-label="Borgoña" aria-pressed="false"></button>
-                </div>
-              </div>
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Vestido Satinado Nocturno">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                  <button type="button" data-card-size="XL" aria-pressed="false">XL</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="0">Ver en Look 01 «Atelier Negro» ↗</button>
-            </div>
+          <div class="editorial-note-card__body">
+            <span class="editorial-note-card__tag">EDICIÓN NOCHE</span>
+            <h3>La noche <em>es tuya.</em></h3>
+            <p>Vestidos de brillo satinado y joyería escultórica pensados para un protagonismo sobrio.</p>
+            <button type="button" class="forma-link-line editorial-note-card__link" data-jump-filter="noche">
+              Ver piezas de noche ↗
+            </button>
           </div>
         </article>
 
-        <!-- 02: Sandalias Tira Borgoña -->
-        <article
-          id="look-0-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="accesorios"
-          data-sale="false"
-          data-name="Sandalias Tira Borgoña"
-          data-price="2790"
-          data-image="assets/pack-sandalias.webp"
-          data-default-size="38"
-          data-selected-size="38"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-sandalias.webp" alt="Sandalias Tira Borgoña" loading="lazy">
-            <span class="editorial-card__folio">N° 02</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="0">Ver en Look 01 ↗</button>
+        <!-- Discreet Atelier de Color Card ("Un vestido. Tu color.") -->
+        <article id="atelier-color" class="editorial-note-card editorial-note-card--color">
+          <div class="editorial-note-card__thumb editorial-note-card__thumb--contain">
+            <img
+              data-note-dress-img
+              src="assets/forma-outfits-transparentes/producto-look-0-a.png"
+              alt="Vestido Satinado Nocturno en el tono elegido"
+              loading="lazy"
+            >
           </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Accesorios</span><span>Look «Atelier Negro»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Sandalias Tira Borgoña</h3>
-              <span class="editorial-card__price"><strong>$ 2.790</strong></span>
-            </div>
-            <p class="editorial-card__desc">Tiras finas en satén borgoña con pulsera al tobillo y taco estileto equilibrado.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Número</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Número de Sandalias Tira Borgoña">
-                  <button type="button" data-card-size="36" aria-pressed="false">36</button>
-                  <button type="button" data-card-size="37" aria-pressed="false">37</button>
-                  <button type="button" class="is-active" data-card-size="38" aria-pressed="true">38</button>
-                  <button type="button" data-card-size="39" aria-pressed="false">39</button>
-                  <button type="button" data-card-size="40" aria-pressed="false">40</button>
-                </div>
+          <div class="editorial-note-card__body">
+            <span class="editorial-note-card__tag">PALETA DEL VESTIDO SATINADO</span>
+            <h3>Un vestido. <em>Tu color.</em></h3>
+            <p data-note-dress-copy>Negro: brillo satinado sobrio en caída midi con breteles finos.</p>
+            <div class="editorial-note-card__swatches">
+              <div class="forma-swatches" role="group" aria-label="Elegir color del Vestido Satinado Nocturno">
+                <button type="button" class="forma-swatch is-active" data-note-color="negro" style="--swatch:#141211" aria-label="Negro" aria-pressed="true"></button>
+                <button type="button" class="forma-swatch" data-note-color="champagne" style="--swatch:#d7be98" aria-label="Champagne" aria-pressed="false"></button>
+                <button type="button" class="forma-swatch" data-note-color="borgona" style="--swatch:#631220" aria-label="Borgoña" aria-pressed="false"></button>
               </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="0">Ver en Look 01 «Atelier Negro» ↗</button>
+              <span class="editorial-note-card__color-name" data-note-dress-label>Negro</span>
             </div>
-          </div>
-        </article>
-
-        <!-- 03: Blazer Sastrero Ónix (-30%) -->
-        <article
-          id="look-1-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="sastreria"
-          data-sale="true"
-          data-name="Blazer Sastrero Ónix"
-          data-price="3840"
-          data-old-price="5490"
-          data-image="assets/pack-blazer.webp"
-          data-default-size="M"
-          data-selected-size="M"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-blazer.webp" alt="Blazer Sastrero Ónix" loading="lazy">
-            <span class="editorial-card__folio">N° 03</span>
-            <img class="editorial-card__seal" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección -30%" loading="lazy">
-            <button type="button" class="editorial-card__look-pill" data-open-look="1">Ver en Look 02 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Sastrería · −30%</span><span>Look «Sastrería Ónix»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Blazer Sastrero Ónix</h3>
-              <span class="editorial-card__price"><del>$ 5.490</del><strong class="is-sale">$ 3.840</strong></span>
-            </div>
-            <p class="editorial-card__desc">Hombro estructurado, botón forrado y solapas en pico revestidas en satén.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Blazer Sastrero Ónix">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                  <button type="button" data-card-size="XL" aria-pressed="false">XL</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="1">Ver en Look 02 «Sastrería Ónix» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04: Pantalón Pinzado Ónix -->
-        <article
-          id="look-1-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="sastreria"
-          data-sale="false"
-          data-name="Pantalón Pinzado Ónix"
-          data-price="3290"
-          data-image="assets/pack-pantalon.webp"
-          data-default-size="M"
-          data-selected-size="M"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-pantalon.webp" alt="Pantalón Pinzado Ónix" loading="lazy">
-            <span class="editorial-card__folio">N° 04</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="1">Ver en Look 02 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Sastrería</span><span>Look «Sastrería Ónix»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Pantalón Pinzado Ónix</h3>
-              <span class="editorial-card__price"><strong>$ 3.290</strong></span>
-            </div>
-            <p class="editorial-card__desc">Tiro alto, doble pinza frontal y pierna amplia de movimiento arquitectónico.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Pantalón Pinzado Ónix">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                  <button type="button" data-card-size="XL" aria-pressed="false">XL</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="1">Ver en Look 02 «Sastrería Ónix» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 05: Vestido Gala Champagne -->
-        <article
-          id="look-2-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="noche"
-          data-sale="false"
-          data-name="Vestido Gala Champagne"
-          data-price="6290"
-          data-image="assets/pack-gala-champagne.webp"
-          data-default-size="S"
-          data-selected-size="S"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-gala-champagne.webp" alt="Vestido Gala Champagne" loading="lazy">
-            <span class="editorial-card__folio">N° 05</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="2">Ver en Look 03 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Edición Noche</span><span>Look «Edición Champagne»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Vestido Gala Champagne</h3>
-              <span class="editorial-card__price"><strong>$ 6.290</strong></span>
-            </div>
-            <p class="editorial-card__desc">Largo de gala con hombro asimétrico drapeado a mano y reflejo champán.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Vestido Gala Champagne">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" class="is-active" data-card-size="S" aria-pressed="true">S</button>
-                  <button type="button" data-card-size="M" aria-pressed="false">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="2">Ver en Look 03 «Edición Champagne» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 06: Aros Esculturales Oro -->
-        <article
-          id="look-2-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="accesorios"
-          data-sale="false"
-          data-name="Aros Esculturales Oro"
-          data-price="1290"
-          data-image="assets/pack-aros.webp"
-          data-default-size="Única"
-          data-selected-size="Única"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-aros.webp" alt="Aros Esculturales Oro" loading="lazy">
-            <span class="editorial-card__folio">N° 06</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="2">Ver en Look 03 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Accesorios</span><span>Look «Edición Champagne»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Aros Esculturales Oro</h3>
-              <span class="editorial-card__price"><strong>$ 1.290</strong></span>
-            </div>
-            <p class="editorial-card__desc">Volumen orgánico de inspiración escultórica con acabado dorado cepillado.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Medida</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Medida de Aros Esculturales Oro">
-                  <button type="button" class="is-active" data-card-size="Única" aria-pressed="true">Única</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="2">Ver en Look 03 «Edición Champagne» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 07: Abrigo Escocia (-30%) -->
-        <article
-          id="look-3-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="abrigos"
-          data-sale="true"
-          data-name="Abrigo Escocia"
-          data-price="3140"
-          data-old-price="4490"
-          data-image="assets/pack-escocia.webp"
-          data-default-size="M"
-          data-selected-size="M"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-escocia.webp" alt="Abrigo Escocia" loading="lazy">
-            <span class="editorial-card__folio">N° 07</span>
-            <img class="editorial-card__seal" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección -30%" loading="lazy">
-            <button type="button" class="editorial-card__look-pill" data-open-look="3">Ver en Look 04 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Abrigos · −30%</span><span>Look «Entre Calles»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Abrigo Escocia</h3>
-              <span class="editorial-card__price"><del>$ 4.490</del><strong class="is-sale">$ 3.140</strong></span>
-            </div>
-            <p class="editorial-card__desc">Paño de trama escocesa verde noche con solapa clásica y bolsillos con tapeta.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Abrigo Escocia">
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                  <button type="button" data-card-size="XL" aria-pressed="false">XL</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="3">Ver en Look 04 «Entre Calles» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 08: Bolso Trama Borgoña -->
-        <article
-          id="look-3-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="accesorios"
-          data-sale="false"
-          data-name="Bolso Trama Borgoña"
-          data-price="2890"
-          data-image="assets/pack-bolso.webp"
-          data-default-size="Única"
-          data-selected-size="Única"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-bolso.webp" alt="Bolso Trama Borgoña" loading="lazy">
-            <span class="editorial-card__folio">N° 08</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="3">Ver en Look 04 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Accesorios</span><span>Look «Entre Calles»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Bolso Trama Borgoña</h3>
-              <span class="editorial-card__price"><strong>$ 2.890</strong></span>
-            </div>
-            <p class="editorial-card__desc">Cuero trenzado en tono vino profundo con asas rígidas y cierre imantado.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Medida</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Medida de Bolso Trama Borgoña">
-                  <button type="button" class="is-active" data-card-size="Única" aria-pressed="true">Única</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="3">Ver en Look 04 «Entre Calles» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 09: Tapado Lana Borgoña (-30%) -->
-        <article
-          id="look-4-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="abrigos"
-          data-sale="true"
-          data-name="Tapado Lana Borgoña"
-          data-price="3630"
-          data-old-price="5190"
-          data-image="assets/pack-tapado.webp"
-          data-default-size="M"
-          data-selected-size="M"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-tapado.webp" alt="Tapado Lana Borgoña" loading="lazy">
-            <span class="editorial-card__folio">N° 09</span>
-            <img class="editorial-card__seal" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección -30%" loading="lazy">
-            <button type="button" class="editorial-card__look-pill" data-open-look="4">Ver en Look 05 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Abrigos · −30%</span><span>Look «Borgoña de Ciudad»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Tapado Lana Borgoña</h3>
-              <span class="editorial-card__price"><del>$ 5.190</del><strong class="is-sale">$ 3.630</strong></span>
-            </div>
-            <p class="editorial-card__desc">Tapado largo de doble faz en borgoña profundo con lazo en cintura y solapa amplia.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Tapado Lana Borgoña">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="4">Ver en Look 05 «Borgoña de Ciudad» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 10: Polera Cashmere Arena -->
-        <article
-          id="look-4-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="sastreria"
-          data-sale="false"
-          data-name="Polera Cashmere Arena"
-          data-price="2190"
-          data-image="assets/pack-polera.webp"
-          data-default-size="S"
-          data-selected-size="S"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-polera.webp" alt="Polera Cashmere Arena" loading="lazy">
-            <span class="editorial-card__folio">N° 10</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="4">Ver en Look 05 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Sastrería</span><span>Look «Borgoña de Ciudad»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Polera Cashmere Arena</h3>
-              <span class="editorial-card__price"><strong>$ 2.190</strong></span>
-            </div>
-            <p class="editorial-card__desc">Punto fino en tono arena cálido con cuello alto doblado y terminación acanalada.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Polera Cashmere Arena">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" class="is-active" data-card-size="S" aria-pressed="true">S</button>
-                  <button type="button" data-card-size="M" aria-pressed="false">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="4">Ver en Look 05 «Borgoña de Ciudad» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 11: Camisa Seda Marfil -->
-        <article
-          id="look-5-a"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="sastreria"
-          data-sale="false"
-          data-name="Camisa Seda Marfil"
-          data-price="2490"
-          data-image="assets/pack-camisa.webp"
-          data-default-size="M"
-          data-selected-size="M"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-camisa.webp" alt="Camisa Seda Marfil" loading="lazy">
-            <span class="editorial-card__folio">N° 11</span>
-            <button type="button" class="editorial-card__look-pill" data-open-look="5">Ver en Look 06 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Sastrería</span><span>Look «Palazzo Marfil»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Camisa Seda Marfil</h3>
-              <span class="editorial-card__price"><strong>$ 2.490</strong></span>
-            </div>
-            <p class="editorial-card__desc">Camisa de caída etérea en tono marfil con cartera limpia y botones de nácar.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Talle</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Talle de Camisa Seda Marfil">
-                  <button type="button" data-card-size="XS" aria-pressed="false">XS</button>
-                  <button type="button" data-card-size="S" aria-pressed="false">S</button>
-                  <button type="button" class="is-active" data-card-size="M" aria-pressed="true">M</button>
-                  <button type="button" data-card-size="L" aria-pressed="false">L</button>
-                  <button type="button" data-card-size="XL" aria-pressed="false">XL</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="5">Ver en Look 06 «Palazzo Marfil» ↗</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- 12: Clutch Atelier Borgoña (-30%) -->
-        <article
-          id="look-5-b"
-          tabindex="-1"
-          class="editorial-card"
-          data-category="accesorios"
-          data-sale="true"
-          data-name="Clutch Atelier Borgoña"
-          data-price="1670"
-          data-old-price="2390"
-          data-image="assets/pack-clutch.webp"
-          data-default-size="Única"
-          data-selected-size="Única"
-        >
-          <div class="editorial-card__frame">
-            <img class="editorial-card__img" src="assets/pack-clutch.webp" alt="Clutch Atelier Borgoña" loading="lazy">
-            <span class="editorial-card__folio">N° 12</span>
-            <img class="editorial-card__seal" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección -30%" loading="lazy">
-            <button type="button" class="editorial-card__look-pill" data-open-look="5">Ver en Look 06 ↗</button>
-          </div>
-          <div class="editorial-card__body">
-            <div class="editorial-card__meta"><span>Accesorios · −30%</span><span>Look «Palazzo Marfil»</span></div>
-            <div class="editorial-card__title-row">
-              <h3>Clutch Atelier Borgoña</h3>
-              <span class="editorial-card__price"><del>$ 2.390</del><strong class="is-sale">$ 1.670</strong></span>
-            </div>
-            <p class="editorial-card__desc">Sobre estructurado de líneas puras en cuero liso borgoña y broche oro mate.</p>
-            <div class="editorial-card__controls">
-              <div class="editorial-card__picker">
-                <span class="editorial-card__picker-label">Medida</span>
-                <div class="forma-size-ribbon" role="group" aria-label="Medida de Clutch Atelier Borgoña">
-                  <button type="button" class="is-active" data-card-size="Única" aria-pressed="true">Única</button>
-                </div>
-              </div>
-              <button type="button" class="editorial-card__add" data-add-bag>Agregar a la bolsa +</button>
-              <button type="button" class="editorial-card__look-link" data-open-look="5">Ver en Look 06 «Palazzo Marfil» ↗</button>
-            </div>
+            <button type="button" class="forma-link-line" data-jump-product="look-0-a">
+              Ir al vestido en el catálogo ↓
+            </button>
           </div>
         </article>
       </div>
     </section>
 
     <!-- ================================================================
-         SECTION 07: INTERACTIVE SIZE ATELIER ("EL ARTE DE ENCONTRAR TU TALLE.")
+         SECTION 05: INTERACTIVE SIZE GUIDE ("EL ARTE DE ENCONTRAR TU TALLE.")
          ================================================================ -->
     <section id="talles" class="forma-size-atelier" aria-labelledby="talles-title">
       <div class="forma-size-atelier__photo">
         <img
           src="assets/look-01-atelier.webp"
-          alt="Modelo en atelier Forma con vestido satinado negro y sandalias borgoña"
+          alt="Referencia editorial de caída y silueta Forma"
           loading="lazy"
         >
       </div>
@@ -960,14 +388,14 @@
     </section>
 
     <!-- ================================================================
-         SECTION 08: IN-PAGE SHOPPING BAG SUMMARY
+         SECTION 06: IN-PAGE SHOPPING BAG SUMMARY
          ================================================================ -->
     <section id="experiencia" class="forma-section forma-bag-section" aria-labelledby="bag-section-title">
       <div class="forma-bag-layout">
         <div class="forma-bag-intro">
           <span class="forma-eyebrow">
             <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-            06 / TU SELECCIÓN
+            04 / TU SELECCIÓN
           </span>
           <h2 id="bag-section-title">Tu bolsa<br><em>atelier.</em></h2>
           <p>
@@ -1027,7 +455,8 @@
       <nav class="forma-footer__nav" aria-label="Enlaces de la demo">
         <a href="../../#posibilidades">Otras demos</a>
         <a href="../creditos.html">Créditos</a>
-        <a href="#lookbook">Lookbook 3D</a>
+        <a href="#lookbook">Looks</a>
+        <a href="#coleccion">Prendas</a>
         <a href="#inicio">Volver arriba ↑</a>
       </nav>
     </div>

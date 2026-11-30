@@ -1,637 +1,294 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import CircularCarousel3D from './CircularCarousel3D.jsx';
-import { LOOKS, PRODUCT_BY_ID, formatMoney } from './catalog-data.js';
+import { LOOKS, PRODUCTS, PRODUCT_BY_ID, SIZE_GUIDE, formatMoney } from './catalog-data.js';
 
 const SEAL_SRC = '../assets/forma-campana-2026-11-30/08-sello-descuento.png';
 const SPARKLE_SRC = '../assets/forma-campana-2026-11-30/10-simbolo-destello.png';
 
-function OutfitInspectorModal({
-  lookIndex,
-  originRect,
-  getReturnRect,
-  onChangeLook,
+const CATEGORIES = [
+  { key: 'all', label: 'Todo' },
+  { key: 'noche', label: 'Edición Noche' },
+  { key: 'sastreria', label: 'Sastrería' },
+  { key: 'abrigos', label: 'Abrigos' },
+  { key: 'calzado', label: 'Calzado' },
+  { key: 'accesorios', label: 'Accesorios' },
+  { key: 'sale', label: 'Selección −30%' }
+];
+
+function GarmentDetailPanel({
+  product,
+  selectedSize,
+  selectedColorKey,
+  onSelectSize,
+  onSelectColor,
+  onAddToBag,
+  onGoToLook,
+  onGoToCatalogCard,
   onClose,
-  onJumpToCatalog
+  returnFocusRef
 }) {
-  const look = LOOKS[lookIndex];
-  const backdropRef = useRef(null);
-  const frameRef = useRef(null);
-  const sideRef = useRef(null);
-  const topBarRef = useRef(null);
-  const cartelRef = useRef(null);
-  const closingRef = useRef(false);
+  const closeBtnRef = useRef(null);
+  const [sizeError, setSizeError] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
+  const [addedFeedback, setAddedFeedback] = useState(false);
 
-  const [hoveredId, setHoveredId] = useState(null);
-  const [selectedId, setSelectedId] = useState(null);
-  const [selectedSizes, setSelectedSizes] = useState({});
-  const [selectedColors, setSelectedColors] = useState({});
-  const [justAddedId, setJustAddedId] = useState(null);
+  const colorObj = product.colors
+    ? product.colors.find(c => c.key === selectedColorKey) || product.colors[0]
+    : null;
+  const activeImage = colorObj ? colorObj.image : product.image;
+  const look = LOOKS[product.lookIndex];
 
-  const activeGarmentId = selectedId || hoveredId;
-  const activeGarment = look.garments.find(g => g.id === activeGarmentId) || null;
-  const selectedGarment = look.garments.find(g => g.id === selectedId) || null;
-  const selectedProduct = selectedId ? PRODUCT_BY_ID[selectedId] : null;
-
-  const reducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gsap = typeof window !== 'undefined' ? window.gsap : null;
-
-  // Reset garment state when switching looks inside the modal
   useEffect(() => {
-    setHoveredId(null);
-    setSelectedId(null);
-    setJustAddedId(null);
-  }, [lookIndex]);
+    setSizeError(false);
+    setAddedFeedback(false);
+    setShowGuide(false);
+  }, [product.id]);
 
-  // Lock body scroll & handle keyboard navigation
+  // Focus management + Escape close + scroll lock
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus({ preventScroll: true });
 
     const onKey = e => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (selectedId) setSelectedId(null);
-        else handleClose();
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        onChangeLook((lookIndex + 1) % LOOKS.length);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        onChangeLook((lookIndex - 1 + LOOKS.length) % LOOKS.length);
+        onClose();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
+      const returnEl = returnFocusRef?.current;
+      if (returnEl && document.contains(returnEl) && typeof returnEl.focus === 'function') {
+        requestAnimationFrame(() => returnEl.focus({ preventScroll: true }));
+      }
     };
-  }, [lookIndex, selectedId]);
+  }, [onClose, returnFocusRef]);
 
-  // Entrance Pop-Out Flight Animation from the 3D Carousel card to screen!
-  useLayoutEffect(() => {
-    if (reducedMotion || !gsap || !backdropRef.current || !frameRef.current) return;
-
-    const backdrop = backdropRef.current;
-    const frame = frameRef.current;
-    const side = sideRef.current;
-    const topBar = topBarRef.current;
-
-    gsap.killTweensOf([backdrop, frame, side, topBar]);
-    gsap.set(frame, { clearProps: 'transform,opacity' });
-
-    const targetRect = frame.getBoundingClientRect();
-    let fromVars = { scale: 0.72, y: 40, opacity: 0, rotateY: -12 };
-
-    if (originRect && originRect.width > 30 && targetRect.width > 30) {
-      const startCx = originRect.left + originRect.width / 2;
-      const startCy = originRect.top + originRect.height / 2;
-      const endCx = targetRect.left + targetRect.width / 2;
-      const endCy = targetRect.top + targetRect.height / 2;
-      const dx = startCx - endCx;
-      const dy = startCy - endCy;
-      const scale = Math.max(0.28, Math.min(0.95, originRect.height / targetRect.height));
-      fromVars = {
-        x: dx,
-        y: dy,
-        scale,
-        rotateY: dx < 0 ? 18 : -18,
-        opacity: 0.72
-      };
+  const handleAdd = () => {
+    const chosenSize = product.requiresSize ? selectedSize : product.sizes[0] || 'Única';
+    if (product.requiresSize && !chosenSize) {
+      setSizeError(true);
+      return;
     }
-
-    gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.36, ease: 'power2.out' });
-
-    gsap.fromTo(
-      frame,
-      fromVars,
-      {
-        x: 0,
-        y: 0,
-        scale: 1,
-        rotateY: 0,
-        opacity: 1,
-        duration: 0.72,
-        ease: 'expo.out',
-        clearProps: 'transform'
-      }
-    );
-
-    if (topBar) {
-      gsap.fromTo(
-        topBar,
-        { opacity: 0, y: -12 },
-        { opacity: 1, y: 0, duration: 0.42, delay: 0.14, ease: 'power3.out' }
-      );
-    }
-
-    if (side) {
-      gsap.fromTo(
-        side,
-        { opacity: 0, y: 22 },
-        { opacity: 1, y: 0, duration: 0.52, delay: 0.18, ease: 'power3.out' }
-      );
-    }
-  }, []); // Run flight entrance on mount
-
-  // Subtle crossfade when switching looks via arrows inside modal
-  const prevLookRef = useRef(lookIndex);
-  useLayoutEffect(() => {
-    if (prevLookRef.current === lookIndex) return;
-    prevLookRef.current = lookIndex;
-    if (reducedMotion || !gsap || !frameRef.current) return;
-    gsap.fromTo(
-      frameRef.current,
-      { opacity: 0.45, scale: 0.96 },
-      { opacity: 1, scale: 1, duration: 0.44, ease: 'power3.out' }
-    );
-  }, [lookIndex, reducedMotion, gsap]);
-
-  // Kinetic Garment Info Cartel ("Cartel de Prenda") reveal animation
-  useLayoutEffect(() => {
-    if (!selectedId || !cartelRef.current || reducedMotion || !gsap) return;
-    const el = cartelRef.current;
-    const parts = el.querySelectorAll('[data-cartel-stagger]');
-    gsap.killTweensOf([el, ...parts]);
-    gsap.fromTo(
-      el,
-      {
-        opacity: 0,
-        y: 20,
-        clipPath: 'inset(0% 0% 100% 0%)'
-      },
-      {
-        opacity: 1,
-        y: 0,
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 0.54,
-        ease: 'expo.out',
-        clearProps: 'clipPath'
-      }
-    );
-    if (parts.length) {
-      gsap.fromTo(
-        parts,
-        { opacity: 0, y: 12 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.38,
-          stagger: 0.04,
-          delay: 0.12,
-          ease: 'power3.out'
-        }
-      );
-    }
-  }, [selectedId, reducedMotion, gsap]);
-
-  const handleClose = useCallback(
-    (afterClose) => {
-      if (closingRef.current) return;
-      closingRef.current = true;
-
-      const finish = () => {
-        onClose();
-        afterClose?.();
-      };
-
-      if (reducedMotion || !gsap || !backdropRef.current || !frameRef.current) {
-        finish();
-        return;
-      }
-
-      const backdrop = backdropRef.current;
-      const frame = frameRef.current;
-      const retRect = getReturnRect?.(lookIndex);
-      const curRect = frame.getBoundingClientRect();
-
-      let toVars = { opacity: 0, scale: 0.85, y: 24, duration: 0.34, ease: 'power3.in' };
-      if (!afterClose && retRect && retRect.width > 30 && curRect.width > 30) {
-        const dx = retRect.left + retRect.width / 2 - (curRect.left + curRect.width / 2);
-        const dy = retRect.top + retRect.height / 2 - (curRect.top + curRect.height / 2);
-        const scale = Math.max(0.28, Math.min(0.95, retRect.height / curRect.height));
-        toVars = {
-          x: dx,
-          y: dy,
-          scale,
-          rotateY: dx < 0 ? 12 : -12,
-          opacity: 0.35,
-          duration: 0.42,
-          ease: 'power3.inOut'
-        };
-      }
-
-      if (sideRef.current) {
-        gsap.to(sideRef.current, { opacity: 0, y: 12, duration: 0.2, ease: 'power2.in' });
-      }
-      if (topBarRef.current) {
-        gsap.to(topBarRef.current, { opacity: 0, duration: 0.2 });
-      }
-      gsap.to(backdrop, { opacity: 0, duration: 0.34, delay: 0.08, ease: 'power2.in' });
-      gsap.to(frame, { ...toVars, onComplete: finish });
-    },
-    [getReturnRect, lookIndex, onClose, reducedMotion, gsap]
-  );
-
-  const getProductSize = p => selectedSizes[p.id] || p.defaultSize;
-  const getProductColorObj = p => {
-    if (!p.colors) return null;
-    const key = selectedColors[p.id] || p.colors[0].key;
-    return p.colors.find(c => c.key === key) || p.colors[0];
-  };
-
-  const handleDirectAdd = p => {
-    const size = getProductSize(p);
-    const colorObj = getProductColorObj(p);
-    window.dispatchEvent(
-      new CustomEvent('forma:add-to-cart', {
-        detail: {
-          id: p.id,
-          size,
-          color: colorObj ? colorObj.label : '',
-          image: colorObj ? colorObj.image : p.image
-        }
-      })
-    );
-    setJustAddedId(p.id);
-    window.setTimeout(() => setJustAddedId(cur => (cur === p.id ? null : cur)), 2000);
-  };
-
-  const handleGoToProduct = p => {
-    const size = getProductSize(p);
-    const colorObj = getProductColorObj(p);
-    handleClose(() => {
-      onJumpToCatalog({
-        id: p.id,
-        size,
-        colorKey: colorObj ? colorObj.key : null
-      });
+    setSizeError(false);
+    onAddToBag({
+      id: product.id,
+      size: chosenSize,
+      color: colorObj ? colorObj.label : '',
+      image: activeImage
     });
+    setAddedFeedback(true);
+    window.setTimeout(() => setAddedFeedback(false), 2200);
   };
-
-  const maskId = `outfit-cutout-${look.code}`;
-  const clipId = `outfit-lit-${look.code}`;
 
   return createPortal(
     <div
-      ref={backdropRef}
-      className="outfit-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Inspector editorial de look ${look.code}: ${look.title}`}
+      className="garment-panel-backdrop"
+      role="presentation"
       onClick={e => {
-        if (e.target === backdropRef.current) handleClose();
+        if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="outfit-modal__shell">
-        <header ref={topBarRef} className="outfit-modal__topbar">
-          <div className="outfit-modal__folio">
-            <span className="outfit-modal__code">
-              LOOK {look.code} / {String(LOOKS.length).padStart(2, '0')}
-            </span>
-            <span className="outfit-modal__sep" aria-hidden="true">—</span>
-            <span className="outfit-modal__edition">{look.edition}</span>
+      <aside
+        className="garment-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="garment-panel-title"
+      >
+        <header className="garment-panel__head">
+          <div className="garment-panel__kicker">
+            <span>FICHA N° {product.number}</span>
+            <span aria-hidden="true">·</span>
+            <span>{product.categoryLabel}</span>
           </div>
-          <div className="outfit-modal__nav">
-            <button
-              type="button"
-              className="outfit-modal__step"
-              onClick={() => onChangeLook((lookIndex - 1 + LOOKS.length) % LOOKS.length)}
-              aria-label="Look anterior"
-            >
-              <span aria-hidden="true">←</span><span className="outfit-modal__step-text"> Anterior</span>
-            </button>
-            <button
-              type="button"
-              className="outfit-modal__step"
-              onClick={() => onChangeLook((lookIndex + 1) % LOOKS.length)}
-              aria-label="Siguiente look"
-            >
-              <span className="outfit-modal__step-text">Siguiente </span><span aria-hidden="true">→</span>
-            </button>
-            <button
-              type="button"
-              className="outfit-modal__close"
-              onClick={() => handleClose()}
-              aria-label="Volver al carrusel 3D"
-            >
-              Cerrar <span aria-hidden="true">✕</span>
-            </button>
-          </div>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="garment-panel__close"
+            onClick={onClose}
+            aria-label="Cerrar ficha de prenda"
+          >
+            Cerrar <span aria-hidden="true">✕</span>
+          </button>
         </header>
 
-        <div className="outfit-modal__body">
-          {/* Left: Popped-out Outfit Portrait with Precision SVG Garment Spotlight */}
-          <div className="outfit-modal__stage">
-            <div className="outfit-stage__hint">
-              {selectedGarment
-                ? `Prenda destacada: ${selectedGarment.name}`
-                : 'Pasá o tocá una prenda sobre el look para destacarla'}
-            </div>
-            <div
-              ref={frameRef}
-              className={`outfit-stage__photo-frame ${activeGarment ? 'has-spotlight' : ''}`}
-              style={{ aspectRatio: String(look.ratio) }}
-              onClick={e => {
-                if (!e.target.closest('[data-garment-hit], .outfit-hotspot, .outfit-pin-pill')) {
-                  setSelectedId(null);
-                }
-              }}
-            >
-              <img
-                className="outfit-stage__img"
-                src={look.src}
-                alt={look.alt}
-                draggable={false}
-              />
-
-              {/* SVG Silhouette Inverse-Mask Spotlight + Couture Glow Contour */}
-              <svg
-                className="outfit-stage__svg"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <defs>
-                  {activeGarment && (
-                    <>
-                      <mask id={maskId}>
-                        <rect x="0" y="0" width="100" height="100" fill="white" />
-                        {activeGarment.shapes.map((pts, i) => (
-                          <polygon key={i} points={pts} fill="black" />
-                        ))}
-                      </mask>
-                      <clipPath id={clipId}>
-                        {activeGarment.shapes.map((pts, i) => (
-                          <polygon key={i} points={pts} />
-                        ))}
-                      </clipPath>
-                    </>
-                  )}
-                </defs>
-
-                {/* Dim everything EXCEPT the highlighted garment */}
-                {activeGarment && (
-                  <rect
-                    className="outfit-stage__veil"
-                    x="0"
-                    y="0"
-                    width="100"
-                    height="100"
-                    mask={`url(#${maskId})`}
-                  />
-                )}
-
-                {/* Luminous elevated render of ONLY the highlighted garment */}
-                {activeGarment && (
-                  <image
-                    className="outfit-stage__lit"
-                    href={look.src}
-                    x="0"
-                    y="0"
-                    width="100"
-                    height="100"
-                    preserveAspectRatio="none"
-                    clipPath={`url(#${clipId})`}
-                  />
-                )}
-
-                {/* Whisper-thin luminous couture contour around highlighted garment */}
-                {activeGarment &&
-                  activeGarment.shapes.map((pts, i) => (
-                    <polygon
-                      key={`contour-${activeGarment.id}-${i}`}
-                      className={`outfit-stage__contour ${selectedId === activeGarment.id ? 'is-locked' : ''}`}
-                      points={pts}
-                    />
-                  ))}
-
-                {/* Interactive hit zones for every garment in this look */}
-                {look.garments.map(g =>
-                  g.shapes.map((pts, i) => (
-                    <polygon
-                      key={`hit-${g.id}-${i}`}
-                      data-garment-hit={g.id}
-                      className="outfit-stage__hit"
-                      points={pts}
-                      onPointerEnter={() => setHoveredId(g.id)}
-                      onPointerLeave={() => setHoveredId(cur => (cur === g.id ? null : cur))}
-                      onClick={e => {
-                        e.stopPropagation();
-                        setSelectedId(g.id);
-                      }}
-                    >
-                      <title>{g.name}</title>
-                    </polygon>
-                  ))
-                )}
-              </svg>
-
-              {/* Editorial Numbered Hotspot Beacons */}
-              {look.garments.map((g, idx) => {
-                const prod = PRODUCT_BY_ID[g.id];
-                const isSelected = selectedId === g.id;
-                const isActive = activeGarmentId === g.id;
-                return (
-                  <button
-                    key={g.id}
-                    type="button"
-                    className={`outfit-hotspot ${isActive ? 'is-active' : ''} ${isSelected ? 'is-selected' : ''}`}
-                    style={{ left: `${g.x}%`, top: `${g.y}%` }}
-                    onPointerEnter={() => setHoveredId(g.id)}
-                    onPointerLeave={() => setHoveredId(cur => (cur === g.id ? null : cur))}
-                    onClick={e => {
-                      e.stopPropagation();
-                      setSelectedId(g.id);
-                    }}
-                    aria-label={`Destacar y ver ficha de ${g.name}`}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="outfit-hotspot__pulse" aria-hidden="true" />
-                    <span className="outfit-hotspot__dot">{idx + 1}</span>
-                    <span className={`outfit-pin-pill ${g.x > 55 ? 'is-left' : 'is-right'}`}>
-                      <strong>{prod.name}</strong>
-                      <em>{formatMoney(prod.price)}</em>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        <div className="garment-panel__body">
+          <div className="garment-panel__media">
+            <img src={activeImage} alt={product.name} />
+            {product.sale && (
+              <img className="garment-panel__seal" src={SEAL_SRC} alt="Selección −30%" />
+            )}
+            {!product.existingCatalog && (
+              <span className="garment-panel__demo-pill">Complemento demo</span>
+            )}
           </div>
 
-          {/* Right: Editorial Look Guide + Animated Garment Info Cartel */}
-          <aside ref={sideRef} className="outfit-modal__sidebar">
-            <div className="outfit-sidebar__head">
-              <div className="outfit-sidebar__eyebrow">
-                <img src={SPARKLE_SRC} alt="" className="forma-sparkle" aria-hidden="true" />
-                <span>{look.edition}</span>
-              </div>
-              <h2 className="outfit-sidebar__title">{look.title}</h2>
-              <p className="outfit-sidebar__subtitle">{look.subtitle}</p>
+          <div className="garment-panel__content">
+            <h2 id="garment-panel-title">{product.name}</h2>
+
+            <div className="garment-panel__pricing">
+              {product.oldPrice && <del>{formatMoney(product.oldPrice)}</del>}
+              <strong className={product.sale ? 'is-sale' : ''}>
+                {formatMoney(product.price)}
+              </strong>
+              {product.sale && <span className="garment-panel__sale-tag">−30%</span>}
             </div>
 
-            <div className="outfit-sidebar__pieces" role="group" aria-label="Prendas de este look">
-              <span className="outfit-sidebar__label">PRENDAS DEL LOOK — ELEGÍ PARA VER INFO</span>
-              {look.garments.map((g, idx) => {
-                const prod = PRODUCT_BY_ID[g.id];
-                const isSelected = selectedId === g.id;
-                const isHovered = hoveredId === g.id;
-                return (
-                  <button
-                    key={g.id}
-                    type="button"
-                    className={`outfit-piece-row ${isSelected ? 'is-selected' : ''} ${isHovered ? 'is-hovered' : ''}`}
-                    onPointerEnter={() => setHoveredId(g.id)}
-                    onPointerLeave={() => setHoveredId(cur => (cur === g.id ? null : cur))}
-                    onClick={() => setSelectedId(g.id)}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="outfit-piece-row__num">0{idx + 1}</span>
-                    <span className="outfit-piece-row__thumb">
-                      <img src={prod.image} alt="" />
-                    </span>
-                    <span className="outfit-piece-row__meta">
-                      <strong>{prod.name}</strong>
-                      <small>{prod.categoryLabel}</small>
-                    </span>
-                    <span className="outfit-piece-row__price">
-                      {prod.oldPrice && <del>{formatMoney(prod.oldPrice)}</del>}
-                      <b>{formatMoney(prod.price)}</b>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <p className="garment-panel__desc">{product.description}</p>
+            <p className="garment-panel__meta-note">{product.detailNote}</p>
 
-            {/* Kinetic Animated Garment Info Cartel ("Cartel de Prenda") */}
-            {selectedProduct ? (
-              <div
-                key={selectedProduct.id}
-                ref={cartelRef}
-                className="garment-cartel"
-                role="region"
-                aria-live="polite"
-                aria-label={`Información de ${selectedProduct.name}`}
+            {/* Cross-links between Look & Catalog */}
+            <div className="garment-panel__links">
+              <button
+                type="button"
+                className="forma-link-line"
+                onClick={() => onGoToLook(product.lookIndex, product.id)}
               >
-                <div className="garment-cartel__top" data-cartel-stagger>
-                  <div className="garment-cartel__media">
-                    <img
-                      src={getProductColorObj(selectedProduct)?.image || selectedProduct.image}
-                      alt={selectedProduct.name}
-                    />
-                    {selectedProduct.sale && (
-                      <img
-                        src={SEAL_SRC}
-                        alt="30% OFF"
-                        className="garment-cartel__seal"
-                      />
-                    )}
-                  </div>
-                  <div className="garment-cartel__info">
-                    <span className="garment-cartel__eyebrow">
-                      FICHA ATELIER · N° {selectedProduct.number}
-                    </span>
-                    <h3>{selectedProduct.name}</h3>
-                    <div className="garment-cartel__pricing">
-                      {selectedProduct.oldPrice && (
-                        <del>{formatMoney(selectedProduct.oldPrice)}</del>
-                      )}
-                      <strong className={selectedProduct.sale ? 'is-sale' : ''}>
-                        {formatMoney(selectedProduct.price)}
-                      </strong>
-                      {selectedProduct.sale && <span className="garment-cartel__tag">−30%</span>}
-                    </div>
-                    <p>{selectedProduct.description}</p>
-                    <ul className="garment-cartel__specs">
-                      <li>{selectedProduct.composition}</li>
-                      <li>{selectedProduct.fit}</li>
-                    </ul>
-                  </div>
-                </div>
+                Ver en Look {look.code} «{look.title}» ↗
+              </button>
+              <button
+                type="button"
+                className="forma-link-line"
+                onClick={() => onGoToCatalogCard(product.id)}
+              >
+                Ir a su ficha en el catálogo ↓
+              </button>
+            </div>
 
-                {/* Color swatches if available */}
-                {selectedProduct.colors && (
-                  <div className="garment-cartel__picker" data-cartel-stagger>
-                    <span>
-                      Color: <strong>{getProductColorObj(selectedProduct).label}</strong>
-                    </span>
-                    <div className="forma-swatches">
-                      {selectedProduct.colors.map(c => {
-                        const active = getProductColorObj(selectedProduct).key === c.key;
-                        return (
-                          <button
-                            key={c.key}
-                            type="button"
-                            className={`forma-swatch ${active ? 'is-active' : ''}`}
-                            style={{ '--swatch': c.hex }}
-                            onClick={() =>
-                              setSelectedColors(prev => ({ ...prev, [selectedProduct.id]: c.key }))
-                            }
-                            aria-label={`Elegir color ${c.label}`}
-                            aria-pressed={active}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Editorial inline size ribbon */}
-                <div className="garment-cartel__picker" data-cartel-stagger>
+            {/* Color selector (only when real distinct color images exist) */}
+            {product.colors && (
+              <div className="garment-panel__section">
+                <div className="garment-panel__label-row">
                   <span>
-                    Talle: <strong>{getProductSize(selectedProduct)}</strong>
+                    Color: <strong>{colorObj.label}</strong>
                   </span>
-                  <div className="forma-size-ribbon">
-                    {selectedProduct.sizes.map(sz => {
-                      const active = getProductSize(selectedProduct) === sz;
-                      return (
-                        <button
-                          key={sz}
-                          type="button"
-                          className={active ? 'is-active' : ''}
-                          onClick={() =>
-                            setSelectedSizes(prev => ({ ...prev, [selectedProduct.id]: sz }))
-                          }
-                          aria-pressed={active}
-                        >
-                          {sz}
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
-
-                <div className="garment-cartel__actions" data-cartel-stagger>
-                  <button
-                    type="button"
-                    className="forma-btn forma-btn--primary"
-                    onClick={() => handleGoToProduct(selectedProduct)}
-                  >
-                    Ir a la prenda en el catálogo <span aria-hidden="true">↓</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`forma-btn forma-btn--outline ${justAddedId === selectedProduct.id ? 'is-added' : ''}`}
-                    onClick={() => handleDirectAdd(selectedProduct)}
-                  >
-                    {justAddedId === selectedProduct.id
-                      ? 'Agregada a tu bolsa ✓'
-                      : 'Agregar a la bolsa +'}
-                  </button>
+                <div className="forma-swatches" role="group" aria-label={`Color de ${product.name}`}>
+                  {product.colors.map(c => {
+                    const active = colorObj.key === c.key;
+                    return (
+                      <button
+                        key={c.key}
+                        type="button"
+                        className={`forma-swatch ${active ? 'is-active' : ''}`}
+                        style={{ '--swatch': c.hex }}
+                        onClick={() => onSelectColor(product.id, c.key)}
+                        aria-label={`Color ${c.label}`}
+                        aria-pressed={active}
+                      />
+                    );
+                  })}
                 </div>
-              </div>
-            ) : (
-              <div className="garment-cartel-empty">
-                <p>
-                  Tocá cualquier prenda sobre la fotografía o elegila arriba para destacar su silueta y desplegar su cartel de información.
-                </p>
               </div>
             )}
-          </aside>
+
+            {/* Size selector + inline size guide */}
+            <div className={`garment-panel__section ${sizeError ? 'has-error' : ''}`}>
+              <div className="garment-panel__label-row">
+                <span>
+                  {product.sizeLabel}:{' '}
+                  <strong>
+                    {product.requiresSize
+                      ? selectedSize || 'Sin elegir'
+                      : product.sizes[0]}
+                  </strong>
+                </span>
+                {product.sizes.includes('M') && (
+                  <button
+                    type="button"
+                    className="garment-panel__guide-toggle"
+                    aria-expanded={showGuide}
+                    onClick={() => setShowGuide(g => !g)}
+                  >
+                    {showGuide ? 'Ocultar guía' : 'Guía de talles'}
+                  </button>
+                )}
+              </div>
+
+              <div className="forma-size-ribbon forma-size-ribbon--panel" role="group" aria-label={`${product.sizeLabel} de ${product.name}`}>
+                {product.sizes.map(sz => {
+                  const active = product.requiresSize ? selectedSize === sz : true;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      className={active ? 'is-active' : ''}
+                      onClick={() => {
+                        onSelectSize(product.id, sz);
+                        setSizeError(false);
+                      }}
+                      aria-pressed={active}
+                    >
+                      {sz}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {sizeError && (
+                <p className="garment-panel__error" role="alert">
+                  Elegí un {product.sizeLabel.toLowerCase()} antes de agregar a la bolsa.
+                </p>
+              )}
+
+              {showGuide && (
+                <div className="garment-panel__guide">
+                  <p>Referencia ilustrativa de medidas (cm):</p>
+                  <table className="size-atelier__table">
+                    <thead>
+                      <tr>
+                        <th>Talle</th>
+                        <th>Busto</th>
+                        <th>Cintura</th>
+                        <th>Cadera</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {SIZE_GUIDE.map(row => (
+                        <tr key={row.size} className={selectedSize === row.size ? 'is-active' : ''}>
+                          <td>{row.size}</td>
+                          <td>{row.busto}</td>
+                          <td>{row.cintura}</td>
+                          <td>{row.cadera}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+
+        {/* Sticky primary footer action (always reachable on mobile without covering content) */}
+        <footer className="garment-panel__foot">
+          <button
+            type="button"
+            className={`forma-btn ${addedFeedback ? 'forma-btn--burgundy' : 'forma-btn--primary'} garment-panel__cta`}
+            onClick={handleAdd}
+          >
+            {addedFeedback
+              ? 'Agregada a tu bolsa ✓'
+              : `Agregar a la bolsa · ${formatMoney(product.price)}`}
+          </button>
+          {addedFeedback && (
+            <button
+              type="button"
+              className="forma-btn forma-btn--outline garment-panel__open-bag"
+              onClick={() => {
+                onClose();
+                window.dispatchEvent(new CustomEvent('forma:open-bag'));
+              }}
+            >
+              Ver bolsa
+            </button>
+          )}
+        </footer>
+      </aside>
     </div>,
     document.body
   );
@@ -639,169 +296,546 @@ function OutfitInspectorModal({
 
 export default function FormaLookbook() {
   const carouselRef = useRef(null);
-  const [active, setActive] = useState(0);
-  const [vw, setVw] = useState(typeof window !== 'undefined' ? window.innerWidth : 1280);
+  const returnFocusRef = useRef(null);
+
+  const [activeLook, setActiveLook] = useState(0);
   const [drifting, setDrifting] = useState(true);
-  const [openLook, setOpenLook] = useState(null); // { index, originRect }
+  const [hasInteracted, setHasInteracted] = useState(false);
 
-  useEffect(() => {
-    const onResize = () => setVw(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+  const [hoveredGarmentId, setHoveredGarmentId] = useState(null);
+  const [panelProductId, setPanelProductId] = useState(null);
+
+  // Persistent selections preserved across Lookbook <-> Panel <-> Catalog navigation
+  const [selectedSizes, setSelectedSizes] = useState({});
+  const [selectedColors, setSelectedColors] = useState({ 'look-0-a': 'negro' });
+  const [cardSizeErrors, setCardSizeErrors] = useState({});
+  const [cardAddedIds, setCardAddedIds] = useState({});
+  const [spotlightId, setSpotlightId] = useState(null);
+
+  // Catalog filter & search state
+  const [filterKey, setFilterKey] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const catalogMount = typeof document !== 'undefined' ? document.getElementById('forma-catalog-root') : null;
+  const currentLook = LOOKS[activeLook] || LOOKS[0];
+  const activeGarmentId = panelProductId || hoveredGarmentId;
+  const panelProduct = panelProductId ? PRODUCT_BY_ID[panelProductId] : null;
+
+  const markInteracted = useCallback(() => {
+    setHasInteracted(true);
   }, []);
 
-  // Listen for "Ver en el look ↗" links from catalog cards
+  const handleOpenPanel = useCallback((productId, triggerEl) => {
+    if (!PRODUCT_BY_ID[productId]) return;
+    setHasInteracted(true);
+    returnFocusRef.current = triggerEl || document.activeElement;
+    setPanelProductId(productId);
+  }, []);
+
+  const handleClosePanel = useCallback(() => {
+    setPanelProductId(null);
+  }, []);
+
+  const handleSelectSize = useCallback((productId, size) => {
+    setSelectedSizes(prev => ({ ...prev, [productId]: size }));
+    setCardSizeErrors(prev => ({ ...prev, [productId]: false }));
+  }, []);
+
+  const handleSelectColor = useCallback((productId, colorKey) => {
+    setSelectedColors(prev => ({ ...prev, [productId]: colorKey }));
+    if (productId === 'look-0-a') {
+      window.dispatchEvent(new CustomEvent('forma:sync-dress-color', { detail: { colorKey } }));
+    }
+  }, []);
+
+  const dispatchAddToBag = useCallback(payload => {
+    window.dispatchEvent(new CustomEvent('forma:add-to-cart', { detail: payload }));
+  }, []);
+
+  const handleGoToLook = useCallback((lookIndex, garmentId) => {
+    setPanelProductId(null);
+    setHasInteracted(true);
+    setActiveLook(lookIndex);
+    carouselRef.current?.focusIndex(lookIndex);
+    if (garmentId) setHoveredGarmentId(garmentId);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('lookbook')?.scrollIntoView({
+      behavior: reduced ? 'instant' : 'smooth',
+      block: 'start'
+    });
+  }, []);
+
+  const handleGoToCatalogCard = useCallback(productId => {
+    setPanelProductId(null);
+    setFilterKey('all');
+    setSearchQuery('');
+    requestAnimationFrame(() => {
+      const card = document.getElementById(productId);
+      if (!card) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({
+        behavior: reduced ? 'instant' : 'smooth',
+        block: 'center'
+      });
+      card.focus({ preventScroll: true });
+      history.replaceState(null, '', '#' + productId);
+      setSpotlightId(productId);
+      window.setTimeout(() => setSpotlightId(cur => (cur === productId ? null : cur)), 3200);
+    });
+  }, []);
+
+  // Listen to external page events (hero palette switcher, discreet campaign links, size atelier)
   useEffect(() => {
-    const onChooseLook = e => {
-      const idx = Number(e.detail?.index ?? e.detail ?? 0);
-      const safeIdx = ((idx % LOOKS.length) + LOOKS.length) % LOOKS.length;
-      setActive(safeIdx);
-      carouselRef.current?.focusIndex(safeIdx);
-      if (e.detail?.openModal) {
-        window.setTimeout(() => {
-          const rect = carouselRef.current?.getCardRect(safeIdx) || null;
-          setOpenLook({ index: safeIdx, originRect: rect });
-        }, 260);
-      }
+    const onFilter = e => {
+      const key = e.detail?.filter || 'all';
+      setFilterKey(key);
+      setSearchQuery('');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('coleccion')?.scrollIntoView({
+        behavior: reduced ? 'instant' : 'smooth'
+      });
     };
-    window.addEventListener('forma:choose-look', onChooseLook);
-    return () => window.removeEventListener('forma:choose-look', onChooseLook);
-  }, []);
+    const onColorSync = e => {
+      const colorKey = e.detail?.colorKey;
+      if (colorKey) setSelectedColors(prev => ({ ...prev, 'look-0-a': colorKey }));
+    };
+    const onJumpProd = e => {
+      if (e.detail?.id) handleGoToCatalogCard(e.detail.id);
+    };
+    window.addEventListener('forma:filter-catalog', onFilter);
+    window.addEventListener('forma:external-dress-color', onColorSync);
+    window.addEventListener('forma:goto-product', onJumpProd);
+    return () => {
+      window.removeEventListener('forma:filter-catalog', onFilter);
+      window.removeEventListener('forma:external-dress-color', onColorSync);
+      window.removeEventListener('forma:goto-product', onJumpProd);
+    };
+  }, [handleGoToCatalogCard]);
 
-  const handleSelectLook = useCallback((index, rect) => {
-    setActive(index);
-    setOpenLook({ index, originRect: rect });
-  }, []);
+  // Filtered + searched 20-item catalog
+  const filteredProducts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PRODUCTS.filter(p => {
+      const catMatch =
+        filterKey === 'all' ||
+        (filterKey === 'sale' ? p.sale : p.category === filterKey);
+      if (!catMatch) return false;
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.categoryLabel.toLowerCase().includes(q) ||
+        p.lookTitle.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q)
+      );
+    });
+  }, [filterKey, searchQuery]);
 
-  const handleJumpToCatalog = useCallback(payload => {
-    window.dispatchEvent(new CustomEvent('forma:goto-product', { detail: payload }));
-  }, []);
+  const handleCardAdd = product => {
+    const colorObj = product.colors
+      ? product.colors.find(c => c.key === selectedColors[product.id]) || product.colors[0]
+      : null;
+    const chosenSize = product.requiresSize ? selectedSizes[product.id] : product.sizes[0] || 'Única';
 
-  const currentLook = LOOKS[active] || LOOKS[0];
-  const cardWidth = vw < 520 ? 226 : vw < 860 ? 265 : 310;
-  const gap = vw < 520 ? 28 : vw < 860 ? 36 : 46;
+    if (product.requiresSize && !chosenSize) {
+      setCardSizeErrors(prev => ({ ...prev, [product.id]: true }));
+      return;
+    }
+
+    dispatchAddToBag({
+      id: product.id,
+      size: chosenSize,
+      color: colorObj ? colorObj.label : '',
+      image: colorObj ? colorObj.image : product.image
+    });
+    setCardAddedIds(prev => ({ ...prev, [product.id]: true }));
+    window.setTimeout(() => {
+      setCardAddedIds(prev => ({ ...prev, [product.id]: false }));
+    }, 1800);
+  };
 
   return (
-    <div className="lookbook-island">
-      <div className="lookbook-stage-wrap">
-        <div className="lookbook-watermark" aria-hidden="true">
-          LOOKBOOK
-        </div>
-        <div className="lookbook-carousel-box">
+    <>
+      {/* ================================================================
+          LOOKBOOK: ORBITAL TRANSPARENT SILHOUETTES + ALWAYS-VISIBLE PIECE LIST
+          ================================================================ */}
+      <div className="lookbook-layout">
+        <div className="lookbook-stage-col">
           <CircularCarousel3D
             ref={carouselRef}
             items={LOOKS}
-            cardWidth={cardWidth}
-            aspectRatio={0.68}
-            gap={gap}
-            curve={0.54}
-            tilt={-4}
-            perspective={2300}
-            autoplay={drifting ? 'drift' : 'off'}
-            speed={6.5}
-            pausedExternally={openLook !== null}
-            hiddenIndex={openLook ? openLook.index : null}
-            parallax={0.42}
-            stretch={0.5}
-            depthFade={0.34}
-            fadeColor="#f3ece4"
-            onChange={setActive}
-            onSelectLook={handleSelectLook}
+            autoplay={drifting}
+            pausedExternally={panelProductId !== null}
+            activeGarmentId={activeGarmentId}
+            selectedGarmentId={panelProductId}
+            showIntroGuide={!hasInteracted}
+            onChange={idx => {
+              setActiveLook(idx);
+              setHoveredGarmentId(null);
+            }}
+            onGarmentHover={setHoveredGarmentId}
+            onGarmentClick={handleOpenPanel}
+            onInteract={markInteracted}
           />
-        </div>
-      </div>
 
-      {/* Editorial Lookbook Console below 3D ring */}
-      <div className="lookbook-console">
-        <div className="lookbook-console__meta">
-          <span className="lookbook-console__folio">
-            LOOK {currentLook.code} / {String(LOOKS.length).padStart(2, '0')} · {currentLook.edition}
-          </span>
-          <h3 className="lookbook-console__title" aria-live="polite">
-            {currentLook.title}
-          </h3>
-          <p className="lookbook-console__desc">{currentLook.subtitle}</p>
-        </div>
+          {/* Selector bar + accessible pause control */}
+          <div className="lookbook-bar">
+            <div className="lookbook-selector" role="tablist" aria-label="Elegir look activo">
+              {LOOKS.map((l, i) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLook === i}
+                  className={`lookbook-sel-btn ${activeLook === i ? 'is-active' : ''}`}
+                  onClick={() => {
+                    markInteracted();
+                    setActiveLook(i);
+                    carouselRef.current?.focusIndex(i);
+                  }}
+                >
+                  <span>{l.code}</span>
+                  <em>{l.title}</em>
+                </button>
+              ))}
+            </div>
 
-        <div className="lookbook-console__controls">
-          <div className="lookbook-console__arrows">
             <button
               type="button"
-              className="lookbook-circle-btn"
-              onClick={() => carouselRef.current?.stepBy(-1)}
-              aria-label="Girar hacia look anterior"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="lookbook-circle-btn"
-              onClick={() => carouselRef.current?.stepBy(1)}
-              aria-label="Girar hacia siguiente look"
-            >
-              →
-            </button>
-            <button
-              type="button"
-              className="lookbook-drift-btn"
-              onClick={() => setDrifting(d => !d)}
+              className="lookbook-pause-btn"
+              onClick={() => {
+                markInteracted();
+                setDrifting(d => !d);
+              }}
               aria-pressed={!drifting}
             >
-              {drifting ? 'Pausar giro' : 'Reanudar giro'}
+              {drifting ? 'Pausar movimiento' : 'Reanudar movimiento'}
             </button>
           </div>
-
-          <button
-            type="button"
-            className="forma-btn forma-btn--primary"
-            onClick={() => {
-              const rect = carouselRef.current?.getCardRect(active) || null;
-              setOpenLook({ index: active, originRect: rect });
-            }}
-          >
-            Abrir este look en pantalla <span aria-hidden="true">↗</span>
-          </button>
         </div>
+
+        {/* Always-visible Active Look Garment List (equivalent direct access!) */}
+        <aside className="lookbook-list-col" aria-label={`Prendas del look ${currentLook.title}`}>
+          <div className="lookbook-list__head">
+            <span className="forma-eyebrow">
+              <img className="forma-sparkle" src={SPARKLE_SRC} alt="" aria-hidden="true" />
+              LOOK {currentLook.code} / 06 · {currentLook.edition}
+            </span>
+            <h3 className="lookbook-list__title">{currentLook.title}</h3>
+            <p className="lookbook-list__sub">{currentLook.subtitle}</p>
+            {currentLook.note && <p className="lookbook-list__note">{currentLook.note}</p>}
+          </div>
+
+          <div className="lookbook-list__label">
+            PRENDAS DE ESTE LOOK ({currentLook.garments.length}) — TOCÁ PARA VER FICHA
+          </div>
+
+          <ul className="lookbook-list__items">
+            {currentLook.garments.map((g, idx) => {
+              const prod = PRODUCT_BY_ID[g.id];
+              const isHot = activeGarmentId === g.id;
+              const isSel = panelProductId === g.id;
+              const chosenSz = selectedSizes[g.id];
+              return (
+                <li key={g.id}>
+                  <button
+                    type="button"
+                    className={`look-garment-btn ${isHot ? 'is-hovered' : ''} ${isSel ? 'is-selected' : ''}`}
+                    onPointerEnter={() => setHoveredGarmentId(g.id)}
+                    onPointerLeave={() => setHoveredGarmentId(cur => (cur === g.id ? null : cur))}
+                    onFocus={() => setHoveredGarmentId(g.id)}
+                    onBlur={() => setHoveredGarmentId(cur => (cur === g.id ? null : cur))}
+                    onClick={e => handleOpenPanel(g.id, e.currentTarget)}
+                    aria-label={`Abrir ficha de ${prod.name}, ${formatMoney(prod.price)}`}
+                  >
+                    <span className="look-garment-btn__num">0{idx + 1}</span>
+                    <span className="look-garment-btn__thumb">
+                      <img src={prod.image} alt="" />
+                    </span>
+                    <span className="look-garment-btn__meta">
+                      <strong>{prod.name}</strong>
+                      <small>
+                        {prod.categoryLabel}
+                        {chosenSz ? ` · Talle ${chosenSz}` : ''}
+                      </small>
+                    </span>
+                    <span className="look-garment-btn__price">
+                      {prod.oldPrice && <del>{formatMoney(prod.oldPrice)}</del>}
+                      <b>{formatMoney(prod.price)}</b>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a className="forma-link-line lookbook-list__catalog-link" href="#coleccion">
+            Explorar las 20 prendas del catálogo ↓
+          </a>
+        </aside>
       </div>
 
-      {/* Index Strip */}
-      <div className="lookbook-index-strip" role="tablist" aria-label="Elegir look del carrusel">
-        {LOOKS.map((l, i) => (
-          <button
-            key={l.code}
-            type="button"
-            role="tab"
-            aria-selected={active === i}
-            className={`lookbook-index-tab ${active === i ? 'is-active' : ''}`}
-            onClick={() => {
-              setActive(i);
-              carouselRef.current?.focusIndex(i);
-            }}
-            onDoubleClick={() => {
-              const rect = carouselRef.current?.getCardRect(i) || null;
-              setOpenLook({ index: i, originRect: rect });
-            }}
-          >
-            <span>{l.code}</span>
-            <em>{l.title}</em>
-          </button>
-        ))}
-      </div>
+      {/* ================================================================
+          PROTAGONIST 20-ITEM EDITORIAL CATALOG (rendered into #forma-catalog-root)
+          ================================================================ */}
+      {catalogMount &&
+        createPortal(
+          <div className="catalog-app">
+            <div className="catalog-controls-bar">
+              <div className="catalog-filters" role="group" aria-label="Filtrar prendas por categoría">
+                {CATEGORIES.map(cat => (
+                  <button
+                    key={cat.key}
+                    type="button"
+                    data-filter={cat.key}
+                    aria-pressed={filterKey === cat.key}
+                    onClick={() => setFilterKey(cat.key)}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
 
-      {openLook !== null && (
-        <OutfitInspectorModal
-          lookIndex={openLook.index}
-          originRect={openLook.originRect}
-          getReturnRect={idx => carouselRef.current?.getCardRect(idx) || null}
-          onChangeLook={nextIdx => {
-            setActive(nextIdx);
-            carouselRef.current?.focusIndex(nextIdx);
-            setOpenLook(cur => (cur ? { ...cur, index: nextIdx } : null));
-          }}
-          onClose={() => setOpenLook(null)}
-          onJumpToCatalog={handleJumpToCatalog}
+              <div className="catalog-search-wrap">
+                <label className="sr-only" htmlFor="forma-catalog-search">
+                  Buscar prenda por nombre
+                </label>
+                <input
+                  id="forma-catalog-search"
+                  type="search"
+                  className="catalog-search"
+                  placeholder="Buscar prenda por nombre…"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="catalog-search__clear"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Limpiar búsqueda"
+                  >
+                    ✕
+                  </button>
+                )}
+                <span className="catalog-count" aria-live="polite">
+                  {filteredProducts.length}{' '}
+                  {filteredProducts.length === 1 ? 'prenda' : 'prendas'}
+                </span>
+              </div>
+            </div>
+
+            {filteredProducts.length === 0 ? (
+              <div className="catalog-empty">
+                <p>No encontramos prendas que coincidan con «{searchQuery}».</p>
+                <button
+                  type="button"
+                  className="forma-btn forma-btn--outline"
+                  onClick={() => {
+                    setFilterKey('all');
+                    setSearchQuery('');
+                  }}
+                >
+                  Ver todas las prendas
+                </button>
+              </div>
+            ) : (
+              <div className="catalog-grid">
+                {filteredProducts.map(product => {
+                  const colorObj = product.colors
+                    ? product.colors.find(c => c.key === selectedColors[product.id]) ||
+                      product.colors[0]
+                    : null;
+                  const cardImg = colorObj ? colorObj.image : product.image;
+                  const chosenSize = selectedSizes[product.id] || '';
+                  const hasErr = Boolean(cardSizeErrors[product.id]);
+                  const isAdded = Boolean(cardAddedIds[product.id]);
+                  const isSpot = spotlightId === product.id;
+                  const look = LOOKS[product.lookIndex];
+
+                  return (
+                    <article
+                      key={product.id}
+                      id={product.id}
+                      tabIndex={-1}
+                      className={`editorial-card ${isSpot ? 'is-spotlight-arrival' : ''}`}
+                    >
+                      <div className="editorial-card__frame">
+                        <button
+                          type="button"
+                          className="editorial-card__media-btn"
+                          onClick={e => handleOpenPanel(product.id, e.currentTarget)}
+                          aria-label={`Ver ficha completa de ${product.name}`}
+                        >
+                          <img
+                            className="editorial-card__img"
+                            src={cardImg}
+                            alt={product.name}
+                            loading="lazy"
+                          />
+                        </button>
+                        <span className="editorial-card__folio">N° {product.number}</span>
+                        {product.sale && (
+                          <img
+                            className="editorial-card__seal"
+                            src={SEAL_SRC}
+                            alt="Selección −30%"
+                            loading="lazy"
+                          />
+                        )}
+                        {!product.existingCatalog && (
+                          <span className="editorial-card__demo-tag">Complemento demo</span>
+                        )}
+                        <button
+                          type="button"
+                          className="editorial-card__look-pill"
+                          onClick={() => handleGoToLook(product.lookIndex, product.id)}
+                        >
+                          Ver en Look {look.code} ↗
+                        </button>
+                      </div>
+
+                      <div className="editorial-card__body">
+                        <div className="editorial-card__meta">
+                          <span>
+                            {product.categoryLabel}
+                            {product.sale ? ' · −30%' : ''}
+                          </span>
+                          <span>Look «{product.lookTitle}»</span>
+                        </div>
+
+                        <div className="editorial-card__title-row">
+                          <h3>
+                            <button
+                              type="button"
+                              className="editorial-card__title-btn"
+                              onClick={e => handleOpenPanel(product.id, e.currentTarget)}
+                            >
+                              {product.name}
+                            </button>
+                          </h3>
+                          <span className="editorial-card__price">
+                            {product.oldPrice && <del>{formatMoney(product.oldPrice)}</del>}
+                            <strong className={product.sale ? 'is-sale' : ''}>
+                              {formatMoney(product.price)}
+                            </strong>
+                          </span>
+                        </div>
+
+                        <p className="editorial-card__desc">{product.description}</p>
+
+                        <div className="editorial-card__controls">
+                          {product.colors && (
+                            <div className="editorial-card__picker">
+                              <span className="editorial-card__picker-label">
+                                Color: {colorObj.label}
+                              </span>
+                              <div
+                                className="forma-swatches"
+                                role="group"
+                                aria-label={`Color de ${product.name}`}
+                              >
+                                {product.colors.map(c => {
+                                  const active = colorObj.key === c.key;
+                                  return (
+                                    <button
+                                      key={c.key}
+                                      type="button"
+                                      className={`forma-swatch ${active ? 'is-active' : ''}`}
+                                      style={{ '--swatch': c.hex }}
+                                      onClick={() => handleSelectColor(product.id, c.key)}
+                                      aria-label={`Color ${c.label}`}
+                                      aria-pressed={active}
+                                    />
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          <div className={`editorial-card__picker ${hasErr ? 'has-error' : ''}`}>
+                            <span className="editorial-card__picker-label">
+                              {product.sizeLabel}
+                            </span>
+                            <div
+                              className="forma-size-ribbon"
+                              role="group"
+                              aria-label={`${product.sizeLabel} de ${product.name}`}
+                            >
+                              {product.sizes.map(sz => {
+                                const active = product.requiresSize ? chosenSize === sz : true;
+                                return (
+                                  <button
+                                    key={sz}
+                                    type="button"
+                                    className={active ? 'is-active' : ''}
+                                    onClick={() => handleSelectSize(product.id, sz)}
+                                    aria-pressed={active}
+                                  >
+                                    {sz}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+
+                          {hasErr && (
+                            <p className="editorial-card__error" role="alert">
+                              Elegí un {product.sizeLabel.toLowerCase()} antes de agregar.
+                            </p>
+                          )}
+
+                          <div className="editorial-card__btn-row">
+                            <button
+                              type="button"
+                              className={`editorial-card__add ${isAdded ? 'is-added' : ''}`}
+                              onClick={() => handleCardAdd(product)}
+                            >
+                              {isAdded ? 'Agregado ✓' : 'Agregar a la bolsa'}
+                            </button>
+                            <button
+                              type="button"
+                              className="editorial-card__detail-btn"
+                              onClick={e => handleOpenPanel(product.id, e.currentTarget)}
+                            >
+                              Ver ficha
+                            </button>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="editorial-card__look-link"
+                            onClick={() => handleGoToLook(product.lookIndex, product.id)}
+                          >
+                            Ver en Look {look.code} «{look.title}» ↗
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>,
+          catalogMount
+        )}
+
+      {/* ================================================================
+          SINGLE UNIFIED GARMENT DETAIL PANEL (Side panel desktop / Bottom sheet mobile)
+          ================================================================ */}
+      {panelProduct && (
+        <GarmentDetailPanel
+          product={panelProduct}
+          selectedSize={selectedSizes[panelProduct.id] || ''}
+          selectedColorKey={selectedColors[panelProduct.id] || 'negro'}
+          onSelectSize={handleSelectSize}
+          onSelectColor={handleSelectColor}
+          onAddToBag={dispatchAddToBag}
+          onGoToLook={handleGoToLook}
+          onGoToCatalogCard={handleGoToCatalogCard}
+          onClose={handleClosePanel}
+          returnFocusRef={returnFocusRef}
         />
       )}
-    </div>
+    </>
   );
 }

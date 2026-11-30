@@ -34,7 +34,7 @@
   });
 
   /* ========================================================================
-     1. 90-FRAME TRANSPARENT 360° WOMAN SCULPTURE + REAL VECTOR TEXT CHOREOGRAPHY
+     1. 90-FRAME TRANSPARENT 360° WOMAN SCULPTURE + REAL VECTOR TEXT LAYERS
      ======================================================================== */
   const filmSection = document.querySelector('.forma-film');
   if (filmSection) {
@@ -73,7 +73,6 @@
         }, -1);
       }
       if (idx < 0 || idx === lastFrame) return;
-      // Clear canvas before drawing transparent RGBA WebP cutout
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(frames[idx], 0, 0, canvas.width, canvas.height);
       lastFrame = idx;
@@ -91,7 +90,6 @@
 
     function updateLayeredTypography(p) {
       const mobile = window.innerWidth <= 720;
-      // Replicate the video's serene rise & dissolve of CREALIA + giant FORMA in razor-sharp vector HTML
       const wordExit = clamp((p - 0.05) / 0.25);
       const wordEase = wordExit * wordExit * (3 - 2 * wordExit);
 
@@ -106,7 +104,6 @@
         backdropWord.style.setProperty('--hero-spread', `${tracking.toFixed(4)}em`);
       }
 
-      // Smoothly lift & dissolve desktop cover copy (Elegancia en cada forma + CTA) right with FORMA
       if (coverStory && !mobile) {
         const copyExit = clamp((p - 0.08) / 0.19);
         const copyEase = copyExit * copyExit * (3 - 2 * copyExit);
@@ -120,7 +117,6 @@
         coverStory.style.pointerEvents = '';
       }
 
-      // Subtle living studio presence on the rotating 360° sculpture & ground shadow
       if (sculptureEl && !motionQuery.matches) {
         const scale = 1 + Math.sin(p * Math.PI) * 0.025;
         sculptureEl.style.transform = `scale(${scale.toFixed(4)})`;
@@ -230,47 +226,37 @@
   }
 
   /* ========================================================================
-     2. INTERACTIVE COLOR ATELIER ("UN VESTIDO. TU COLOR.")
+     2. DISCREET COLOR ATELIER & HERO PALETTE SYNC (REAL VARIANT IMAGES)
      ======================================================================== */
   const DRESS_COLORS = {
     negro: {
       label: 'Negro',
-      image: 'assets/dress-negro.webp',
-      note: 'Satén ónix de reflejo profundo: sobriedad nocturna con silueta líquida.'
+      image: 'assets/forma-outfits-transparentes/producto-look-0-a.png',
+      note: 'Negro: brillo satinado sobrio en caída midi con breteles finos.'
     },
     champagne: {
       label: 'Champagne',
       image: 'assets/dress-champagne.webp',
-      note: 'Tono champagne cálido que atrapa la luz natural y estiliza el drapeado.'
+      note: 'Champagne: tono luminoso cálido que suaviza el drapeado del escote.'
     },
     borgona: {
       label: 'Borgoña',
       image: 'assets/dress-borgona.webp',
-      note: 'Borgoña couture, sello de la colección Forma para noches sin estridencias.'
+      note: 'Borgoña: el acento profundo de la colección Forma para noches serenas.'
     }
   };
 
-  let activeDressColor = 'borgona';
-  const triptychItems = [...document.querySelectorAll('[data-atelier-color]')];
-  const atelierColorLabel = document.querySelector('[data-atelier-color-name]');
-  const atelierColorNote = document.querySelector('[data-atelier-color-note]');
   const filmPaletteThumb = document.querySelector('[data-film-palette-thumb]');
   const filmPaletteLabel = document.querySelector('[data-film-palette-label]');
   const filmPaletteBtns = [...document.querySelectorAll('[data-film-swatch]')];
+  const noteDressImg = document.querySelector('[data-note-dress-img]');
+  const noteDressLabel = document.querySelector('[data-note-dress-label]');
+  const noteDressCopy = document.querySelector('[data-note-dress-copy]');
+  const noteDressBtns = [...document.querySelectorAll('[data-note-color]')];
 
-  function selectDressColor(colorKey, syncCatalog = true) {
+  function syncDressColorUI(colorKey, notifyReact = true) {
     const data = DRESS_COLORS[colorKey];
     if (!data) return;
-    activeDressColor = colorKey;
-
-    triptychItems.forEach(item => {
-      const selected = item.dataset.atelierColor === colorKey;
-      item.classList.toggle('is-selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-
-    if (atelierColorLabel) atelierColorLabel.textContent = `Vestido Satinado Nocturno — ${data.label}`;
-    if (atelierColorNote) atelierColorNote.textContent = data.note;
 
     if (filmPaletteThumb) filmPaletteThumb.src = data.image;
     if (filmPaletteLabel) filmPaletteLabel.textContent = `Tono seleccionado: ${data.label}`;
@@ -280,33 +266,51 @@
       b.setAttribute('aria-pressed', String(active));
     });
 
-    if (syncCatalog) {
-      const dressCard = document.getElementById('look-0-a');
-      const cardSwatch = dressCard?.querySelector(`[data-card-color="${colorKey}"]`);
-      if (cardSwatch) applyCardColor(dressCard, cardSwatch);
+    if (noteDressImg) noteDressImg.src = data.image;
+    if (noteDressLabel) noteDressLabel.textContent = data.label;
+    if (noteDressCopy) noteDressCopy.textContent = data.note;
+    noteDressBtns.forEach(b => {
+      const active = b.dataset.noteColor === colorKey;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+
+    if (notifyReact) {
+      window.dispatchEvent(new CustomEvent('forma:external-dress-color', { detail: { colorKey } }));
     }
   }
 
-  triptychItems.forEach(item => {
-    item.addEventListener('click', () => selectDressColor(item.dataset.atelierColor));
+  filmPaletteBtns.forEach(btn =>
+    btn.addEventListener('click', () => syncDressColorUI(btn.dataset.filmSwatch, true))
+  );
+  noteDressBtns.forEach(btn =>
+    btn.addEventListener('click', () => syncDressColorUI(btn.dataset.noteColor, true))
+  );
+  window.addEventListener('forma:sync-dress-color', e => {
+    if (e.detail?.colorKey) syncDressColorUI(e.detail.colorKey, false);
   });
 
-  filmPaletteBtns.forEach(btn => {
-    btn.addEventListener('click', () => selectDressColor(btn.dataset.filmSwatch));
+  // Jump filter / jump product bridges to React Catalog
+  document.querySelectorAll('[data-jump-filter]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      window.dispatchEvent(
+        new CustomEvent('forma:filter-catalog', { detail: { filter: el.dataset.jumpFilter } })
+      );
+    });
   });
 
-  document.querySelector('[data-atelier-add-dress]')?.addEventListener('click', () => {
-    const data = DRESS_COLORS[activeDressColor];
-    addToBag({
-      id: 'look-0-a',
-      size: activeAtelierSize || 'M',
-      color: data.label,
-      image: data.image
+  document.querySelectorAll('[data-jump-product]').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      window.dispatchEvent(
+        new CustomEvent('forma:goto-product', { detail: { id: el.dataset.jumpProduct } })
+      );
     });
   });
 
   /* ========================================================================
-     3. INTERACTIVE SIZE ATELIER ("EL ARTE DE ENCONTRAR TU TALLE.")
+     3. INTERACTIVE SIZE GUIDE ("EL ARTE DE ENCONTRAR TU TALLE.")
      ======================================================================== */
   const SIZE_GUIDE = {
     XS: { busto: '80–84 cm', cintura: '62–66 cm', cadera: '88–92 cm' },
@@ -316,7 +320,6 @@
     XL: { busto: '101–107 cm', cintura: '83–89 cm', cadera: '109–115 cm' }
   };
 
-  let activeAtelierSize = 'M';
   const sizeAtelierBtns = [...document.querySelectorAll('[data-atelier-size]')];
   const bustoOut = document.querySelector('[data-measure="busto"]');
   const cinturaOut = document.querySelector('[data-measure="cintura"]');
@@ -328,7 +331,6 @@
   function setAtelierSize(sz) {
     const data = SIZE_GUIDE[sz];
     if (!data) return;
-    activeAtelierSize = sz;
     sizeAtelierBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.atelierSize === sz)));
     if (bustoOut) bustoOut.textContent = data.busto;
     if (cinturaOut) cinturaOut.textContent = data.cintura;
@@ -347,170 +349,8 @@
   });
 
   /* ========================================================================
-     4. EDITORIAL CATALOG: FILTERS, INLINE COLOR & SIZE PICKERS, LOOK LINKS
+     4. UNIFIED LUXURY SHOPPING BAG (DRAWER + IN-PAGE SUMMARY — ALL 20 ITEMS)
      ======================================================================== */
-  const catalogCards = [...document.querySelectorAll('.editorial-card')];
-  const filterBtns = [...document.querySelectorAll('[data-filter]')];
-  const countEl = document.getElementById('forma-catalog-count');
-
-  function applyFilter(filterKey, animate = true) {
-    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filterKey)));
-    let visible = 0;
-    const shown = [];
-    catalogCards.forEach(card => {
-      const match =
-        filterKey === 'all' ||
-        (filterKey === 'sale' ? card.dataset.sale === 'true' : card.dataset.category === filterKey);
-      card.hidden = !match;
-      if (match) {
-        visible++;
-        shown.push(card);
-      }
-    });
-    if (countEl) countEl.textContent = `${visible} ${visible === 1 ? 'pieza' : 'piezas'}`;
-    if (animate && hasGSAP() && shown.length) {
-      window.gsap.fromTo(
-        shown,
-        { opacity: 0.3, y: 16 },
-        { opacity: 1, y: 0, duration: 0.42, stagger: 0.03, ease: 'power3.out', clearProps: 'opacity,transform' }
-      );
-    }
-  }
-
-  filterBtns.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
-
-  // Jump triggers across page (Night Edition spread, -30% Sale Banner, Film Chapter 3)
-  document.querySelectorAll('[data-jump-filter]').forEach(el => {
-    el.addEventListener('click', e => {
-      e.preventDefault();
-      applyFilter(el.dataset.jumpFilter);
-      document.getElementById('coleccion')?.scrollIntoView({
-        behavior: motionQuery.matches ? 'instant' : 'smooth'
-      });
-    });
-  });
-
-  function applyCardColor(card, swatchBtn) {
-    card.querySelectorAll('[data-card-color]').forEach(b => {
-      const active = b === swatchBtn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
-    card.dataset.selectedColor = swatchBtn.dataset.colorLabel || '';
-    card.dataset.selectedImage = swatchBtn.dataset.colorImage || card.dataset.image;
-    const img = card.querySelector('.editorial-card__img');
-    if (img && swatchBtn.dataset.colorImage) {
-      img.src = swatchBtn.dataset.colorImage;
-    }
-  }
-
-  catalogCards.forEach(card => {
-    // Inline size selector
-    card.querySelectorAll('[data-card-size]').forEach(szBtn => {
-      szBtn.addEventListener('click', () => {
-        card.querySelectorAll('[data-card-size]').forEach(b => {
-          const active = b === szBtn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-        card.dataset.selectedSize = szBtn.dataset.cardSize;
-      });
-    });
-
-    // Inline color swatches (e.g. Vestido Satinado Nocturno)
-    card.querySelectorAll('[data-card-color]').forEach(swBtn => {
-      swBtn.addEventListener('click', () => {
-        applyCardColor(card, swBtn);
-        if (card.id === 'look-0-a') selectDressColor(swBtn.dataset.cardColor, false);
-      });
-    });
-
-    // Add to bag button
-    const addBtn = card.querySelector('[data-add-bag]');
-    addBtn?.addEventListener('click', () => {
-      addToBag({
-        id: card.id,
-        size: card.dataset.selectedSize || card.dataset.defaultSize || 'Única',
-        color: card.dataset.selectedColor || '',
-        image: card.dataset.selectedImage || card.dataset.image
-      });
-      addBtn.classList.add('is-added');
-      const prevText = addBtn.textContent;
-      addBtn.textContent = 'Agregado a tu bolsa ✓';
-      window.setTimeout(() => {
-        addBtn.classList.remove('is-added');
-        addBtn.textContent = prevText;
-      }, 1600);
-    });
-
-    // "Ver en el look ↗" links reopen that exact outfit in the 3D Lookbook
-    card.querySelectorAll('[data-open-look]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        const idx = Number(btn.dataset.openLook);
-        document.getElementById('lookbook')?.scrollIntoView({
-          behavior: motionQuery.matches ? 'instant' : 'smooth',
-          block: 'start'
-        });
-        window.dispatchEvent(
-          new CustomEvent('forma:choose-look', { detail: { index: idx, openModal: true } })
-        );
-      });
-    });
-  });
-
-  // Receive jump-to-catalog events from the 3D Lookbook's Garment Info Cartel!
-  window.addEventListener('forma:goto-product', e => {
-    const { id, size, colorKey } = e.detail || {};
-    if (!id) return;
-    applyFilter('all', false);
-    const card = document.getElementById(id);
-    if (!card) return;
-
-    if (size) {
-      const szBtn = card.querySelector(`[data-card-size="${size}"]`);
-      if (szBtn) szBtn.click();
-    }
-    if (colorKey) {
-      const swBtn = card.querySelector(`[data-card-color="${colorKey}"]`);
-      if (swBtn) applyCardColor(card, swBtn);
-    }
-
-    card.scrollIntoView({
-      behavior: motionQuery.matches ? 'instant' : 'smooth',
-      block: 'center'
-    });
-    card.focus({ preventScroll: true });
-    history.replaceState(null, '', '#' + id);
-
-    card.classList.remove('is-spotlight-arrival');
-    void card.offsetWidth;
-    card.classList.add('is-spotlight-arrival');
-
-    if (hasGSAP()) {
-      window.gsap.fromTo(
-        card,
-        { scale: 0.97 },
-        { scale: 1, duration: 0.55, ease: 'back.out(1.4)', clearProps: 'transform' }
-      );
-    }
-    window.setTimeout(() => card.classList.remove('is-spotlight-arrival'), 3200);
-  });
-
-  /* ========================================================================
-     5. UNIFIED LUXURY SHOPPING BAG (DRAWER + IN-PAGE SUMMARY)
-     ======================================================================== */
-  const CATALOG_LOOKUP = {};
-  catalogCards.forEach(card => {
-    CATALOG_LOOKUP[card.id] = {
-      id: card.id,
-      name: card.dataset.name,
-      price: Number(card.dataset.price),
-      oldPrice: card.dataset.oldPrice ? Number(card.dataset.oldPrice) : null,
-      image: card.dataset.image
-    };
-  });
-
   const bag = []; // { key, id, name, price, oldPrice, size, color, image, qty }
   const drawerBackdrop = document.getElementById('forma-bag-drawer');
   const headerBagCount = document.querySelector('[data-header-bag-count]');
@@ -519,12 +359,15 @@
   const bagSavingsRows = [...document.querySelectorAll('[data-bag-savings-row]')];
   const bagSavingsVals = [...document.querySelectorAll('[data-bag-savings]')];
   const bagOutputs = [...document.querySelectorAll('[data-bag-output]')];
+  let bagReturnFocus = null;
 
   function openBagDrawer() {
     if (!drawerBackdrop) return;
+    bagReturnFocus = document.activeElement;
     drawerBackdrop.classList.add('is-open');
     drawerBackdrop.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    drawerBackdrop.querySelector('[data-close-bag]')?.focus({ preventScroll: true });
   }
 
   function closeBagDrawer() {
@@ -532,10 +375,15 @@
     drawerBackdrop.classList.remove('is-open');
     drawerBackdrop.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (bagReturnFocus && document.contains(bagReturnFocus)) {
+      bagReturnFocus.focus({ preventScroll: true });
+    }
   }
 
   document.querySelectorAll('[data-open-bag]').forEach(b => b.addEventListener('click', openBagDrawer));
   document.querySelectorAll('[data-close-bag]').forEach(b => b.addEventListener('click', closeBagDrawer));
+  window.addEventListener('forma:open-bag', openBagDrawer);
+
   drawerBackdrop?.addEventListener('click', e => {
     if (e.target === drawerBackdrop) closeBagDrawer();
   });
@@ -565,7 +413,7 @@
       if (!bag.length) {
         const li = document.createElement('li');
         li.className = 'bag-empty';
-        li.textContent = 'Todavía no sumaste piezas. Explorá el lookbook 3D o elegí desde el catálogo.';
+        li.textContent = 'Todavía no sumaste piezas. Tocá una prenda en los looks o elegí desde el catálogo.';
         list.append(li);
         return;
       }
@@ -586,7 +434,7 @@
         const small = document.createElement('small');
         const variantParts = [];
         if (item.color) variantParts.push(item.color);
-        if (item.size) variantParts.push(`Talle ${item.size}`);
+        if (item.size) variantParts.push(item.size === 'Única' ? 'Medida única' : `Talle ${item.size}`);
         small.textContent = variantParts.join(' · ');
         info.append(strong, small);
 
@@ -646,7 +494,7 @@
   }
 
   function addToBag({ id, size = 'Única', color = '', image }) {
-    const product = CATALOG_LOOKUP[id];
+    const product = window.__FORMA_PRODUCTS__?.[id];
     if (!product) return;
     const key = `${id}|${size}|${color}`;
     const existing = bag.find(it => it.key === key);
@@ -690,7 +538,7 @@
         ? `Selección de prueba: ${bag
             .map(it => `${it.qty} × ${it.name}${it.color ? ' (' + it.color + ')' : ''}${it.size ? ' · ' + it.size : ''}`)
             .join(', ')}. Total ${formatMoney(bag.reduce((s, i) => s + i.price * i.qty, 0))}. Demostración ilustrativa: no se realizó ninguna compra ni cobro.`
-        : 'Primero sumá alguna prenda desde el lookbook 3D o el catálogo para ver el resumen.';
+        : 'Primero sumá alguna prenda desde los looks o el catálogo para ver el resumen.';
       bagOutputs.forEach(out => (out.textContent = msg));
     });
   });
@@ -703,9 +551,7 @@
     });
   });
 
-  // Init defaults
-  selectDressColor('borgona', false);
+  syncDressColorUI('negro', false);
   setAtelierSize('M');
-  applyFilter('all', false);
   renderBag();
 })();

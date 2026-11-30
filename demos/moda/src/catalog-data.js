@@ -1,31 +1,52 @@
+const PACK_DIR = 'assets/forma-outfits-transparentes';
+
+export const SIZE_GUIDE = [
+  { size: 'XS', busto: '80–84 cm', cintura: '62–66 cm', cadera: '88–92 cm' },
+  { size: 'S', busto: '85–89 cm', cintura: '67–71 cm', cadera: '93–97 cm' },
+  { size: 'M', busto: '90–94 cm', cintura: '72–76 cm', cadera: '98–102 cm' },
+  { size: 'L', busto: '95–100 cm', cintura: '77–82 cm', cadera: '103–108 cm' },
+  { size: 'XL', busto: '101–107 cm', cintura: '83–89 cm', cadera: '109–115 cm' }
+];
+
 export const LOOKS = [
   {
     index: 0,
     code: '01',
     title: 'Atelier Negro',
     edition: 'EDICIÓN NOCHE',
-    subtitle: 'Silueta fluida al bies en satén líquido y acento borgoña.',
-    src: 'assets/look-01-atelier.webp',
-    alt: 'Atelier Negro: Vestido Satinado Nocturno y Sandalias Tira Borgoña',
-    ratio: 0.837,
+    subtitle: 'Silueta midi negra satinada con sandalias borgoña y argollas doradas.',
+    src: `${PACK_DIR}/look-01-atelier.png`,
+    alt: 'Look 01 Atelier Negro: Vestido Satinado Nocturno, Sandalias Tira Borgoña y Aros dorados Atelier',
+    ratio: 1024 / 1536,
+    footY: 1.0,
     garments: [
       {
         id: 'look-0-a',
         name: 'Vestido Satinado Nocturno',
-        x: 51,
-        y: 46,
+        x: 52,
+        y: 47,
         shapes: [
-          '43,19 48,23 51,26 55,24 58,22 59,26 56,33 61,44 61,57 63,76 58,77 52,79 44,80 40,79 42,60 40,47 39,41 41,33 39,26'
+          '40,17 41,22 47,26 52,28 56,26 60,24 61,28 58,35 64,45 65,57 67,79 60,80 52,82 43,83 37,82 39,62 36,46 38,37 36,28'
         ]
       },
       {
         id: 'look-0-b',
         name: 'Sandalias Tira Borgoña',
         x: 56,
-        y: 92,
+        y: 94,
         shapes: [
-          '45,86 50,87 49,90 50,95 50,98 44,98 43,91 43,88',
-          '57,88 62,87 63,92 68,97 67,99 60,99 58,93 57,90'
+          '44,88 49,89 49,95 50,98 43,98 42,91',
+          '59,89 64,88 67,94 71,98 69,99 61,99 58,92'
+        ]
+      },
+      {
+        id: 'extra-aros-dorados-atelier',
+        name: 'Aros dorados Atelier',
+        x: 56,
+        y: 12,
+        shapes: [
+          '42,11 47,11 47,16 42,16',
+          '53,10 58,10 58,15 53,15'
         ]
       }
     ]
@@ -35,28 +56,46 @@ export const LOOKS = [
     code: '02',
     title: 'Sastrería Ónix',
     edition: 'SASTRERÍA ATELIER',
-    subtitle: 'Solapas en satén negro y pantalón pinzado de caída limpia.',
-    src: 'assets/look-02-sastreria.webp',
-    alt: 'Sastrería Ónix: Blazer Sastrero Ónix y Pantalón Pinzado Ónix',
-    ratio: 0.671,
+    subtitle: 'Conjunto negro sastrero de blazer con solapas satinadas, top y stilettos.',
+    src: `${PACK_DIR}/look-02-sastreria.png`,
+    alt: 'Look 02 Sastrería Ónix: Blazer Sastrero Ónix, Pantalón Pinzado Ónix, Top satinado negro y Stilettos negros',
+    ratio: 1024 / 1536,
+    footY: 0.99,
     garments: [
       {
         id: 'look-1-a',
         name: 'Blazer Sastrero Ónix',
-        x: 61,
-        y: 36,
+        x: 64,
+        y: 34,
         shapes: [
-          '39,26 47,24 45,39 40,53 37,54 36,52 33,52 36,38',
-          '56,23 66,25 68,40 68,52 63,51 62,53 57,53 55,44 55,33'
+          '36,20 45,18 42,35 37,51 33,51 33,49 29,49 32,33',
+          '55,17 67,19 70,35 69,49 63,48 63,51 58,51 54,39 54,28'
         ]
+      },
+      {
+        id: 'extra-top-satinado-negro',
+        name: 'Top satinado negro',
+        x: 49,
+        y: 30,
+        shapes: ['44,24 49,26 54,24 53,36 43,36']
       },
       {
         id: 'look-1-b',
         name: 'Pantalón Pinzado Ónix',
-        x: 55,
-        y: 67,
+        x: 56,
+        y: 66,
         shapes: [
-          '44,41 55,41 57,52 62,54 65,72 68,91 57,92 53,72 50,56 49,73 53,88 46,90 41,89 39,62 39,53 42,49'
+          '42,36 54,36 56,48 63,51 67,72 70,94 57,94 52,72 48,54 48,74 52,90 44,92 38,91 37,65 34,51 40,49'
+        ]
+      },
+      {
+        id: 'extra-stilettos-negros',
+        name: 'Stilettos negros',
+        x: 57,
+        y: 95,
+        shapes: [
+          '41,91 50,90 50,95 41,96 40,94',
+          '63,93 71,93 72,99 69,99 63,97'
         ]
       }
     ]
@@ -66,28 +105,27 @@ export const LOOKS = [
     code: '03',
     title: 'Edición Champagne',
     edition: 'EDICIÓN NOCHE',
-    subtitle: 'Drapeado asimétrico luminoso acompañado de joyería orgánica.',
-    src: 'assets/look-03-champagne.webp',
-    alt: 'Edición Champagne: Vestido Gala Champagne y Aros Esculturales Oro',
-    ratio: 0.671,
+    subtitle: 'Vestido largo tono champagne con hombro asimétrico y aros escultóricos.',
+    src: `${PACK_DIR}/look-03-champagne.png`,
+    alt: 'Look 03 Edición Champagne: Vestido Gala Champagne y Aros Esculturales Oro',
+    ratio: 1024 / 1536,
+    footY: 1.0,
     garments: [
       {
         id: 'look-2-a',
         name: 'Vestido Gala Champagne',
         x: 52,
-        y: 59,
+        y: 60,
         shapes: [
-          '42,25 44,32 48,34 54,28 59,31 60,41 62,52 64,72 69,92 63,95 54,96 42,96 36,94 30,90 36,81 40,60 42,48 45,41 42,35 40,29'
+          '40,21 43,28 47,30 55,24 61,28 62,38 64,51 67,73 74,95 66,98 52,99 39,98 26,94 33,83 38,61 40,46 45,39 40,31 39,25'
         ]
       },
       {
         id: 'look-2-b',
         name: 'Aros Esculturales Oro',
         x: 46,
-        y: 20,
-        shapes: [
-          '44,17 48,18 49,21 47,23 44,22 44,19'
-        ]
+        y: 15,
+        shapes: ['43,11 48,12 48,18 43,18']
       }
     ]
   },
@@ -96,28 +134,28 @@ export const LOOKS = [
     code: '04',
     title: 'Entre Calles',
     edition: 'ABRIGOS DE CIUDAD',
-    subtitle: 'Paño escocés profundo con marroquinería trenzada en borgoña.',
-    src: '../assets/outfit-0.jpg',
-    alt: 'Entre Calles: Abrigo Escocia y Bolso Trama Borgoña',
-    ratio: 0.665,
+    subtitle: 'Abrigo a cuadros en tonos oscuros combinado con bolso trenzado borgoña.',
+    note: 'Look ilustrativo de demo: piernas y calzado fueron reconstruidos visualmente; las fichas disponibles corresponden al abrigo y al bolso.',
+    src: `${PACK_DIR}/look-04-entre-calles.png`,
+    alt: 'Look 04 Entre Calles: Abrigo Escocia y Bolso Trama Borgoña',
+    ratio: 1024 / 1536,
+    footY: 1.0,
     garments: [
       {
         id: 'look-3-a',
         name: 'Abrigo Escocia',
-        x: 40,
-        y: 62,
+        x: 52,
+        y: 38,
         shapes: [
-          '35,36 40,37 43,41 44,47 49,49 56,54 61,67 66,84 48,87 43,84 42,79 33,80 33,84 33,86 22,86 13,84 15,74 15,65 16,54 16,50 20,49 24,48 28,50 31,50 29,43 30,39'
+          '41,17 49,17 55,20 62,30 68,42 73,57 59,60 52,58 51,53 44,53 43,58 35,58 27,57 30,42 30,31 34,23'
         ]
       },
       {
         id: 'look-3-b',
         name: 'Bolso Trama Borgoña',
-        x: 39,
-        y: 94,
-        shapes: [
-          '24,90 49,90 59,92 58,100 22,100 17,95'
-        ]
+        x: 49,
+        y: 66,
+        shapes: ['38,61 59,61 66,63 61,73 36,73 31,63']
       }
     ]
   },
@@ -126,29 +164,54 @@ export const LOOKS = [
     code: '05',
     title: 'Borgoña de Ciudad',
     edition: 'ABRIGOS & PUNTO',
-    subtitle: 'Capas de lana borgoña sobre tejido cashmere en tono arena.',
-    src: 'assets/look-05-borgona.webp',
-    alt: 'Borgoña de Ciudad: Tapado Lana Borgoña y Polera Cashmere Arena',
-    ratio: 0.671,
+    subtitle: 'Tapado recto borgoña abierto sobre polera arena, pantalón recto, botines y tote.',
+    src: `${PACK_DIR}/look-05-borgona.png`,
+    alt: 'Look 05 Borgoña de Ciudad: Tapado Lana Borgoña, Polera Cashmere Arena, Pantalón negro recto, Botines negros y Tote borgoña',
+    ratio: 1024 / 1536,
+    footY: 0.978,
     garments: [
       {
         id: 'look-4-a',
         name: 'Tapado Lana Borgoña',
-        x: 60,
-        y: 56,
+        x: 63,
+        y: 40,
         shapes: [
-          '42,44 48,42 45,56 42,67 43,78 41,78 40,64 38,63 40,51',
-          '54,42 62,44 64,55 63,64 60,64 62,67 65,77 61,79 58,68 54,56 53,48'
+          '35,21 44,18 41,37 36,52 38,71 36,73 33,50 29,49 32,34',
+          '54,18 65,20 69,36 69,50 63,49 68,54 72,71 66,73 61,56 54,37 53,27'
         ]
       },
       {
         id: 'look-4-b',
         name: 'Polera Cashmere Arena',
-        x: 50,
-        y: 49,
+        x: 48,
+        y: 29,
+        shapes: ['44,17 54,16 54,28 54,40 41,40 42,28']
+      },
+      {
+        id: 'extra-pantalon-negro-recto',
+        name: 'Pantalón negro recto',
+        x: 53,
+        y: 61,
         shapes: [
-          '48,41 54,41 54,47 54,57 45,57 46,47'
+          '41,40 55,40 60,55 66,73 69,87 60,87 54,67 49,54 48,68 49,86 40,86 38,67 37,51'
         ]
+      },
+      {
+        id: 'extra-botines-negros',
+        name: 'Botines negros',
+        x: 55,
+        y: 92,
+        shapes: [
+          '43,86 49,86 50,92 43,95 39,94 40,91',
+          '63,87 69,87 72,95 70,97 63,94 62,90'
+        ]
+      },
+      {
+        id: 'extra-tote-borgona',
+        name: 'Tote borgoña',
+        x: 32,
+        y: 71,
+        shapes: ['31,54 34,54 35,64 38,81 28,81 26,75 28,64']
       }
     ]
   },
@@ -156,28 +219,46 @@ export const LOOKS = [
     index: 5,
     code: '06',
     title: 'Palazzo Marfil',
-    edition: 'ESENCIALES DE SEDA',
-    subtitle: 'Camisa marfil fluida y clutch arquitectónico de líneas puras.',
-    src: 'assets/look-06-palazzo.webp',
-    alt: 'Palazzo Marfil: Camisa Seda Marfil y Clutch Atelier Borgoña',
-    ratio: 0.671,
+    edition: 'ESENCIALES DE DÍA',
+    subtitle: 'Camisa marfil fluida, pantalón palazzo negro, clutch borgoña y zapatos planos.',
+    src: `${PACK_DIR}/look-06-palazzo.png`,
+    alt: 'Look 06 Palazzo Marfil: Camisa Seda Marfil, Clutch Atelier Borgoña, Pantalón palazzo negro y Zapatos planos negros',
+    ratio: 1024 / 1536,
+    footY: 0.979,
     garments: [
       {
         id: 'look-5-a',
         name: 'Camisa Seda Marfil',
-        x: 52,
-        y: 39,
+        x: 51,
+        y: 31,
         shapes: [
-          '46,32 50,35 55,32 61,34 63,42 64,49 60,50 59,47 43,47 42,50 37,50 38,41 39,35'
+          '42,19 49,25 54,20 62,23 66,35 67,42 60,42 59,39 39,39 37,43 29,42 30,31 33,23'
         ]
       },
       {
         id: 'look-5-b',
         name: 'Clutch Atelier Borgoña',
-        x: 42,
-        y: 57,
+        x: 36,
+        y: 52,
+        shapes: ['28,46 47,47 47,57 25,55']
+      },
+      {
+        id: 'extra-pantalon-palazzo-negro',
+        name: 'Pantalón palazzo negro',
+        x: 56,
+        y: 69,
         shapes: [
-          '35,53 50,53 50,61 33,60'
+          '39,39 59,39 62,53 67,75 73,94 60,95 54,70 49,54 49,73 50,93 41,94 37,75 34,57 47,57 47,47 37,46'
+        ]
+      },
+      {
+        id: 'extra-zapatos-planos-negros',
+        name: 'Zapatos planos negros',
+        x: 63,
+        y: 95,
+        shapes: [
+          '41,92 50,92 49,98 41,98 40,95',
+          '65,93 74,93 81,96 79,98 65,97'
         ]
       }
     ]
@@ -185,6 +266,7 @@ export const LOOKS = [
 ];
 
 export const PRODUCTS = [
+  // ---- 12 Existing Catalog Products (IDs preserved, images updated to producto-look-*.png) ----
   {
     id: 'look-0-a',
     number: '01',
@@ -196,14 +278,15 @@ export const PRODUCTS = [
     price: 4890,
     oldPrice: null,
     sale: false,
-    image: 'assets/dress-negro.webp',
-    description: 'Corte midi al bies con escote drapeado y caída líquida que acompaña cada paso.',
-    composition: 'Satén de seda fría · Forro ligero',
-    fit: 'Silueta fluida al cuerpo',
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-0-a.png`,
+    description: 'Vestido midi negro de brillo satinado, breteles finos y escote drapeado.',
+    detailNote: 'Silueta fluida al cuerpo · Datos ilustrativos de demo',
+    sizeLabel: 'Talle',
+    requiresSize: true,
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    defaultSize: 'M',
     colors: [
-      { key: 'negro', label: 'Negro', hex: '#141211', image: 'assets/dress-negro.webp' },
+      { key: 'negro', label: 'Negro', hex: '#141211', image: `${PACK_DIR}/producto-look-0-a.png` },
       { key: 'champagne', label: 'Champagne', hex: '#d7be98', image: 'assets/dress-champagne.webp' },
       { key: 'borgona', label: 'Borgoña', hex: '#631220', image: 'assets/dress-borgona.webp' }
     ]
@@ -214,17 +297,18 @@ export const PRODUCTS = [
     lookIndex: 0,
     lookTitle: 'Atelier Negro',
     name: 'Sandalias Tira Borgoña',
-    category: 'accesorios',
-    categoryLabel: 'Accesorios',
+    category: 'calzado',
+    categoryLabel: 'Calzado',
     price: 2790,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-sandalias.webp',
-    description: 'Tiras finas en satén borgoña con pulsera al tobillo y taco estileto equilibrado.',
-    composition: 'Satén mate · Plantilla acolchada',
-    fit: 'Horma fiel al talle · Taco 9 cm',
-    sizes: ['36', '37', '38', '39', '40'],
-    defaultSize: '38'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-0-b.png`,
+    description: 'Sandalias borgoña de taco fino con pulsera al tobillo y tira delantera delgada.',
+    detailNote: 'Calzado de noche · Datos ilustrativos de demo',
+    sizeLabel: 'Número',
+    requiresSize: true,
+    sizes: ['36', '37', '38', '39', '40']
   },
   {
     id: 'look-1-a',
@@ -237,12 +321,13 @@ export const PRODUCTS = [
     price: 3840,
     oldPrice: 5490,
     sale: true,
-    image: 'assets/pack-blazer.webp',
-    description: 'Hombro estructurado, botón forrado y solapas en pico revestidas en satén.',
-    composition: 'Lana fría sastrera · Solapa satén',
-    fit: 'Corte entallado recto',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    defaultSize: 'M'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-1-a.png`,
+    description: 'Blazer negro estructurado de un botón con solapas en pico de acabado satinado.',
+    detailNote: 'Corte entallado · Selección ilustrativa −30%',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
   },
   {
     id: 'look-1-b',
@@ -255,12 +340,13 @@ export const PRODUCTS = [
     price: 3290,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-pantalon.webp',
-    description: 'Tiro alto, doble pinza frontal y pierna amplia de movimiento arquitectónico.',
-    composition: 'Crepe de lana liviana',
-    fit: 'Tiro alto · Wide leg',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    defaultSize: 'M'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-1-b.png`,
+    description: 'Pantalón negro de tiro alto con doble pinza frontal y pernera amplia.',
+    detailNote: 'Caída sastrera · Datos ilustrativos de demo',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
   },
   {
     id: 'look-2-a',
@@ -273,12 +359,13 @@ export const PRODUCTS = [
     price: 6290,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-gala-champagne.webp',
-    description: 'Largo de gala con hombro asimétrico drapeado a mano y reflejo champán.',
-    composition: 'Satén duchesse fluido',
-    fit: 'Caída columna con vuelo sutil',
-    sizes: ['XS', 'S', 'M', 'L'],
-    defaultSize: 'S'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-2-a.png`,
+    description: 'Vestido largo tono champagne con hombro asimétrico drapeado y caída fluida.',
+    detailNote: 'Largo de noche · Datos ilustrativos de demo',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L']
   },
   {
     id: 'look-2-b',
@@ -291,12 +378,13 @@ export const PRODUCTS = [
     price: 1290,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-aros.webp',
-    description: 'Volumen orgánico de inspiración escultórica con acabado dorado cepillado.',
-    composition: 'Latón bañado en oro 18k · Livianos',
-    fit: 'Medida única · Cierre a presión',
-    sizes: ['Única'],
-    defaultSize: 'Única'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-2-b.png`,
+    description: 'Aros colgantes dorados de formas orgánicas encadenadas y brillo satinado.',
+    detailNote: 'Medida única · Datos ilustrativos de demo',
+    sizeLabel: 'Medida',
+    requiresSize: false,
+    sizes: ['Única']
   },
   {
     id: 'look-3-a',
@@ -309,12 +397,13 @@ export const PRODUCTS = [
     price: 3140,
     oldPrice: 4490,
     sale: true,
-    image: 'assets/pack-escocia.webp',
-    description: 'Paño de trama escocesa verde noche con solapa clásica y bolsillos con tapeta.',
-    composition: 'Paño mezcla lana peinada',
-    fit: 'Calce estructurado',
-    sizes: ['S', 'M', 'L', 'XL'],
-    defaultSize: 'M'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-3-a.png`,
+    description: 'Abrigo a cuadros azul noche y verde oscuro con solapa clásica y bolsillos con tapeta.',
+    detailNote: 'Largo medio · Selección ilustrativa −30%',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['S', 'M', 'L', 'XL']
   },
   {
     id: 'look-3-b',
@@ -327,12 +416,13 @@ export const PRODUCTS = [
     price: 2890,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-bolso.webp',
-    description: 'Cuero trenzado en tono vino profundo con asas rígidas y cierre interior imantado.',
-    composition: 'Cuero texturado trenzado',
-    fit: 'Medida única · 34 × 24 cm',
-    sizes: ['Única'],
-    defaultSize: 'Única'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-3-b.png`,
+    description: 'Bolso estructurado borgoña con textura trenzada, tachas laterales doradas y asa rígida.',
+    detailNote: 'Medida única · Datos ilustrativos de demo',
+    sizeLabel: 'Medida',
+    requiresSize: false,
+    sizes: ['Única']
   },
   {
     id: 'look-4-a',
@@ -345,12 +435,13 @@ export const PRODUCTS = [
     price: 3630,
     oldPrice: 5190,
     sale: true,
-    image: 'assets/pack-tapado.webp',
-    description: 'Tapado largo de doble faz en borgoña profundo con lazo en cintura y solapa amplia.',
-    composition: 'Lana virgen peinada · Doble faz',
-    fit: 'Corte envolvente relajado',
-    sizes: ['XS', 'S', 'M', 'L'],
-    defaultSize: 'M'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-4-a.png`,
+    description: 'Tapado largo borgoña de línea recta, solapa clásica y frente estructurado con dos botones.',
+    detailNote: 'Corte recto abierto · Selección ilustrativa −30%',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L']
   },
   {
     id: 'look-4-b',
@@ -363,12 +454,13 @@ export const PRODUCTS = [
     price: 2190,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-polera.webp',
-    description: 'Punto fino en tono arena cálido con cuello alto doblado y terminación acanalada.',
-    composition: 'Mezcla cashmere y merino extra fino',
-    fit: 'Calce suave regular',
-    sizes: ['XS', 'S', 'M', 'L'],
-    defaultSize: 'S'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-4-b.png`,
+    description: 'Polera lisa tono arena de cuello alto doblado con terminación acanalada.',
+    detailNote: 'Tejido fino · Datos ilustrativos de demo',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L']
   },
   {
     id: 'look-5-a',
@@ -381,12 +473,13 @@ export const PRODUCTS = [
     price: 2490,
     oldPrice: null,
     sale: false,
-    image: 'assets/pack-camisa.webp',
-    description: 'Camisa de caída etérea en tono marfil con cartera limpia y botones de nácar.',
-    composition: 'Crepe de seda lavada',
-    fit: 'Relajada · Hombro caído',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    defaultSize: 'M'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-5-a.png`,
+    description: 'Camisa marfil de caída suave con cuello clásico, puños abotonados y cartera frontal.',
+    detailNote: 'Calce fluido · Datos ilustrativos de demo',
+    sizeLabel: 'Talle',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
   },
   {
     id: 'look-5-b',
@@ -399,12 +492,167 @@ export const PRODUCTS = [
     price: 1670,
     oldPrice: 2390,
     sale: true,
-    image: 'assets/pack-clutch.webp',
-    description: 'Sobre estructurado de líneas limpias en cuero liso borgoña y broche dorado mate.',
-    composition: 'Cuero liso · Herraje oro mate',
-    fit: 'Medida única · 26 × 15 cm',
-    sizes: ['Única'],
-    defaultSize: 'Única'
+    existingCatalog: true,
+    image: `${PACK_DIR}/producto-look-5-b.png`,
+    description: 'Sobre estructurado borgoña liso con solapa de líneas geométricas.',
+    detailNote: 'Medida única · Selección ilustrativa −30%',
+    sizeLabel: 'Medida',
+    requiresSize: false,
+    sizes: ['Única']
+  },
+
+  // ---- 8 New Complementary Products from manifest.json (explicit illustrative demo data) ----
+  {
+    id: 'extra-aros-dorados-atelier',
+    number: '13',
+    lookIndex: 0,
+    lookTitle: 'Atelier Negro',
+    name: 'Aros dorados Atelier',
+    category: 'accesorios',
+    categoryLabel: 'Accesorios',
+    price: 1190,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-aros-dorados-atelier.png`,
+    description: 'Argollas doradas anchas de contorno suave y acabado pulido.',
+    detailNote: 'Ficha complementaria · Precio y disponibilidad ilustrativos de demo',
+    sizeLabel: 'Medida',
+    requiresSize: false,
+    sizes: ['Única']
+  },
+  {
+    id: 'extra-top-satinado-negro',
+    number: '14',
+    lookIndex: 1,
+    lookTitle: 'Sastrería Ónix',
+    name: 'Top satinado negro',
+    category: 'sastreria',
+    categoryLabel: 'Sastrería',
+    price: 1590,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-top-satinado-negro.png`,
+    description: 'Top negro de escote en V, breteles delgados y caída liviana con brillo suave.',
+    detailNote: 'Ficha complementaria · Precio y talles ilustrativos de demo',
+    sizeLabel: 'Talle (demo)',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'extra-stilettos-negros',
+    number: '15',
+    lookIndex: 1,
+    lookTitle: 'Sastrería Ónix',
+    name: 'Stilettos negros',
+    category: 'calzado',
+    categoryLabel: 'Calzado',
+    price: 2890,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-stilettos-negros.png`,
+    description: 'Zapatos negros lisos de punta afinada y taco aguja alto.',
+    detailNote: 'Ficha complementaria · Precio y numeración ilustrativos de demo',
+    sizeLabel: 'Número (demo)',
+    requiresSize: true,
+    sizes: ['36', '37', '38', '39', '40']
+  },
+  {
+    id: 'extra-pantalon-negro-recto',
+    number: '16',
+    lookIndex: 4,
+    lookTitle: 'Borgoña de Ciudad',
+    name: 'Pantalón negro recto',
+    category: 'sastreria',
+    categoryLabel: 'Sastrería',
+    price: 2990,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-pantalon-negro-recto.png`,
+    description: 'Pantalón negro de pierna recta y largo al tobillo con cintura limpia.',
+    detailNote: 'Ficha complementaria · Precio y talles ilustrativos de demo',
+    sizeLabel: 'Talle (demo)',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'extra-botines-negros',
+    number: '17',
+    lookIndex: 4,
+    lookTitle: 'Borgoña de Ciudad',
+    name: 'Botines negros',
+    category: 'calzado',
+    categoryLabel: 'Calzado',
+    price: 3490,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-botines-negros.png`,
+    description: 'Botines negros de caña al tobillo con cierre lateral interior y taco bloque bajo.',
+    detailNote: 'Ficha complementaria · Precio y numeración ilustrativos de demo',
+    sizeLabel: 'Número (demo)',
+    requiresSize: true,
+    sizes: ['36', '37', '38', '39', '40']
+  },
+  {
+    id: 'extra-tote-borgona',
+    number: '18',
+    lookIndex: 4,
+    lookTitle: 'Borgoña de Ciudad',
+    name: 'Tote borgoña',
+    category: 'accesorios',
+    categoryLabel: 'Accesorios',
+    price: 3190,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-tote-borgona.png`,
+    description: 'Bolso tote vertical borgoña de acabado liso y asas largas al hombro.',
+    detailNote: 'Ficha complementaria · Precio y medidas ilustrativos de demo',
+    sizeLabel: 'Medida',
+    requiresSize: false,
+    sizes: ['Única']
+  },
+  {
+    id: 'extra-pantalon-palazzo-negro',
+    number: '19',
+    lookIndex: 5,
+    lookTitle: 'Palazzo Marfil',
+    name: 'Pantalón palazzo negro',
+    category: 'sastreria',
+    categoryLabel: 'Sastrería',
+    price: 3390,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-pantalon-palazzo-negro.png`,
+    description: 'Pantalón negro largo de tiro alto y pernera amplia con caída recta.',
+    detailNote: 'Ficha complementaria · Precio y talles ilustrativos de demo',
+    sizeLabel: 'Talle (demo)',
+    requiresSize: true,
+    sizes: ['XS', 'S', 'M', 'L', 'XL']
+  },
+  {
+    id: 'extra-zapatos-planos-negros',
+    number: '20',
+    lookIndex: 5,
+    lookTitle: 'Palazzo Marfil',
+    name: 'Zapatos planos negros',
+    category: 'calzado',
+    categoryLabel: 'Calzado',
+    price: 2390,
+    oldPrice: null,
+    sale: false,
+    existingCatalog: false,
+    image: `${PACK_DIR}/producto-extra-zapatos-planos-negros.png`,
+    description: 'Bailarinas negras lisas de escote limpio y punta suavemente afinada.',
+    detailNote: 'Ficha complementaria · Precio y numeración ilustrativos de demo',
+    sizeLabel: 'Número (demo)',
+    requiresSize: true,
+    sizes: ['36', '37', '38', '39', '40']
   }
 ];
 
