@@ -497,7 +497,7 @@ p {
   position: absolute;
   inset: 0;
   z-index: 4;
-  padding: clamp(14px, 2.2svh, 30px) var(--gutter) 0;
+  padding: clamp(10px, 1.6svh, 24px) var(--gutter) 0;
   pointer-events: none;
   user-select: none;
   will-change: transform, opacity, filter;
@@ -518,8 +518,8 @@ p {
   justify-content: space-between;
   align-items: baseline;
   width: 100%;
-  /* Scales with BOTH width and viewport height so FORMA never touches cover copy */
-  font: 500 clamp(78px, min(16.8vw, 24svh), 268px)/0.84 var(--display);
+  /* Monumental edge-to-edge FORMA scaled cleanly so cover copy stays separated below */
+  font: 500 clamp(114px, min(22.4vw, 33svh), 350px)/0.82 var(--display);
   font-optical-sizing: none;
   font-variation-settings: "opsz" 24, "wght" 500;
   letter-spacing: calc(0.01em + var(--hero-spread, 0em));
