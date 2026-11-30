@@ -375,51 +375,126 @@ p {
 }
 
 /* ==========================================================================
-   2. SCROLL-DRIVEN 90-FRAME CAMPAIGN FILM (ZERO EMPTY MOMENTS)
+   2. SCROLL-DRIVEN 90-FRAME TRANSPARENT 360° WOMAN + REAL VECTOR TEXT LAYERS
    ========================================================================== */
 .forma-film {
   position: relative;
-  height: 390svh;
-  background: linear-gradient(108deg, #e7d6c5 0%, #e0ceb9 54%, #cbb9a7 100%);
+  height: 410svh;
+  background: radial-gradient(ellipse 72% 84% at 62% 38%, #f4ece3 0%, #e9ddd0 54%, #d9c8b7 100%);
 }
 
 .forma-film__sticky {
   position: sticky;
   top: var(--header-h);
   height: calc(100svh - var(--header-h));
-  min-height: 540px;
+  min-height: 560px;
   width: 100%;
   overflow: hidden;
-  background: linear-gradient(108deg, #e7d6c5 0%, #e0ceb9 54%, #cbb9a7 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 76%, rgba(145, 121, 98, 0.16) 100%),
+    radial-gradient(ellipse 72% 84% at 62% 38%, #f4ece3 0%, #e9ddd0 54%, #d9c8b7 100%);
   isolation: isolate;
 }
 
-/* Centered seamless 16:9 film frame blended into exact studio wall tones */
+/* Layer 1 (z-index 4): Monumental vector CREALIA / FORMA behind the woman */
+.forma-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: clamp(22px, 3.8vh, 42px) var(--gutter) 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity, filter;
+}
+
+.forma-hero-kicker {
+  display: block;
+  font: 500 clamp(11px, 1.05vw, 14px)/1 var(--sans);
+  letter-spacing: 0.62em;
+  text-transform: uppercase;
+  color: rgba(20, 17, 16, 0.85);
+  margin-left: 0.35em;
+  margin-bottom: clamp(6px, 1.2vh, 14px);
+}
+
+.forma-hero-word {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  font: 500 clamp(118px, 21.8vw, 340px)/0.82 var(--display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 24, "wght" 500;
+  letter-spacing: calc(0.01em + var(--hero-spread, 0em));
+  color: #131110;
+  text-transform: uppercase;
+}
+
+.forma-hero-word span {
+  display: inline-block;
+}
+
+/* Layer 2 (z-index 8): Transparent 360° woman cutout + natural studio floor shadow */
 .forma-film__media {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  z-index: 8;
   pointer-events: none;
 }
 
-.forma-film__frame-box {
-  position: relative;
-  height: 100%;
-  aspect-ratio: 16 / 9;
-  max-width: none;
-  /* Soft left/right studio feather so ultra-wide screens never show a seam */
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+.forma-film__sculpture {
+  position: absolute;
+  left: 62%;
+  bottom: 58px;
+  height: calc(100% - 76px);
+  aspect-ratio: 460 / 956;
+  translate: -50% 0;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.forma-sculpture-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6%;
+  width: 78%;
+  height: 4.2%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(28, 19, 13, 0.42) 0%,
+    rgba(48, 34, 24, 0.2) 48%,
+    rgba(48, 34, 24, 0) 76%
+  );
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.forma-sculpture-shadow::after {
+  content: '';
+  position: absolute;
+  left: 42%;
+  top: 10%;
+  width: 135%;
+  height: 110%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 25% 50%,
+    rgba(56, 40, 28, 0.2) 0%,
+    rgba(56, 40, 28, 0.08) 45%,
+    rgba(56, 40, 28, 0) 78%
+  );
+  filter: blur(9px);
 }
 
 .forma-film__canvas,
 .forma-film__poster {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -428,58 +503,31 @@ p {
   display: none;
 }
 
-/* Interactive clickable hotspot aligned over Frame 0's baked-in "Explorar colección" CTA */
-.forma-film__cta-hotspot {
-  position: absolute;
-  left: 5.5%;
-  bottom: 13.5%;
-  width: 19.5%;
-  height: 8.5%;
-  z-index: 12;
-  display: grid;
-  place-items: center;
-  pointer-events: auto;
-  border: 1px solid transparent;
-  transition: opacity 0.35s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.forma-film__cta-hotspot:hover {
-  border-color: var(--burgundy);
-  background: rgba(101, 20, 34, 0.14);
-}
-
-.forma-film__sticky:not([data-chapter='0']) .forma-film__cta-hotspot {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Editorial story overlays choreographed into the left & right breathing space */
+/* Layer 3 (z-index 15): Real vector editorial chapters in clean left studio column */
 .forma-film__overlay {
   position: absolute;
   inset: 0;
   z-index: 15;
   pointer-events: none;
   display: block;
-  padding: 28px var(--gutter) 86px;
+  padding: 28px var(--gutter) 82px;
 }
 
 .forma-film__stories {
   position: relative;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
 }
 
 .film-story {
   position: absolute;
   left: 0;
-  top: 50%;
-  width: min(440px, 42vw);
+  top: 52%;
+  width: min(445px, 42vw);
   opacity: 0;
   transform: translateY(calc(-50% + 26px));
   pointer-events: none;
-  transition: opacity 0.52s var(--ease), transform 0.62s var(--ease);
+  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
 }
 
 .film-story.is-active {
@@ -488,27 +536,34 @@ p {
   pointer-events: auto;
 }
 
-/* Chapter 0 on desktop stays completely hidden so baked-in FORMA cover shines unobstructed */
+/* Chapter 0: Real vector cover copy sitting cleanly below giant FORMA on the left */
 .film-story.film-story--cover {
-  opacity: 0 !important;
-  visibility: hidden;
-  pointer-events: none !important;
+  top: auto;
+  bottom: clamp(28px, 6.5vh, 72px);
+  width: min(430px, 40vw);
+  transform: none;
+  transition: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
-/* Chapter 1 sits cleanly in the wide-open RIGHT studio space while left video copy exits upward */
-.film-story.film-story--right {
-  left: auto;
-  right: 0;
-  top: 58%;
-  width: min(370px, 31vw);
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+.film-story__cover-title {
+  font: 400 clamp(40px, 4.4vw, 66px)/0.98 var(--display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
-.film-story.film-story--right .film-story__actions {
-  justify-content: flex-end;
+.film-story__cover-title em {
+  font-style: italic;
+}
+
+.film-story__cover-sub {
+  display: block;
+  margin-top: 18px;
+  font: 500 11.5px/1 var(--sans);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .film-story__headline {
@@ -624,10 +679,6 @@ p {
   transition: opacity 0.4s ease;
 }
 
-.forma-film__sticky[data-chapter='1'] .forma-film__right-margin {
-  opacity: 0;
-}
-
 .forma-film__monogram {
   width: 44px;
   opacity: 0.3;
@@ -657,6 +708,7 @@ p {
   transition: opacity 0.45s ease, transform 0.5s var(--ease);
 }
 
+.forma-film__sticky[data-chapter='1'] .forma-film__callout,
 .forma-film__sticky[data-chapter='2'] .forma-film__callout {
   opacity: 1;
   transform: translateY(0);
@@ -3047,43 +3099,36 @@ p {
     display: none;
   }
 
-  /* Mobile Scroll Film: Full-bleed studio portrait + bottom editorial sheet — ZERO empty areas */
+  /* Mobile Scroll Film: Giant FORMA behind transparent woman + crisp bottom editorial sheet */
   .forma-film {
-    height: 330svh;
+    height: 350svh;
   }
 
   .forma-film__sticky {
     min-height: 0;
   }
 
-  .forma-film__media {
-    inset: 0 0 36% 0;
-    align-items: stretch;
-    justify-items: stretch;
+  .forma-hero-backdrop {
+    padding: 18px 16px 0;
   }
 
-  .forma-film__frame-box {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+  .forma-hero-kicker {
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    margin-bottom: 4px;
+    text-align: center;
+    margin-left: 0;
   }
 
-  .forma-film__canvas,
-  .forma-film__poster {
-    object-fit: cover;
-    object-position: 64% 14%;
-    transition: object-position 0.6s ease;
+  .forma-hero-word {
+    font-size: 24.5vw;
+    line-height: 0.85;
   }
 
-  .forma-film__sticky[data-chapter='0'] .forma-film__canvas,
-  .forma-film__sticky[data-chapter='0'] .forma-film__poster {
-    object-position: 58% 12%;
-  }
-
-  .forma-film__cta-hotspot {
-    display: none;
+  .forma-film__sculpture {
+    left: 50%;
+    bottom: 33%;
+    height: 64%;
   }
 
   .forma-film__overlay {
@@ -3102,11 +3147,12 @@ p {
   }
 
   .film-story,
-  .film-story.film-story--right {
+  .film-story.film-story--cover {
     position: relative;
     left: auto;
     right: auto;
     top: auto;
+    bottom: auto;
     width: 100%;
     max-width: none;
     grid-area: 1 / 1;
@@ -3117,10 +3163,6 @@ p {
     transform: none;
   }
 
-  .film-story.film-story--right .film-story__actions {
-    justify-content: flex-start;
-  }
-
   .film-story.is-active,
   .film-story.film-story--cover.is-active {
     display: flex !important;
@@ -3129,6 +3171,15 @@ p {
     visibility: visible !important;
     pointer-events: auto !important;
     transform: none !important;
+  }
+
+  .film-story__cover-title {
+    font-size: 32px;
+  }
+
+  .film-story__cover-sub {
+    margin-top: 8px;
+    font-size: 10px;
   }
 
   .film-story__headline {

@@ -34,7 +34,7 @@
   });
 
   /* ========================================================================
-     1. 90-FRAME SCROLL-DRIVEN CAMPAIGN FILM (ZERO EMPTY FRAMES)
+     1. 90-FRAME TRANSPARENT 360° WOMAN SCULPTURE + REAL VECTOR TEXT CHOREOGRAPHY
      ======================================================================== */
   const filmSection = document.querySelector('.forma-film');
   if (filmSection) {
@@ -42,13 +42,17 @@
     const canvas = document.getElementById('forma-film-canvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
     const poster = filmSection.querySelector('.forma-film__poster');
+    const backdropWord = filmSection.querySelector('[data-hero-backdrop]');
+    const coverStory = filmSection.querySelector('[data-hero-cover]');
+    const sculptureEl = filmSection.querySelector('[data-hero-sculpture]');
+    const shadowEl = filmSection.querySelector('[data-hero-shadow]');
     const stories = [...filmSection.querySelectorAll('[data-film-chapter]')];
     const tabs = [...filmSection.querySelectorAll('[data-film-tab]')];
     const progressEl = filmSection.querySelector('.forma-film__progress');
 
     const TOTAL_FRAMES = 90;
     const frames = new Array(TOTAL_FRAMES);
-    const CHAPTER_STOPS = [0.02, 0.44, 0.74, 0.94];
+    const CHAPTER_STOPS = [0.0, 0.38, 0.66, 0.92];
 
     let targetProgress = 0;
     let smoothProgress = 0;
@@ -69,6 +73,8 @@
         }, -1);
       }
       if (idx < 0 || idx === lastFrame) return;
+      // Clear canvas before drawing transparent RGBA WebP cutout
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(frames[idx], 0, 0, canvas.width, canvas.height);
       lastFrame = idx;
       canvas.hidden = false;
@@ -77,10 +83,54 @@
     }
 
     function chapterForProgress(p) {
-      if (p < 0.34) return 0;
-      if (p < 0.67) return 1;
-      if (p < 0.83) return 2;
+      if (p < 0.27) return 0;
+      if (p < 0.56) return 1;
+      if (p < 0.8) return 2;
       return 3;
+    }
+
+    function updateLayeredTypography(p) {
+      const mobile = window.innerWidth <= 720;
+      // Replicate the video's serene rise & dissolve of CREALIA + giant FORMA in razor-sharp vector HTML
+      const wordExit = clamp((p - 0.05) / 0.25);
+      const wordEase = wordExit * wordExit * (3 - 2 * wordExit);
+
+      if (backdropWord) {
+        const yShift = -wordEase * (mobile ? 38 : 64);
+        const opacity = 1 - wordEase;
+        const blur = wordEase * 4.5;
+        const tracking = wordEase * 0.045;
+        backdropWord.style.transform = `translate3d(0, ${yShift.toFixed(1)}px, 0)`;
+        backdropWord.style.opacity = opacity.toFixed(3);
+        backdropWord.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+        backdropWord.style.setProperty('--hero-spread', `${tracking.toFixed(4)}em`);
+      }
+
+      // Smoothly lift & dissolve desktop cover copy (Elegancia en cada forma + CTA) right with FORMA
+      if (coverStory && !mobile) {
+        const copyExit = clamp((p - 0.08) / 0.19);
+        const copyEase = copyExit * copyExit * (3 - 2 * copyExit);
+        const opacity = 1 - copyEase;
+        coverStory.style.opacity = opacity.toFixed(3);
+        coverStory.style.transform = `translate3d(0, ${(-copyEase * 32).toFixed(1)}px, 0)`;
+        coverStory.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+      } else if (coverStory && mobile) {
+        coverStory.style.opacity = '';
+        coverStory.style.transform = '';
+        coverStory.style.pointerEvents = '';
+      }
+
+      // Subtle living studio presence on the rotating 360° sculpture & ground shadow
+      if (sculptureEl && !motionQuery.matches) {
+        const scale = 1 + Math.sin(p * Math.PI) * 0.025;
+        sculptureEl.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      if (shadowEl && !motionQuery.matches) {
+        const angleRad = p * Math.PI * 2;
+        const sx = 1 + Math.sin(angleRad) * 0.06;
+        const tx = Math.cos(angleRad) * 6;
+        shadowEl.style.transform = `translateX(calc(-50% + ${tx.toFixed(1)}px)) scaleX(${sx.toFixed(3)})`;
+      }
     }
 
     function setChapter(next) {
@@ -100,7 +150,7 @@
     async function loadFrames() {
       if (loadingStarted) return;
       loadingStarted = true;
-      const seeds = [0, 10, 22, 32, 44, 56, 68, 78, 89];
+      const seeds = [0, 10, 22, 34, 45, 56, 68, 79, 89];
       const all = Array.from({ length: TOTAL_FRAMES }, (_, i) => i);
       const queue = [...new Set([...seeds, ...all])];
 
@@ -136,8 +186,9 @@
         smoothProgress = Math.abs(diff) < 0.0012 ? targetProgress : smoothProgress + diff * 0.16;
       }
 
-      const chapter = chapterForProgress(targetProgress);
+      const chapter = chapterForProgress(smoothProgress);
       setChapter(chapter);
+      updateLayeredTypography(smoothProgress);
       if (progressEl) progressEl.style.setProperty('--progress', smoothProgress.toFixed(4));
       paintFrame(smoothProgress);
 
@@ -156,6 +207,7 @@
           targetProgress = CHAPTER_STOPS[i];
           smoothProgress = CHAPTER_STOPS[i];
           setChapter(i);
+          updateLayeredTypography(smoothProgress);
           paintFrame(smoothProgress);
           return;
         }
@@ -173,6 +225,7 @@
     window.addEventListener('resize', scheduleTick);
     loadFrames();
     setChapter(0);
+    updateLayeredTypography(0);
     tick();
   }
 

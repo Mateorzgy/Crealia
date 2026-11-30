@@ -11,7 +11,9 @@
   if (!cards.length) return;
 
   const N = cards.length;
+  const HALF_N = N / 2;
   const AUTOPLAY_MS = 3000;
+  const DRAG_THRESHOLD = 11;
   const gsapLib = window.gsap || null;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -27,29 +29,28 @@
 
   const dotBars = dots.map((dot) => dot.querySelector('i'));
 
-  let current = Math.min(2, N - 1);
-  const cardSlots = cards.map((_, i) => wrapSlot(i - current));
-  const cardTweens = new Array(N).fill(null);
+  const modIndex = (v) => ((Math.round(v) % N) + N) % N;
 
+  function wrapDelta(delta) {
+    let d = ((delta % N) + N) % N;
+    if (d > HALF_N) d -= N;
+    return d;
+  }
+
+  let current = Math.min(2, N - 1);
+  // Single continuous phase driving all 5 cards cleanly with zero abrupt wrap jumps
+  const motion = { pos: current };
+  let glideTween = null;
   let metrics = computeMetrics();
+
+  let hovering = false;
+  let focused = false;
   let drag = null;
+  let dragRaf = 0;
   let suppressClick = false;
   let suppressTimer = 0;
   let autoplayTimer = 0;
   let progressTween = null;
-
-  function wrapSlot(delta) {
-    let d = ((delta % N) + N) % N;
-    if (d > N / 2) d -= N;
-    return d;
-  }
-
-  function wrapContinuous(slot) {
-    let s = slot;
-    while (s > 2.55) s -= N;
-    while (s < -2.55) s += N;
-    return s;
-  }
 
   function computeMetrics() {
     const sw = Math.max(260, stage.clientWidth || 1000);
@@ -60,20 +61,18 @@
       const cardH = Math.round(cardW * 1.58);
       const perspective = Math.round(cardW * 3.85);
       return {
-        sw,
-        sh,
         cardW,
         cardH,
         perspective,
         copyInset: 0.42,
-        dragUnit: cardW * 0.9,
-        knots: [0, 1, 2, 2.55],
-        x: [0, cardW * 1.07, cardW * 1.84, cardW * 2.16],
-        z: [0, -cardW * 0.56, -cardW * 1.18, -cardW * 1.52],
-        ry: [0, 30, 44, 52],
-        scale: [1, 0.9, 0.78, 0.72],
-        shade: [0, 0.14, 0.26, 0.4],
-        opacity: [1, 0.9, 0.56, 0],
+        dragUnit: cardW * 1.05,
+        knots: [0, 1, 2, 2.5],
+        x: [0, cardW * 1.07, cardW * 1.84, cardW * 2.18],
+        z: [0, -cardW * 0.54, -cardW * 1.14, -cardW * 1.48],
+        ry: [0, 29, 43, 50],
+        scale: [1, 0.9, 0.78, 0.7],
+        shade: [0, 0.14, 0.26, 0.42],
+        opacity: [1, 0.92, 0.62, 0],
       };
     }
 
@@ -82,20 +81,18 @@
       const cardH = Math.round(cardW * 1.6);
       const perspective = Math.round(cardW * 4.2);
       return {
-        sw,
-        sh,
         cardW,
         cardH,
         perspective,
         copyInset: 0.42,
-        dragUnit: cardW * 1.02,
-        knots: [0, 1, 2, 2.55],
-        x: [0, cardW * 1.08, cardW * 2.18, cardW * 2.56],
-        z: [0, -cardW * 0.58, -cardW * 1.16, -cardW * 1.54],
-        ry: [0, 28, 43, 50],
-        scale: [1, 0.94, 0.86, 0.78],
-        shade: [0, 0.1, 0.2, 0.34],
-        opacity: [1, 0.92, 0.78, 0],
+        dragUnit: cardW * 1.12,
+        knots: [0, 1, 2, 2.5],
+        x: [0, cardW * 1.08, cardW * 2.16, cardW * 2.54],
+        z: [0, -cardW * 0.56, -cardW * 1.12, -cardW * 1.5],
+        ry: [0, 27, 42, 49],
+        scale: [1, 0.94, 0.86, 0.76],
+        shade: [0, 0.1, 0.2, 0.36],
+        opacity: [1, 0.94, 0.8, 0],
       };
     }
 
@@ -103,20 +100,18 @@
     const cardH = Math.round(cardW * 1.6);
     const perspective = Math.round(cardW * 4.25);
     return {
-      sw,
-      sh,
       cardW,
       cardH,
       perspective,
       copyInset: 0.42,
-      dragUnit: cardW * 1.05,
-      knots: [0, 1, 2, 2.55],
-      x: [0, cardW * 1.09, cardW * 2.24, cardW * 2.64],
-      z: [0, -cardW * 0.58, -cardW * 1.15, -cardW * 1.56],
-      ry: [0, 28, 44, 51],
-      scale: [1, 0.94, 0.86, 0.78],
-      shade: [0, 0.08, 0.18, 0.32],
-      opacity: [1, 0.92, 0.78, 0],
+      dragUnit: cardW * 1.16,
+      knots: [0, 1, 2, 2.5],
+      x: [0, cardW * 1.09, cardW * 2.22, cardW * 2.62],
+      z: [0, -cardW * 0.56, -cardW * 1.12, -cardW * 1.52],
+      ry: [0, 27, 43, 50],
+      scale: [1, 0.94, 0.86, 0.76],
+      shade: [0, 0.08, 0.18, 0.34],
+      opacity: [1, 0.94, 0.8, 0],
     };
   }
 
@@ -128,40 +123,45 @@
     stage.style.setProperty('--copy-inset', String(metrics.copyInset));
   }
 
-  function lerpKnots(absVal, values) {
+  // Smooth Hermite interpolation across knots so motion never feels angular
+  function sampleKnots(absVal, values) {
     const k = metrics.knots;
     if (absVal <= k[0]) return values[0];
     const last = k.length - 1;
     if (absVal >= k[last]) return values[last];
     for (let i = 0; i < last; i++) {
       if (absVal <= k[i + 1]) {
-        const t = (absVal - k[i]) / (k[i + 1] - k[i]);
-        return values[i] + (values[i + 1] - values[i]) * t;
+        const u = (absVal - k[i]) / (k[i + 1] - k[i]);
+        // Smoothstep blending near extremes for silky fade/arc transitions
+        const s = i === last - 1 ? u * u * (3 - 2 * u) : u;
+        return values[i] + (values[i + 1] - values[i]) * s;
       }
     }
     return values[last];
   }
 
-  function applyCardPose(index, slot) {
-    cardSlots[index] = slot;
-    const abs = Math.abs(slot);
-    const sign = slot < 0 ? -1 : slot > 0 ? 1 : 0;
+  function renderAll(pos) {
+    for (let i = 0; i < N; i++) {
+      const slot = wrapDelta(i - pos);
+      const abs = Math.abs(slot);
+      const sign = slot < 0 ? -1 : slot > 0 ? 1 : 0;
 
-    const x = sign * lerpKnots(abs, metrics.x);
-    const z = lerpKnots(abs, metrics.z);
-    // Concave inward arc: left cards (slot < 0) rotateY(+), right cards (slot > 0) rotateY(-)
-    const ry = -sign * lerpKnots(abs, metrics.ry);
-    const scale = lerpKnots(abs, metrics.scale);
-    const shade = lerpKnots(abs, metrics.shade);
-    const opacity = lerpKnots(abs, metrics.opacity);
-    const zIndex = Math.round(40 - abs * 12);
+      const x = sign * sampleKnots(abs, metrics.x);
+      const z = sampleKnots(abs, metrics.z);
+      const ry = -sign * sampleKnots(abs, metrics.ry);
+      const scale = sampleKnots(abs, metrics.scale);
+      const shade = sampleKnots(abs, metrics.shade);
+      const opacity = sampleKnots(abs, metrics.opacity);
+      const zIndex = Math.round(50 - abs * 14);
 
-    const item = cardMeta[index];
-    item.el.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-    item.el.style.opacity = opacity.toFixed(3);
-    item.el.style.zIndex = String(zIndex);
-    if (item.shade) {
-      item.shade.style.opacity = shade.toFixed(3);
+      const item = cardMeta[i];
+      item.el.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      item.el.style.opacity = opacity.toFixed(3);
+      item.el.style.zIndex = String(zIndex);
+      item.el.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+      if (item.shade) {
+        item.shade.style.opacity = shade.toFixed(3);
+      }
     }
   }
 
@@ -199,7 +199,7 @@
         gsapLib.fromTo(
           item.tag,
           { opacity: 0, y: 6 },
-          { opacity: 1, y: 0, delay: 0.24, duration: 0.34, ease: 'power2.out', overwrite: true }
+          { opacity: 1, y: 0, delay: 0.2, duration: 0.32, ease: 'power2.out', overwrite: true }
         );
       } else if (i === prevIndex) {
         gsapLib.to(item.tag, {
@@ -242,6 +242,7 @@
       setOverlayCopy(nextIndex);
       if (gsapLib) gsapLib.set(stack, { clearProps: 'all' });
       stack.style.opacity = '1';
+      stack.style.transform = '';
       return;
     }
 
@@ -254,10 +255,10 @@
       ghost,
       { x: 0, opacity: parseFloat(getComputedStyle(stack).opacity) || 1, filter: 'blur(0px)' },
       {
-        x: -direction * 30,
+        x: -direction * 26,
         opacity: 0,
         filter: 'blur(4px)',
-        duration: 0.24,
+        duration: 0.22,
         ease: 'power2.in',
         onComplete: () => ghost.remove(),
       }
@@ -275,14 +276,14 @@
     gsapLib.killTweensOf(parts);
     gsapLib.fromTo(
       parts,
-      { x: direction * 26, opacity: 0, filter: 'blur(4px)' },
+      { x: direction * 22, opacity: 0, filter: 'blur(4px)' },
       {
         x: 0,
         opacity: 1,
         filter: 'blur(0px)',
-        duration: 0.44,
-        delay: 0.16,
-        stagger: 0.032,
+        duration: 0.42,
+        delay: 0.14,
+        stagger: 0.03,
         ease: 'power3.out',
         clearProps: 'filter,transform',
         overwrite: true,
@@ -290,7 +291,7 @@
     );
   }
 
-  /* 3-second autoplay with synchronized progress pill */
+  /* Autoplay (3s) — pauses smoothly on hover, focus, or active drag */
   function stopAutoplay() {
     clearTimeout(autoplayTimer);
     autoplayTimer = 0;
@@ -310,7 +311,7 @@
 
   function startAutoplay() {
     stopAutoplay();
-    if (reducedMotion.matches || document.hidden || (drag && drag.active)) {
+    if (reducedMotion.matches || document.hidden || hovering || focused || (drag && drag.active)) {
       resetDotBars(current, true);
       return;
     }
@@ -326,147 +327,88 @@
     }
 
     autoplayTimer = window.setTimeout(() => {
-      if (!document.hidden && !(drag && drag.active)) {
-        move(1);
+      if (!document.hidden && !hovering && !focused && !(drag && drag.active)) {
+        glideToPosition(Math.round(motion.pos) + 1, 0.72);
       }
     }, AUTOPLAY_MS);
   }
 
-  function goTo(targetIndex, forcedStep = null, instant = false) {
-    const nextIndex = ((targetIndex % N) + N) % N;
+  function glideToPosition(targetPos, duration = 0.64, instant = false) {
+    if (glideTween) {
+      glideTween.kill();
+      glideTween = null;
+    }
+
+    const nextIndex = modIndex(targetPos);
     const prevIndex = current;
-    const step = forcedStep !== null ? forcedStep : wrapSlot(nextIndex - prevIndex);
+    const dir = targetPos >= motion.pos ? 1 : -1;
     const noAnim = instant || reducedMotion.matches || !gsapLib;
 
-    if (step === 0 && !instant) {
-      snapBack(noAnim);
+    current = nextIndex;
+    syncMetadata(nextIndex);
+
+    if (nextIndex !== prevIndex || instant) {
+      updateTags(prevIndex, nextIndex, noAnim);
+      animateOverlayCopy(nextIndex, dir, noAnim);
+    } else {
+      const stack = overlay?.querySelector('.demo-copy-stack:not(.is-outgoing)');
+      if (stack) {
+        if (gsapLib && !noAnim) {
+          gsapLib.to(stack, { opacity: 1, x: 0, duration: 0.3, ease: 'power2.out', overwrite: true });
+        } else {
+          stack.style.opacity = '1';
+          stack.style.transform = '';
+        }
+      }
+    }
+
+    if (noAnim) {
+      motion.pos = nextIndex;
+      renderAll(motion.pos);
       startAutoplay();
       return;
     }
 
-    current = nextIndex;
-    syncMetadata(nextIndex);
-    updateTags(prevIndex, nextIndex, noAnim);
-    animateOverlayCopy(nextIndex, step >= 0 ? 1 : -1, noAnim);
+    const dist = Math.abs(targetPos - motion.pos);
+    const dur = Math.max(0.32, Math.min(0.78, duration * (0.62 + Math.min(dist, 2) * 0.25)));
 
-    const exitEdge = step > 0 ? -2.55 : 2.55;
-    const enterEdge = -exitEdge;
-
-    for (let i = 0; i < N; i++) {
-      if (cardTweens[i]) {
-        cardTweens[i].kill();
-        cardTweens[i] = null;
-      }
-
-      const fromSlot = cardSlots[i];
-      const toSlot = wrapSlot(i - nextIndex);
-
-      if (noAnim) {
-        applyCardPose(i, toSlot);
-        continue;
-      }
-
-      const naturalEnd = fromSlot - step;
-      const wraps = Math.abs(naturalEnd - toSlot) > 0.35;
-      const proxy = { slot: fromSlot };
-
-      if (!wraps) {
-        cardTweens[i] = gsapLib.to(proxy, {
-          slot: toSlot,
-          duration: 0.62,
-          ease: 'power3.out',
-          onUpdate: () => applyCardPose(i, proxy.slot),
-          onComplete: () => {
-            applyCardPose(i, toSlot);
-            cardTweens[i] = null;
-          },
-        });
-      } else {
-        const outDist = Math.max(0.2, Math.abs(exitEdge - fromSlot));
-        const inDist = Math.max(0.2, Math.abs(toSlot - enterEdge));
-        const total = 0.64;
-        const outDur = Math.min(0.3, Math.max(0.18, (outDist / (outDist + inDist)) * total));
-        const inDur = total - outDur;
-
-        const tl = gsapLib.timeline({
-          onComplete: () => {
-            applyCardPose(i, toSlot);
-            cardTweens[i] = null;
-          },
-        });
-
-        tl.to(proxy, {
-          slot: exitEdge,
-          duration: outDur,
-          ease: 'power2.in',
-          onUpdate: () => applyCardPose(i, proxy.slot),
-        })
-          .add(() => {
-            proxy.slot = enterEdge;
-            applyCardPose(i, enterEdge);
-          })
-          .to(proxy, {
-            slot: toSlot,
-            duration: inDur,
-            ease: 'power3.out',
-            onUpdate: () => applyCardPose(i, proxy.slot),
-          });
-
-        cardTweens[i] = tl;
-      }
-    }
+    glideTween = gsapLib.to(motion, {
+      pos: targetPos,
+      duration: dur,
+      ease: 'power3.out',
+      onUpdate: () => renderAll(motion.pos),
+      onComplete: () => {
+        // Normalize integer phase cleanly without any visual shift
+        motion.pos = nextIndex;
+        renderAll(motion.pos);
+        glideTween = null;
+      },
+    });
 
     startAutoplay();
   }
 
-  function snapBack(instant = false) {
-    const noAnim = instant || reducedMotion.matches || !gsapLib;
-    for (let i = 0; i < N; i++) {
-      if (cardTweens[i]) {
-        cardTweens[i].kill();
-        cardTweens[i] = null;
-      }
-      const target = wrapSlot(i - current);
-      if (noAnim) {
-        applyCardPose(i, target);
-      } else {
-        const proxy = { slot: cardSlots[i] };
-        cardTweens[i] = gsapLib.to(proxy, {
-          slot: target,
-          duration: 0.45,
-          ease: 'power3.out',
-          onUpdate: () => applyCardPose(i, proxy.slot),
-          onComplete: () => {
-            applyCardPose(i, target);
-            cardTweens[i] = null;
-          },
-        });
-      }
-    }
-
-    const stack = overlay?.querySelector('.demo-copy-stack:not(.is-outgoing)');
-    if (stack) {
-      if (gsapLib && !noAnim) {
-        gsapLib.to(stack, { opacity: 1, x: 0, duration: 0.32, ease: 'power2.out', overwrite: true });
-      } else {
-        stack.style.opacity = '1';
-        stack.style.transform = '';
-      }
-    }
+  function goToIndex(targetIndex, instant = false) {
+    const clean = ((targetIndex % N) + N) % N;
+    const delta = wrapDelta(clean - motion.pos);
+    glideToPosition(motion.pos + delta, 0.64, instant);
   }
 
   function move(step) {
-    goTo(current + step, step);
+    const base = Math.round(motion.pos);
+    glideToPosition(base + step, 0.64);
   }
 
+  // Indicator dots
   dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
+    dot.addEventListener('click', (e) => {
+      e.stopPropagation();
       const idx = Number(dot.dataset.carouselDot);
-      if (!Number.isNaN(idx) && idx !== current) goTo(idx);
+      if (!Number.isNaN(idx)) goToIndex(idx);
     });
   });
 
-  // Clicking any non-centered demo smoothly brings it to the front; clicking the centered demo opens it
+  // Clicking ANY side demo smoothly brings it to the front; clicking the centered demo enters it
   cards.forEach((card, index) => {
     card.addEventListener('click', (e) => {
       if (suppressClick) {
@@ -476,7 +418,7 @@
       }
       if (index !== current) {
         e.preventDefault();
-        goTo(index);
+        goToIndex(index);
       }
     });
   });
@@ -492,20 +434,87 @@
     }
   });
 
-  // Pointer & touch dragging with real-time 3D concave tracking
+  // Pause autoplay smoothly while hovering or focusing the stage
+  stage.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = true;
+    stopAutoplay();
+    resetDotBars(current, true);
+  });
+
+  stage.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    hovering = false;
+    startAutoplay();
+  });
+
+  stage.addEventListener('focusin', () => {
+    focused = true;
+    stopAutoplay();
+    resetDotBars(current, true);
+  });
+
+  stage.addEventListener('focusout', (e) => {
+    if (!stage.contains(e.relatedTarget)) {
+      focused = false;
+      startAutoplay();
+    }
+  });
+
+  // Silky damped continuous drag loop
+  function tickDrag() {
+    dragRaf = 0;
+    if (!drag || !drag.active) return;
+
+    const diff = drag.targetPos - motion.pos;
+    motion.pos += diff * 0.28;
+    renderAll(motion.pos);
+
+    // Subtle real-time overlay fade proportional to distance from active slot
+    const nearestSlot = Math.round(motion.pos);
+    const distFromCenter = Math.abs(motion.pos - nearestSlot);
+    const stack = overlay?.querySelector('.demo-copy-stack:not(.is-outgoing)');
+    if (stack) {
+      const fade = Math.max(0.18, 1 - distFromCenter * 1.4);
+      stack.style.opacity = fade.toFixed(3);
+      stack.style.transform = `translate3d(${((nearestSlot - motion.pos) * 32).toFixed(1)}px, 0, 0)`;
+    }
+
+    // Update live highlight if dragged past halfway to a neighbor
+    const liveIdx = modIndex(motion.pos);
+    if (liveIdx !== current) {
+      const prev = current;
+      current = liveIdx;
+      syncMetadata(liveIdx);
+      setOverlayCopy(liveIdx);
+      updateTags(prev, liveIdx, true);
+    }
+
+    if (Math.abs(diff) > 0.0008) {
+      dragRaf = requestAnimationFrame(tickDrag);
+    }
+  }
+
+  function scheduleDragTick() {
+    if (!dragRaf) dragRaf = requestAnimationFrame(tickDrag);
+  }
+
+  // Pointer & touch drag
   stage.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     if (e.target.closest('.demo-dots')) return;
+
     drag = {
       x: e.clientX,
       y: e.clientY,
       lastX: e.clientX,
       lastTime: performance.now(),
-      vx: 0,
-      dx: 0,
+      vxSlots: 0,
       id: e.pointerId,
       active: false,
-      baseSlots: cards.map((_, i) => wrapSlot(i - current)),
+      startPos: motion.pos,
+      targetPos: motion.pos,
+      originCard: e.target.closest('.demo-door'),
     };
   });
 
@@ -515,50 +524,50 @@
     const dy = e.clientY - drag.y;
 
     if (!drag.active) {
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+      if (Math.abs(dy) > Math.abs(dx) * 1.1 && Math.abs(dy) > 10) {
         drag = null;
         return;
       }
-      if (Math.abs(dx) > 8) {
+      if (Math.abs(dx) > DRAG_THRESHOLD) {
         drag.active = true;
         stopAutoplay();
+        if (glideTween) {
+          glideTween.kill();
+          glideTween = null;
+        }
+        drag.startPos = motion.pos;
+        drag.x = e.clientX;
+        drag.lastX = e.clientX;
+        drag.lastTime = performance.now();
         stage.classList.add('dragging');
         try {
           stage.setPointerCapture(e.pointerId);
         } catch {}
-        for (let i = 0; i < N; i++) {
-          cardTweens[i]?.kill();
-          cardTweens[i] = null;
-        }
       }
     }
 
     if (!drag.active) return;
 
     const now = performance.now();
-    const dt = Math.max(1, now - drag.lastTime);
-    drag.vx = (e.clientX - drag.lastX) / dt;
+    const dt = Math.max(4, now - drag.lastTime);
+    const stepSlots = -(e.clientX - drag.lastX) / metrics.dragUnit;
+    const instVel = (stepSlots / dt) * 1000; // slots per second
+    drag.vxSlots = drag.vxSlots * 0.65 + instVel * 0.35;
     drag.lastX = e.clientX;
     drag.lastTime = now;
-    drag.dx = dx;
 
-    const fraction = Math.max(-1.35, Math.min(1.35, -dx / metrics.dragUnit));
-    for (let i = 0; i < N; i++) {
-      applyCardPose(i, wrapContinuous(drag.baseSlots[i] - fraction));
-    }
-
-    const stack = overlay?.querySelector('.demo-copy-stack:not(.is-outgoing)');
-    if (stack) {
-      const fade = Math.max(0.2, 1 - Math.abs(fraction) * 1.15);
-      stack.style.opacity = fade.toFixed(3);
-      stack.style.transform = `translate3d(${(dx * 0.14).toFixed(1)}px, 0, 0)`;
-    }
+    drag.targetPos = drag.startPos - (e.clientX - drag.x) / metrics.dragUnit;
+    scheduleDragTick();
   });
 
   function endDrag() {
     if (!drag) return;
     const d = drag;
     drag = null;
+    if (dragRaf) {
+      cancelAnimationFrame(dragRaf);
+      dragRaf = 0;
+    }
     stage.classList.remove('dragging');
     try {
       if (stage.hasPointerCapture(d.id)) stage.releasePointerCapture(d.id);
@@ -569,34 +578,23 @@
       clearTimeout(suppressTimer);
       suppressTimer = setTimeout(() => {
         suppressClick = false;
-      }, 80);
+      }, 120);
 
-      const fastFlick = Math.abs(d.vx) > 0.35 && Math.abs(d.dx) > 16;
-      if (Math.abs(d.dx) > 36 || fastFlick) {
-        move(d.dx < 0 ? 1 : -1);
-      } else {
-        snapBack();
-        startAutoplay();
-      }
+      // Smooth momentum projection: fast flick advances naturally, slow drag settles to nearest card
+      const projected = d.targetPos + Math.max(-1.25, Math.min(1.25, d.vxSlots * 0.18));
+      const snapPos = Math.round(projected);
+      glideToPosition(snapPos, 0.56);
     }
   }
 
   stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', () => {
-    drag = null;
-    stage.classList.remove('dragging');
-    snapBack();
-    startAutoplay();
-  });
+  stage.addEventListener('pointercancel', endDrag);
   stage.addEventListener('lostpointercapture', endDrag);
   stage.addEventListener('dragstart', (e) => e.preventDefault());
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopAutoplay();
-    } else {
-      startAutoplay();
-    }
+    if (document.hidden) stopAutoplay();
+    else startAutoplay();
   });
 
   reducedMotion.addEventListener('change', () => {
@@ -620,9 +618,7 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       syncStageVars();
-      for (let i = 0; i < N; i++) {
-        applyCardPose(i, wrapSlot(i - current));
-      }
+      renderAll(motion.pos);
     }, 60);
   });
 
@@ -631,8 +627,6 @@
   syncMetadata(current);
   setOverlayCopy(current);
   updateTags(-1, current, true);
-  for (let i = 0; i < N; i++) {
-    applyCardPose(i, wrapSlot(i - current));
-  }
+  renderAll(motion.pos);
   startAutoplay();
 })();

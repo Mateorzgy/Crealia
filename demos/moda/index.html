@@ -53,53 +53,56 @@
 
   <main id="contenido">
     <!-- ================================================================
-         SECTION 01: SCROLL-DRIVEN 90-FRAME CAMPAIGN FILM
+         SECTION 01: SCROLL-DRIVEN 90-FRAME TRANSPARENT 360° SCULPTURE FILM
          ================================================================ -->
     <section id="inicio" class="forma-film" aria-label="Campaña Forma en movimiento">
-      <h1 class="sr-only">Forma — Elegancia en cada forma. Nueva colección editorial.</h1>
       <div class="forma-film__sticky" data-chapter="0">
+        <!-- Layer 1: Real monumental vector CREALIA / FORMA behind the rotating woman -->
+        <div class="forma-hero-backdrop" data-hero-backdrop aria-hidden="true">
+          <span class="forma-hero-kicker">CREALIA</span>
+          <div class="forma-hero-word">
+            <span>F</span><span>O</span><span>R</span><span>M</span><span>A</span>
+          </div>
+        </div>
+
+        <!-- Layer 2: Transparent 360° woman cutout with natural studio floor shadow -->
         <div class="forma-film__media">
-          <div class="forma-film__frame-box">
+          <div class="forma-film__sculpture" data-hero-sculpture>
+            <div class="forma-sculpture-shadow" data-hero-shadow aria-hidden="true"></div>
             <img
               class="forma-film__poster"
               src="../assets/forma-scroll/000.webp"
-              alt="Portada editorial Forma: modelo con vestido satinado negro y forro borgoña frente a la tipografía monumental FORMA"
-              width="1280"
-              height="720"
+              alt="Modelo Forma girando 360 grados con vestido satinado negro y forro interior borgoña"
+              width="460"
+              height="956"
               fetchpriority="high"
             >
             <canvas
               id="forma-film-canvas"
               class="forma-film__canvas"
-              width="1280"
-              height="720"
+              width="460"
+              height="956"
               role="img"
-              aria-label="Secuencia editorial de la modelo girando en vestido satinado mientras cambia la narrativa de campaña"
+              aria-label="Secuencia editorial 360 grados de la modelo con vestido satinado negro"
               hidden
             ></canvas>
-            <!-- Accessible interactive overlay aligned over Frame 0's CTA -->
-            <a class="forma-film__cta-hotspot" href="#lookbook" aria-label="Explorar colección"></a>
           </div>
         </div>
 
-        <!-- Synchronized Editorial Chapters filling the studio space seamlessly -->
+        <!-- Layer 3: Real vector editorial typography & choreographed chapters -->
         <div class="forma-film__overlay">
           <div class="forma-film__stories">
-            <!-- Chapter 0: Cover (visual copy baked in on desktop; full editorial sheet on mobile) -->
-            <article class="film-story film-story--cover is-active" data-film-chapter="0" aria-hidden="false">
-              <span class="forma-eyebrow">
-                <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
-                01 / NUEVA COLECCIÓN
-              </span>
-              <h2 class="film-story__headline">Elegancia en <em>cada forma.</em></h2>
-              <p class="film-story__copy">Deslizá para acompañar el giro de la silueta y descubrir la nueva edición atelier.</p>
+            <!-- Chapter 0: Real vector cover typography matching campaign art direction -->
+            <article class="film-story film-story--cover is-active" data-film-chapter="0" data-hero-cover aria-hidden="false">
+              <h1 class="film-story__cover-title">Elegancia en<br><em>cada forma.</em></h1>
+              <span class="film-story__cover-sub">NUEVA COLECCIÓN</span>
               <div class="film-story__actions">
-                <a class="forma-btn forma-btn--primary" href="#lookbook">Explorar lookbook 3D ↗</a>
+                <a class="forma-btn forma-btn--primary" href="#lookbook">Explorar colección</a>
               </div>
             </article>
 
-            <!-- Chapter 1: Glides into the clean RIGHT studio space while baked-in left text finishes rising out -->
-            <article class="film-story film-story--right" data-film-chapter="1" aria-hidden="true">
+            <!-- Chapter 1: Enters smoothly as cover typography lifts & dissolves -->
+            <article class="film-story" data-film-chapter="1" aria-hidden="true">
               <span class="forma-eyebrow">
                 <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
                 02 / SILUETA EN 360°
@@ -114,7 +117,7 @@
               </div>
             </article>
 
-            <!-- Chapter 2: Model faces forward, left studio wall hosts live Palette Atelier -->
+            <!-- Chapter 2: Palette Atelier interactive switcher -->
             <article class="film-story" data-film-chapter="2" aria-hidden="true">
               <span class="forma-eyebrow">
                 <img class="forma-sparkle" src="../assets/forma-campana-2026-11-30/10-simbolo-destello.png" alt="" aria-hidden="true">
@@ -142,7 +145,7 @@
               </div>
             </article>
 
-            <!-- Chapter 3: Final poised editorial stance + genuine transparent -30% seal -->
+            <!-- Chapter 3: Final poised front stance + transparent -30% seal -->
             <article class="film-story" data-film-chapter="3" aria-hidden="true">
               <div class="film-seal-row">
                 <img class="film-seal-img" src="../assets/forma-campana-2026-11-30/08-sello-descuento.png" alt="Selección Forma hasta 30% OFF">
@@ -182,7 +185,7 @@
             <button type="button" data-film-tab="3" aria-pressed="false">04 −30%</button>
           </nav>
           <span class="forma-film__scroll-cue" aria-hidden="true">
-            Deslizá para girar <i></i>
+            Deslizá para girar 360° <i></i>
           </span>
           <div class="forma-film__progress" aria-hidden="true"><span></span></div>
         </div>
