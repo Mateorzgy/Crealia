@@ -1,1 +1,516 @@
-<!doctype html><html lang="es-UY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17221f"><meta name="description" content="Distrito: demo interactiva de barbería creada por Crealia. Cortes precisos, barba a medida y tiempo para vos."><meta property="og:title" content="Distrito — Barbería | Demo de Crealia"><meta property="og:description" content="Cortes precisos, barba a medida y tiempo para vos."><meta property="og:image" content="https://mateorzgy.github.io/Crealia/demos/assets/barber-0.jpg"><title>Distrito — Barbería | Demo de Crealia</title><link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../demo.css"><script src="../demo.js" defer></script><link rel="stylesheet" href="../expressive.css"><link rel="stylesheet" href="../personality.css?v=2"><link rel="stylesheet" href="distrito.css?v=2"><script src="distrito.js?v=2" defer></script></head><body class="barber"><a class="skip" href="#contenido">Ir al contenido</a><nav class="demo-bar" aria-label="Herramientas de la demo"><a href="../../#posibilidades">Crealia / Demos</a><span>Demo para explorar · Marca ficticia</span><button data-share>Copiar enlace</button></nav><header class="site-header"><a class="wordmark" href="./" aria-label="Distrito, inicio">distrito</a><nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#estudio">El estudio</a><a href="#experiencia">Turnos</a></nav><a class="nav-action" href="#experiencia">Elegir turno<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></header><aside class="demo-explainer" aria-label="Acerca de esta demostración"><p>Esto es una demo para explorar. <span>Tu web puede tener otro diseño y otras funciones, según lo que necesites.</span></p></aside><main id="contenido"><section class="demo-hero"><div class="hero-copy"><h1>Sentate.<br>Salí distinto.</h1><p>Un buen corte cambia cómo arrancás el día. Encontrá el tuyo.</p><a class="action" href="#experiencia">Elegir turno<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="hero-photo"><img class="" src="../assets/barber-0.jpg" alt="Herramientas y oficio de barbería" width="1200" height="1400" fetchpriority="high"><span class="photo-caption">El detalle hace la diferencia.</span></div><div class="hero-side">Corte. Barba. Tu estilo.</div></section><section id="servicios" class="section cut-consultation"><div class="consult-heading"><h2>¿Cómo te gustaría<br>tu corte?</h2><p>Contanos lo que tenés en mente. Tu elección se suma al ticket de muestra.</p></div><div class="consult-grid"><div><fieldset><legend>Los laterales</legend><div class="cut-choices"><label><input type="radio" name="laterales" value="Degradado bajo" checked><span>Degradado bajo</span></label><label><input type="radio" name="laterales" value="Degradado medio" ><span>Degradado medio</span></label><label><input type="radio" name="laterales" value="Degradado alto" ><span>Degradado alto</span></label><label><input type="radio" name="laterales" value="A tijera" ><span>A tijera</span></label></div></fieldset><fieldset><legend>Arriba, ¿qué largo?</legend><div class="cut-choices"><label><input type="radio" name="arriba" value="Corto" ><span>Corto</span></label><label><input type="radio" name="arriba" value="Medio" checked><span>Medio</span></label><label><input type="radio" name="arriba" value="Largo" ><span>Largo</span></label><label><input type="radio" name="arriba" value="Lo conversamos" ><span>Lo conversamos</span></label></div></fieldset><label class="cut-notes-label">Un detalle para el barbero<textarea data-cut-notes maxlength="180" placeholder="Por ejemplo: quiero mantener los rulos o no tocar mucho el largo." rows="3"></textarea></label></div><div class="color-consult"><h3>¿Y si sumamos color?</h3><p>Probá un tono para tu propuesta.</p><div class="color-choices" role="group" aria-label="Tinte de pelo"><button type="button" data-tint="Sin tinte" data-color="#344a3f" aria-pressed="true"><span style="background:#344a3f" aria-hidden="true"></span>Sin tinte</button><button type="button" data-tint="Rubio" data-color="#d5b569" aria-pressed="false"><span style="background:#d5b569" aria-hidden="true"></span>Rubio</button><button type="button" data-tint="Platinado" data-color="#deded7" aria-pressed="false"><span style="background:#deded7" aria-hidden="true"></span>Platinado</button><button type="button" data-tint="Cobrizo" data-color="#ab542f" aria-pressed="false"><span style="background:#ab542f" aria-hidden="true"></span>Cobrizo</button><button type="button" data-tint="Bordó" data-color="#702a40" aria-pressed="false"><span style="background:#702a40" aria-hidden="true"></span>Bordó</button><button type="button" data-tint="Azul" data-color="#42628b" aria-pressed="false"><span style="background:#42628b" aria-hidden="true"></span>Azul</button></div><p class="color-summary" aria-live="polite">Tu color natural · Sin adicional</p><p class="color-note">Muestras orientativas. Tinte de demostración: +$800 y +60 min. El resultado y el presupuesto real se acuerdan con el profesional.</p><a href="#experiencia" class="action">Armar mi turno ↗</a></div></div></section><section id="estudio" class="district-craft"><div class="craft-photo"><img src="../assets/barber-1.jpg" alt="Trabajo de precisión en una barbería" width="1000" height="1200" loading="lazy"></div><div class="craft-copy"><h2>Acá se<br>cuida el detalle.</h2><p>Antes de la máquina, la charla. Entender lo que buscás también es parte del corte.</p><ol><li><span>01</span><div><h3>Lo conversamos.</h3><p>Tu pelo, tu rutina y el estilo que querés.</p></div></li><li><span>02</span><div><h3>Le damos forma.</h3><p>Corte y terminaciones, sin correr.</p></div></li><li><span>03</span><div><h3>Te vas con la tuya.</h3><p>Un peinado que puedas llevar todos los días.</p></div></li></ol></div></section><section id="experiencia" class="district-booking section"><div class="booking-intro"><h2>La próxima<br>silla es tuya.</h2><p>Armá un turno de muestra y mirá cómo cambia tu ticket.</p></div><div class="district-booking-grid"><form class="district-config"><fieldset><legend>01 / Qué hacemos</legend><div class="district-services"><label><input type="radio" name="servicio" value="Corte de autor" data-price="650" data-time="45" checked><span><strong>Corte de autor</strong><small>45 min · $650</small></span></label><label><input type="radio" name="servicio" value="Barba al detalle" data-price="400" data-time="30" ><span><strong>Barba al detalle</strong><small>30 min · $400</small></span></label><label><input type="radio" name="servicio" value="Corte + barba" data-price="900" data-time="60" ><span><strong>Corte + barba</strong><small>60 min · $900</small></span></label></div></fieldset><fieldset><legend>02 / Qué día te sirve</legend><div class="district-days"><label><input type="radio" name="dia" value="Martes" checked><span>Martes</span></label><label><input type="radio" name="dia" value="Miércoles" ><span>Miércoles</span></label><label><input type="radio" name="dia" value="Jueves" ><span>Jueves</span></label><label><input type="radio" name="dia" value="Viernes" ><span>Viernes</span></label></div></fieldset><fieldset><legend>03 / A qué hora</legend><div class="district-times"><label><input type="radio" name="hora" value="10:00" checked><span>10:00</span></label><label><input type="radio" name="hora" value="11:30" ><span>11:30</span></label><label><input type="radio" name="hora" value="15:00" ><span>15:00</span></label><label><input type="radio" name="hora" value="16:30" ><span>16:30</span></label></div></fieldset><button class="action" type="submit">Preparar mi ticket ↗</button><p class="booking-disclaimer">Agenda ilustrativa. No se reserva un turno real.</p></form><div class="ticket-slot"><article class="district-receipt" aria-label="Vista previa de turno de demostración"><header><span>distrito</span><small>TURNO DE MUESTRA</small></header><p class="receipt-day" data-ticket-day>Martes</p><p class="receipt-hour" data-ticket-hour>10:00</p><dl><div><dt>Servicio</dt><dd data-ticket-service>Corte de autor</dd></div><div><dt>Corte</dt><dd data-ticket-style>Fade</dd></div><div><dt>En la silla</dt><dd data-ticket-time>45 minutos</dd></div></dl><p data-ticket-notes class="ticket-notes"></p><div class="receipt-total"><span>Total ilustrativo</span><strong data-ticket-price>$650</strong></div><p class="receipt-foot">Tu estilo empieza con una buena charla.</p><output data-ticket-status aria-live="polite">Vista previa · Sin reserva</output><button type="button" class="download-ticket" hidden>Guardar ejemplo ↓</button></article></div></div></section></main><footer class="brand-ending district-ending"><div class="district-sign"><span class="end-wordmark">distrito</span><p>El último detalle<br>lo ponés vos.</p><a href="#experiencia">Volver a probar los turnos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="district-note"><h2>Tu sello propio.</h2><p>Esta barbería es una demo para explorar. La de tu negocio puede tener otra estética, otros servicios y una forma distinta de recibir turnos.</p><a class="action" href="https://wa.me/59892050059?text=Hola%20Crealia%2C%20explor%C3%A9%20la%20demo%20Distrito.%20Quiero%20conversar%20sobre%20una%20web%20dise%C3%B1ada%20para%20mi%20negocio%20y%20mis%20necesidades." target="_blank" rel="noopener noreferrer">Diseñar mi web<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p class="end-disclosure">Los horarios son de muestra. No se realizan reservas.</p><nav aria-label="Enlaces de la demo"><a href="../../#posibilidades">Otras demos</a><a href="../creditos.html">Créditos</a><a href="#contenido">Volver arriba</a></nav></div></footer><div class="toast" role="status" aria-live="polite"></div></body></html>
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1b1e">
+  <meta name="description" content="Distrito: demo cinematográfica de barbería creada por Crealia. Cortes de precisión, arsenal interactivo, estudio de estilo visual y ticket térmico de turno.">
+  <meta property="og:title" content="Distrito — Barbería de Precisión | Demo de Crealia">
+  <meta property="og:description" content="Elige tu corte. Oficio de precisión, barba a medida y ticket interactivo en vivo.">
+  <meta property="og:image" content="https://mateorzgy.github.io/Crealia/demos/assets/barber-0.jpg">
+  <title>Distrito — Barbería | Demo de Crealia</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="distrito.css">
+  <script src="distrito.js" defer></script>
+</head>
+<body class="distrito-page">
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <!-- Crealia Top Disclosure Bar -->
+  <nav class="demo-bar" aria-label="Herramientas de la demo">
+    <a href="../../#posibilidades">← Crealia / Demos</a>
+    <span>Demo interactiva para explorar · Marca, precios y turnos ilustrativos</span>
+    <button type="button" data-share>Copiar enlace</button>
+  </nav>
+
+  <main id="contenido">
+    <!-- ================================================================
+         01 · CINEMATIC HERO (CORSA MODEL ADAPTED TO DISTRITO)
+         Anton 400 + DM Sans 400/500 · Petroleum-Forest, Warm Ivory & Lime
+         ================================================================ -->
+    <section id="inicio" class="hero-stage" aria-label="Portada Distrito">
+      <!-- Atmospheric Background Film-Like Motion + Interactive Rim Light -->
+      <div class="hero-art" aria-hidden="true">
+        <img
+          class="hero-art__bg"
+          src="../assets/barber-0.jpg"
+          alt="Barbero perfilando barba con tijeras de precisión bajo luz cálida en Distrito"
+          width="1200"
+          height="800"
+          fetchpriority="high"
+        >
+        <div class="hero-art__glow"></div>
+      </div>
+
+      <!-- Foreground Transparent Distrito Kit Arrangement (Lower 45% Cutout) -->
+      <div class="hero-kit-layer" data-hero-kit>
+        <img
+          class="hero-kit-layer__img"
+          src="assets/kit-portada.webp"
+          alt="Herramientas de barbería Distrito en verde bosque, lima pálido y acero cepillado"
+          width="1500"
+          height="1000"
+          fetchpriority="high"
+        >
+        <!-- Subtle tool tooltips visible only when inspecting the unobstructed scene -->
+        <div class="hero-scene-tags" aria-hidden="true">
+          <span style="left:11%;bottom:28%">Máquina Fade 0.5 mm</span>
+          <span style="left:29%;bottom:32%">Tijera Acero Cepillado</span>
+          <span style="left:45%;bottom:24%">Maquinilla Clásica</span>
+          <span style="left:60%;bottom:30%">Navaja de Perfilado</span>
+          <span style="left:77%;bottom:34%">Brocha Cerda Natural</span>
+          <span style="left:92%;bottom:24%">Peine de Corte</span>
+        </div>
+      </div>
+
+      <!-- Cinematic Vignette Scrim (clears in immersive "Ver escena" mode) -->
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <!-- Clean Simple Header (Corsa model: brand + simple nav + Ver escena, no clutter) -->
+      <header class="hero-header">
+        <a class="hero-brand" href="#inicio" aria-label="Distrito, inicio">DISTRITO</a>
+
+        <nav class="hero-nav" aria-label="Navegación principal">
+          <a href="#oficio">Oficio</a>
+          <a href="#corte">Estilos</a>
+          <a href="#turnos">Turnos</a>
+        </nav>
+
+        <button type="button" class="hero-explore" id="hero-explore-btn">
+          Ver escena
+        </button>
+      </header>
+
+      <!-- Monumental Top Display Headline (Anton 400 · clamp(95px, 12vw, 210px) · lh .88) -->
+      <h1 class="hero-title">ELIGE<br> TU CORTE.</h1>
+
+      <!-- Bottom Row: Subtitle Left + Rounded Pill CTA Right (centered on mobile) -->
+      <div class="hero-bottom">
+        <p class="hero-subtitle">El ritual también es parte del destino.</p>
+        <a class="hero-cta" href="#corte" id="hero-primary-cta">Empezar el corte</a>
+      </div>
+
+      <!-- Immersive Scene Return Control (Escape or Click restores hero text) -->
+      <button type="button" class="hero-return" id="hero-return-btn">
+        Volver al inicio
+      </button>
+    </section>
+
+    <!-- Quiet Demo Explainer Strip -->
+    <aside class="distrito-explainer" aria-label="Acerca de esta demostración">
+      <p>
+        <strong>Demo interactiva de Crealia.</strong> Explorá el arsenal de herramientas, configurá tu corte paso a paso y generá un ticket térmico ilustrativo.
+      </p>
+    </aside>
+
+    <!-- ================================================================
+         02 · EL ARSENAL DE PRECISIÓN (INTERACTIVE 3D-TILT DISTRITO-KIT STAGE)
+         ================================================================ -->
+    <section id="oficio" class="distrito-section distrito-arsenal" aria-labelledby="oficio-title">
+      <div class="d-wrap">
+        <header class="d-sec-head d-reveal">
+          <div>
+            <span class="d-tag">01 / OFICIO Y HERRAMIENTAS</span>
+            <h2 id="oficio-title">PRECISIÓN QUE<br>SE SIENTE.</h2>
+          </div>
+          <p class="d-sec-lead">
+            Cada herramienta cumple un momento exacto en la silla. Tocá cada pieza para inspeccionar su rol en el ritual Distrito.
+          </p>
+        </header>
+
+        <div class="arsenal-grid">
+          <!-- Interactive Floating Cutout Stage with 3D Pointer Tilt -->
+          <div class="arsenal-stage d-reveal" id="arsenal-stage">
+            <div class="arsenal-ruler" aria-hidden="true">
+              <span>0.5 mm</span><span>1.5 mm</span><span>3.0 mm</span><span>6.0 mm</span><span>TIJERA</span>
+            </div>
+            <div class="arsenal-halo" aria-hidden="true"></div>
+            <div class="arsenal-tilt" id="arsenal-tilt">
+              <img
+                id="arsenal-img"
+                src="assets/kit-maquina.webp"
+                alt="Máquina inalámbrica de corte Distrito en verde bosque, lima pálido y cabezal de acero"
+                width="960"
+                height="640"
+              >
+            </div>
+            <div class="arsenal-readout" aria-live="polite">
+              <span id="arsenal-spec-code">CALIBRE 0.5 — 2.0 MM</span>
+              <strong id="arsenal-spec-name">Máquina inalámbrica de degradado</strong>
+            </div>
+          </div>
+
+          <!-- 3 Interactive Tool Switcher Cards -->
+          <div class="arsenal-controls d-reveal" style="--d: 90ms">
+            <div class="arsenal-tabs" role="tablist" aria-label="Inspeccionar herramientas Distrito">
+              <button type="button" class="arsenal-tab is-active" role="tab" aria-selected="true" data-tool="maquina">
+                <span class="arsenal-tab__num">01</span>
+                <div class="arsenal-tab__body">
+                  <strong>Máquina de degradado</strong>
+                  <p>Palanca micrométrica en acero cepillado para transiciones suaves sin líneas marcadas en laterales y nuca.</p>
+                </div>
+              </button>
+
+              <button type="button" class="arsenal-tab" role="tab" aria-selected="false" data-tool="tijeras">
+                <span class="arsenal-tab__num">02</span>
+                <div class="arsenal-tab__body">
+                  <strong>Tijera de acero templado</strong>
+                  <p>Corte a mano alzada para esculpir el volumen superior, respetar remolinos y lograr una caída que aguanta semanas.</p>
+                </div>
+              </button>
+
+              <button type="button" class="arsenal-tab" role="tab" aria-selected="false" data-tool="brocha">
+                <span class="arsenal-tab__num">03</span>
+                <div class="arsenal-tab__body">
+                  <strong>Brocha de cerda natural</strong>
+                  <p>Espuma tibia y densa antes de la navaja. Acompaña la toalla caliente para perfilar barba sin irritación.</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- 3-Step Craft Rhythm -->
+            <div class="craft-steps">
+              <div>
+                <span>01 · CHARLA</span>
+                <p>Revisamos tu pelo, remolinos y rutina diaria antes de prender la máquina.</p>
+              </div>
+              <div>
+                <span>02 · FORMA</span>
+                <p>Corte, degradado y perfilado a navaja sin apuro entre turnos.</p>
+              </div>
+              <div>
+                <span>03 · TERMINACIÓN</span>
+                <p>Peinado replicable en casa y toque final con producto mate.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Craft Strip (Authentic Distrito Photography) -->
+        <div class="craft-gallery d-reveal">
+          <figure class="craft-photo craft-photo--wide">
+            <img src="../assets/barber-2.jpg" alt="Barbero trabajando a tijera en el estudio Distrito" loading="lazy">
+            <figcaption>Corte a tijera y terminación limpia en la silla.</figcaption>
+          </figure>
+          <figure class="craft-photo">
+            <img src="../assets/barber-1.jpg" alt="Mesa de pizarra con máquinas y tijeras profesionales" loading="lazy">
+            <figcaption>Herramientas limpias y calibradas antes de cada turno.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 · ESTUDIO DE CORTE VISUAL (LOOKBOOK + PRECISION GAUGE + COLOR)
+         ================================================================ -->
+    <section id="corte" class="distrito-section distrito-studio" aria-labelledby="corte-title">
+      <div class="d-wrap">
+        <header class="d-sec-head d-reveal">
+          <div>
+            <span class="d-tag">02 / ESTUDIO DE CORTE</span>
+            <h2 id="corte-title">ARMÁ TU PROPUESTA<br>EN VIVO.</h2>
+          </div>
+          <p class="d-sec-lead">
+            Elegí una referencia visual, ajustá la altura del degradado, el largo superior y sumá barba o color. Todo pasa directo a tu ticket.
+          </p>
+        </header>
+
+        <!-- 3 Visual Reference Cards cropped cleanly from distrito-styles.jpg -->
+        <div class="style-reel d-reveal" role="group" aria-label="Elegir referencia visual de corte">
+          <button type="button" class="style-card is-active" data-style-preset="crop" aria-pressed="true">
+            <span class="style-card__photo style-card__photo--0" aria-hidden="true"></span>
+            <span class="style-card__info">
+              <strong>Crop Fade</strong>
+              <small>Degradado medio · Textura corta</small>
+            </span>
+          </button>
+
+          <button type="button" class="style-card" data-style-preset="clasico" aria-pressed="false">
+            <span class="style-card__photo style-card__photo--1" aria-hidden="true"></span>
+            <span class="style-card__info">
+              <strong>Clásico a Tijera</strong>
+              <small>Laterales prolijos · Caída natural</small>
+            </span>
+          </button>
+
+          <button type="button" class="style-card" data-style-preset="rulos" aria-pressed="false">
+            <span class="style-card__photo style-card__photo--2" aria-hidden="true"></span>
+            <span class="style-card__info">
+              <strong>Rulos &amp; Taper</strong>
+              <small>Degradado bajo · Volumen arriba</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Precision Controls + Beard + Color Atelier -->
+        <div class="studio-controls-grid d-reveal">
+          <div class="studio-panel">
+            <!-- Interactive Precision Fade Gauge -->
+            <div class="studio-block">
+              <div class="studio-block__head">
+                <span class="studio-label">LATERALES Y DEGRADADO</span>
+                <strong class="studio-gauge-val" id="fade-mm-label">1.0 mm · Degradado medio</strong>
+              </div>
+              <div class="fade-gauge" aria-hidden="true">
+                <span class="fade-gauge__fill" id="fade-gauge-fill" style="width: 55%"></span>
+              </div>
+              <div class="d-choice-grid" role="group" aria-label="Altura de laterales">
+                <button type="button" class="d-choice" data-fade="Degradado bajo" data-mm="0.5 mm · Degradado bajo" data-pct="30" aria-pressed="false">Degradado bajo</button>
+                <button type="button" class="d-choice is-active" data-fade="Degradado medio" data-mm="1.0 mm · Degradado medio" data-pct="55" aria-pressed="true">Degradado medio</button>
+                <button type="button" class="d-choice" data-fade="Degradado alto" data-mm="0.0 mm · Degradado alto" data-pct="82" aria-pressed="false">Degradado alto</button>
+                <button type="button" class="d-choice" data-fade="A tijera" data-mm="Corte completo a tijera" data-pct="100" aria-pressed="false">A tijera</button>
+              </div>
+            </div>
+
+            <div class="studio-block">
+              <span class="studio-label">LARGO SUPERIOR</span>
+              <div class="d-choice-grid" role="group" aria-label="Largo arriba">
+                <button type="button" class="d-choice is-active" data-top="Corto texturado" aria-pressed="true">Corto texturado</button>
+                <button type="button" class="d-choice" data-top="Medio peinable" aria-pressed="false">Medio peinable</button>
+                <button type="button" class="d-choice" data-top="Largo natural" aria-pressed="false">Largo natural</button>
+                <button type="button" class="d-choice" data-top="Lo conversamos" aria-pressed="false">Lo conversamos</button>
+              </div>
+            </div>
+
+            <div class="studio-block">
+              <label class="studio-label" for="distrito-notes">DETALLE PARA EL BARBERO (OPCIONAL)</label>
+              <textarea
+                id="distrito-notes"
+                class="studio-textarea"
+                maxlength="180"
+                rows="3"
+                placeholder="Ej. Mantener volumen arriba, despejar patillas o cuidar un remolino…"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="studio-panel studio-panel--accent">
+            <div class="studio-block">
+              <span class="studio-label">RITUAL DE BARBA</span>
+              <div class="d-choice-stack" role="group" aria-label="Opciones de barba">
+                <button type="button" class="d-choice-row is-active" data-beard="Sin barba" data-bprice="0" data-btime="0" aria-pressed="true">
+                  <span>Solo corte</span><small>Incluido</small>
+                </button>
+                <button type="button" class="d-choice-row" data-beard="Perfilado a navaja" data-bprice="250" data-btime="15" aria-pressed="false">
+                  <span>Perfilado rápido a navaja</span><small>+15 min · +$250</small>
+                </button>
+                <button type="button" class="d-choice-row" data-beard="Ritual toalla tibia y espuma" data-bprice="400" data-btime="25" aria-pressed="false">
+                  <span>Ritual completo con toalla tibia</span><small>+25 min · +$400</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="studio-block">
+              <div class="studio-block__head">
+                <span class="studio-label">¿SUMAMOS COLOR?</span>
+                <strong class="studio-color-readout" id="color-summary">Tu tono natural</strong>
+              </div>
+              <div class="color-swatches" role="group" aria-label="Tono orientativo de tinte">
+                <button type="button" class="color-pill is-active" data-tint="Sin tinte" aria-pressed="true">
+                  <i style="--sw:#24352f"></i><span>Natural</span>
+                </button>
+                <button type="button" class="color-pill" data-tint="Rubio ceniza" aria-pressed="false">
+                  <i style="--sw:#d5b874"></i><span>Rubio</span>
+                </button>
+                <button type="button" class="color-pill" data-tint="Platinado" aria-pressed="false">
+                  <i style="--sw:#e2e2da"></i><span>Platinado</span>
+                </button>
+                <button type="button" class="color-pill" data-tint="Cobrizo" aria-pressed="false">
+                  <i style="--sw:#b05630"></i><span>Cobrizo</span>
+                </button>
+                <button type="button" class="color-pill" data-tint="Bordó" aria-pressed="false">
+                  <i style="--sw:#732b42"></i><span>Bordó</span>
+                </button>
+                <button type="button" class="color-pill" data-tint="Azul acero" aria-pressed="false">
+                  <i style="--sw:#42628b"></i><span>Azul</span>
+                </button>
+              </div>
+              <p class="d-micro-note">
+                Muestras orientativas. Tinte demostrativo: +$800 y +60 min; el tono final siempre se acuerda en la silla.
+              </p>
+            </div>
+
+            <a class="d-pill-btn d-pill-btn--lime" href="#turnos">Ir a elegir silla y horario</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 · TURNOS Y TICKET TÉRMICO ANIMADO EN VIVO
+         ================================================================ -->
+    <section id="turnos" class="distrito-section distrito-booking" aria-labelledby="turnos-title">
+      <div class="d-wrap">
+        <header class="d-sec-head d-reveal">
+          <div>
+            <span class="d-tag">03 / AGENDA Y TICKET EN VIVO</span>
+            <h2 id="turnos-title">LA PRÓXIMA SILLA<br>ES TUYA.</h2>
+          </div>
+          <p class="d-sec-lead">
+            Elegí servicio, barbero y horario disponible. Tu ticket térmico se actualiza en tiempo real y sale impreso al confirmar.
+          </p>
+        </header>
+
+        <div class="booking-grid">
+          <!-- Left Configurator -->
+          <form class="booking-form d-reveal" id="distrito-booking-form" novalidate>
+            <fieldset class="b-group">
+              <legend>01 / SERVICIO BASE</legend>
+              <div class="service-radio-list">
+                <label class="service-radio">
+                  <input type="radio" name="servicio" value="Corte de autor" data-price="650" data-time="45" checked>
+                  <span>
+                    <strong>Corte de autor</strong>
+                    <small>45 min · $650</small>
+                  </span>
+                </label>
+                <label class="service-radio">
+                  <input type="radio" name="servicio" value="Barba al detalle" data-price="400" data-time="30">
+                  <span>
+                    <strong>Barba al detalle (toalla tibia)</strong>
+                    <small>30 min · $400</small>
+                  </span>
+                </label>
+                <label class="service-radio">
+                  <input type="radio" name="servicio" value="Combo Distrito Completo" data-price="950" data-time="65">
+                  <span>
+                    <strong>Combo Distrito (Corte + Barba + Facial express)</strong>
+                    <small>65 min · $950</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-group">
+              <legend>02 / BARBERO</legend>
+              <div class="barber-grid">
+                <label class="barber-radio">
+                  <input type="radio" name="barbero" value="Primer barbero libre" checked>
+                  <span><strong>Cualquiera</strong><small>Más rápido</small></span>
+                </label>
+                <label class="barber-radio">
+                  <input type="radio" name="barbero" value="Matías (Fade)">
+                  <span><strong>Matías</strong><small>Fade y línea</small></span>
+                </label>
+                <label class="barber-radio">
+                  <input type="radio" name="barbero" value="Luciano (Tijera)">
+                  <span><strong>Luciano</strong><small>Tijera y barba</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="b-group">
+              <legend>03 / DÍA</legend>
+              <div class="day-pills" id="distrito-days"></div>
+            </fieldset>
+
+            <fieldset class="b-group">
+              <legend>04 / HORARIO DISPONIBLE</legend>
+              <div class="time-pills" id="distrito-times"></div>
+            </fieldset>
+
+            <button type="submit" class="d-pill-btn d-pill-btn--ivory" id="prepare-ticket-btn">
+              Preparar mi ticket
+            </button>
+            <p class="d-micro-note">
+              Agenda ilustrativa de Crealia. No se reserva ningún turno real ni se realiza cobro.
+            </p>
+          </form>
+
+          <!-- Right Sticky Live Thermal Printer & Receipt -->
+          <div class="ticket-column d-reveal" style="--d: 90ms">
+            <div class="ticket-printer-slot" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <article class="thermal-ticket" id="distrito-ticket" aria-label="Vista previa de ticket térmico de demostración">
+              <header class="thermal-ticket__head">
+                <span class="thermal-ticket__brand">DISTRITO</span>
+                <small>TICKET DE TURNO · DEMO CREALIA</small>
+                <span class="thermal-ticket__folio" data-ticket-folio>#D-2026-0418</span>
+              </header>
+
+              <div class="thermal-ticket__hero-time">
+                <p class="thermal-ticket__day" data-ticket-day>Martes</p>
+                <p class="thermal-ticket__hour" data-ticket-hour>11:30</p>
+              </div>
+
+              <dl class="thermal-ticket__specs">
+                <div><dt>Servicio</dt><dd data-ticket-service>Corte de autor</dd></div>
+                <div><dt>Referencia</dt><dd data-ticket-preset>Crop Fade</dd></div>
+                <div><dt>Corte</dt><dd data-ticket-style>Degradado medio · Corto texturado</dd></div>
+                <div><dt>Barba</dt><dd data-ticket-beard>Sin barba</dd></div>
+                <div><dt>Barbero</dt><dd data-ticket-barber>Primer barbero libre</dd></div>
+                <div><dt>En la silla</dt><dd data-ticket-time>45 min</dd></div>
+              </dl>
+
+              <p class="thermal-ticket__notes" data-ticket-notes hidden></p>
+
+              <div class="thermal-ticket__total">
+                <span>TOTAL ILUSTRATIVO</span>
+                <strong data-ticket-price>$ 650</strong>
+              </div>
+
+              <div class="thermal-ticket__barcode" aria-hidden="true"></div>
+
+              <output class="thermal-ticket__status" data-ticket-status aria-live="polite">
+                Vista previa en vivo · Sin reserva
+              </output>
+
+              <button type="button" class="thermal-ticket__download" id="download-ticket-btn" hidden>
+                Guardar ejemplo (.txt)
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Dark-Craft Footer -->
+  <footer class="distrito-footer">
+    <div class="d-wrap">
+      <div class="distrito-footer__grid">
+        <div>
+          <span class="distrito-footer__word">DISTRITO</span>
+          <p class="distrito-footer__tagline">El último detalle lo ponés vos.</p>
+        </div>
+
+        <div class="distrito-footer__cta">
+          <h2>TU SELLO PROPIO.</h2>
+          <p>
+            Exploraste una barbería de demostración creada por Crealia. Tu negocio puede tener su propia dirección cinematográfica, carta de servicios y agenda conectada.
+          </p>
+          <a
+            class="d-pill-btn d-pill-btn--ivory"
+            href="https://wa.me/59892050059?text=Hola%20Crealia%2C%20explor%C3%A9%20la%20demo%20Distrito.%20Quiero%20conversar%20sobre%20una%20web%20dise%C3%B1ada%20para%20mi%20negocio."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Diseñar mi web
+          </a>
+        </div>
+
+        <nav class="distrito-footer__nav" aria-label="Enlaces de la demo">
+          <a href="../../#posibilidades">Otras demos</a>
+          <a href="../creditos.html">Créditos</a>
+          <a href="#oficio">Oficio</a>
+          <a href="#corte">Estilos</a>
+          <a href="#turnos">Turnos</a>
+          <a href="#inicio">Volver arriba</a>
+        </nav>
+      </div>
+
+      <div class="distrito-footer__bottom">
+        <span>CREALIA · DISTRITO — Demo cinematográfica de barbería</span>
+        <span>Precios y horarios ilustrativos. No se realizan reservas reales.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="distrito-toast" class="distrito-toast" role="status" aria-live="polite">
+    <span data-toast-text></span>
+  </div>
+</body>
+</html>

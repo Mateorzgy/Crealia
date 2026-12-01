@@ -5,19 +5,22 @@
    ========================================================================== */
 
 :root {
-  --bg: #f5f1ea;
-  --bg-soft: #eee7dc;
-  --paper: #fbf9f5;
-  --ink: #231d19;
-  --ink-soft: #5c524a;
-  --ink-muted: #8a7e74;
-  --clay: #7a5e4d;
-  --clay-deep: #5c4436;
-  --sage: #5f7160;
-  --sage-soft: rgba(95, 113, 96, 0.14);
-  --clay-soft: rgba(122, 94, 77, 0.12);
-  --hairline: rgba(35, 29, 25, 0.11);
-  --hairline-strong: rgba(35, 29, 25, 0.24);
+  --bg: #f6efe9;
+  --bg-soft: #efe3de;
+  --paper: #fcf8f5;
+  --blush: #e9d4cf;
+  --blush-soft: rgba(214, 174, 168, 0.22);
+  --rose: #a87670;
+  --ink: #261e1c;
+  --ink-soft: #5f524e;
+  --ink-muted: #8c7d78;
+  --clay: #8c645b;
+  --clay-deep: #684841;
+  --sage: #627564;
+  --sage-soft: rgba(98, 117, 100, 0.14);
+  --clay-soft: rgba(168, 118, 112, 0.14);
+  --hairline: rgba(38, 30, 28, 0.1);
+  --hairline-strong: rgba(140, 100, 91, 0.26);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --gutter: clamp(20px, 5vw, 72px);
@@ -281,7 +284,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: rgba(245, 241, 234, 0.86);
+  background: rgba(246, 239, 233, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--hairline);
@@ -425,20 +428,20 @@ p {
 }
 
 .aura-ambient__orb--a {
-  width: clamp(340px, 44vw, 620px);
-  height: clamp(340px, 44vw, 620px);
+  width: clamp(360px, 46vw, 650px);
+  height: clamp(360px, 46vw, 650px);
   top: -12%;
-  right: 8%;
-  background: radial-gradient(circle, rgba(226, 206, 184, 0.72) 0%, rgba(245, 241, 234, 0) 70%);
+  right: 6%;
+  background: radial-gradient(circle, rgba(235, 206, 199, 0.78) 0%, rgba(246, 239, 233, 0) 70%);
   animation: aura-breathe 16s ease-in-out infinite alternate;
 }
 
 .aura-ambient__orb--b {
-  width: clamp(280px, 36vw, 480px);
-  height: clamp(280px, 36vw, 480px);
-  bottom: 4%;
+  width: clamp(300px, 38vw, 520px);
+  height: clamp(300px, 38vw, 520px);
+  bottom: 2%;
   left: -6%;
-  background: radial-gradient(circle, rgba(210, 198, 184, 0.55) 0%, rgba(245, 241, 234, 0) 70%);
+  background: radial-gradient(circle, rgba(232, 214, 200, 0.66) 0%, rgba(246, 239, 233, 0) 70%);
   animation: aura-breathe 20s ease-in-out infinite alternate-reverse;
 }
 
@@ -466,7 +469,7 @@ p {
 .aura-hero__title em {
   font-style: italic;
   font-weight: 300;
-  color: var(--clay);
+  color: var(--rose);
 }
 
 .aura-hero__lead {
@@ -753,13 +756,14 @@ p {
   position: absolute;
   top: 12px;
   left: 12px;
-  padding: 6px 10px;
-  background: rgba(251, 249, 245, 0.9);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(252, 245, 242, 0.92);
   backdrop-filter: blur(8px);
   font: 500 9.5px/1 var(--sans);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--rose);
   pointer-events: none;
 }
 
@@ -1200,7 +1204,9 @@ p {
 .aura-cal-arrow {
   width: 44px;
   height: 44px;
+  border-radius: 50%;
   border: 1px solid var(--hairline-strong);
+  background: var(--bg);
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -1233,21 +1239,24 @@ p {
 .aura-cal-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px 4px;
+  place-items: center;
 }
 
 .aura-cal-cell {
   position: relative;
-  min-height: 48px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   border: 1px solid transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   font: 400 14px/1 var(--sans);
   font-variant-numeric: tabular-nums;
-  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .aura-cal-cell--empty {
@@ -1255,49 +1264,52 @@ p {
 }
 
 .aura-cal-cell--open {
-  background: var(--bg);
-  border-color: var(--hairline);
+  background: #f5ebe6;
+  border-color: rgba(168, 118, 112, 0.2);
   color: var(--ink);
 }
 
 .aura-cal-cell--open:hover {
-  border-color: var(--clay);
-  transform: translateY(-1px);
+  background: var(--blush);
+  border-color: var(--rose);
+  transform: scale(1.06);
 }
 
 .aura-cal-cell--few {
-  background: rgba(122, 94, 77, 0.08);
-  border-color: rgba(122, 94, 77, 0.26);
+  background: var(--blush-soft);
+  border-color: rgba(168, 118, 112, 0.38);
   color: var(--ink);
 }
 
 .aura-cal-cell--few:hover {
-  border-color: var(--clay);
-  transform: translateY(-1px);
+  background: var(--blush);
+  border-color: var(--rose);
+  transform: scale(1.06);
 }
 
 .aura-cal-cell--full {
-  background: rgba(35, 29, 25, 0.04);
-  border-color: rgba(35, 29, 25, 0.08);
+  background: rgba(38, 30, 28, 0.045);
+  border-color: rgba(38, 30, 28, 0.09);
   color: var(--ink-muted);
   cursor: pointer;
 }
 
 .aura-cal-cell--full .aura-cal-num {
   text-decoration: line-through;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .aura-cal-cell--closed,
 .aura-cal-cell--past {
-  color: rgba(138, 126, 116, 0.48);
+  color: rgba(140, 125, 120, 0.45);
   cursor: default;
 }
 
 .aura-cal-cell.is-selected {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--rose);
+  border-color: var(--rose);
   color: var(--paper);
+  box-shadow: 0 6px 16px rgba(168, 118, 112, 0.32);
 }
 
 .aura-cal-cell.is-selected .aura-cal-dot {
@@ -1396,8 +1408,9 @@ p {
 .aura-slot-btn {
   min-height: 48px;
   padding: 8px 6px;
+  border-radius: 999px;
   border: 1px solid var(--hairline-strong);
-  background: var(--bg);
+  background: #f6ede8;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1416,13 +1429,14 @@ p {
 }
 
 .aura-slot-btn:hover:not(:disabled) {
-  border-color: var(--ink);
+  background: var(--blush);
+  border-color: var(--rose);
   transform: translateY(-1px);
 }
 
 .aura-slot-btn.is-selected {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--rose);
+  border-color: var(--rose);
   color: var(--paper);
 }
 
