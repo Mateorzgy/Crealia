@@ -179,14 +179,7 @@
   ];
   const HOURS = ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00', '19:30'];
 
-  const PRESETS = {
-    crop: { name: 'Crop Fade', fade: 'Degradado medio', top: 'Corto texturado' },
-    clasico: { name: 'Clásico a Tijera', fade: 'A tijera', top: 'Medio peinable' },
-    rulos: { name: 'Rulos & Taper', fade: 'Degradado bajo', top: 'Largo natural' }
-  };
-
   const state = {
-    preset: 'Crop Fade',
     fade: 'Degradado medio',
     top: 'Corto texturado',
     beard: 'Sin barba',
@@ -227,7 +220,6 @@
     document.querySelector('[data-ticket-day]').textContent = `${dayObj.full} ${dayObj.num}`;
     document.querySelector('[data-ticket-hour]').textContent = state.hour;
     document.querySelector('[data-ticket-service]').textContent = svc?.value || 'Corte de autor';
-    document.querySelector('[data-ticket-preset]').textContent = isBeardOnly ? 'Solo barba' : state.preset;
     document.querySelector('[data-ticket-style]').textContent = styleLine;
     document.querySelector('[data-ticket-beard]').textContent = isBeardOnly ? 'Ritual toalla tibia' : state.beard;
     document.querySelector('[data-ticket-barber]').textContent = barber;
@@ -271,25 +263,6 @@
     });
     syncTicket();
   }
-
-  // Visual Style Presets
-  document.querySelectorAll('[data-style-preset]').forEach(card => {
-    card.addEventListener('click', () => {
-      const p = PRESETS[card.dataset.stylePreset];
-      if (!p) return;
-      state.preset = p.name;
-      document.querySelectorAll('[data-style-preset]').forEach(c => {
-        const active = c === card;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', String(active));
-      });
-      const fadeBtn = document.querySelector(`[data-fade="${p.fade}"]`);
-      const topBtn = document.querySelector(`[data-top="${p.top}"]`);
-      if (fadeBtn) applyFadeButton(fadeBtn);
-      if (topBtn) applyTopButton(topBtn);
-      showToast(`Referencia ${p.name} aplicada a tu ticket.`);
-    });
-  });
 
   document.querySelectorAll('[data-fade]').forEach(btn =>
     btn.addEventListener('click', () => applyFadeButton(btn))
